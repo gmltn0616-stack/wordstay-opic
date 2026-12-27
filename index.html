@@ -128,7 +128,7 @@ let customDecks;
 async function openCustomDecks() {
   const root = $('customDecksView');
   try {
-    const { createCustomDecks } = await import('./custom-decks.mjs');
+    const { createCustomDecks } = await import('./custom-decks.mjs?v=20261227b');
     customDecks ??= createCustomDecks(root, {
       client, userId: () => activeAccount?.ready ? activeAccount.id : null
     });

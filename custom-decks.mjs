@@ -98,6 +98,7 @@ export function createCustomDecks(root, { client, userId }) {
     if (region) {
       region.textContent = text;
       region.classList.toggle('deck-error', error);
+      if (view === 'editor' || error) region.scrollIntoView({block:'center'});
     }
   }
 
@@ -105,6 +106,7 @@ export function createCustomDecks(root, { client, userId }) {
     view = next;
     notice = '';
     render();
+    if (!root.hidden) root.scrollIntoView({block:'start'});
   }
 
   function pendingPrefix() {
@@ -195,16 +197,29 @@ export function createCustomDecks(root, { client, userId }) {
     }
   }
 
-  async function saveDeck() {
+  async function saveDeck(skipInvalid = false) {
     if (busy) return;
     const title = draft.title.trim();
     if (!title) { status('단어장 이름을 입력해 주세요.', true); return; }
-    const rows = draft.entries.filter(entry => entry.word.trim() || entry.meaning.trim());
-    const invalid = rows.find(entry => !entry.word.trim() || !entry.meaning.trim() || entry.word.trim().length > 180 || entry.meaning.trim().length > 500);
-    if (invalid) {
+    let rows = draft.entries.filter(entry => entry.word.trim() || entry.meaning.trim());
+    const incomplete = rows.filter(entry => !entry.word.trim() || !entry.meaning.trim() || entry.word.trim().length > 180 || entry.meaning.trim().length > 500);
+    if (skipInvalid) rows = rows.filter(row => !incomplete.includes(row));
+    if (!skipInvalid && incomplete.length) {
+      const invalid = incomplete[0];
       editorPage = Math.floor(draft.entries.indexOf(invalid) / PAGE_SIZE);
       render();
-      status('단어와 뜻을 모두 입력해 주세요. 단어는 180자, 뜻은 500자까지 입력할 수 있습니다.', true);
+      const index = draft.entries.indexOf(invalid);
+      const field = !invalid.word.trim() || invalid.word.trim().length > 180 ? 0 : 1;
+      const input = root.querySelectorAll('.deck-editor-row')[index % PAGE_SIZE].querySelectorAll('input')[field];
+      input.setAttribute('aria-invalid','true');
+      input.style.borderColor = '#a32037';
+      input.focus();
+      const message = el('div', (index+1)+'번 행 등 '+incomplete.length+'개 행을 확인해 주세요. 단어(최대 180자)와 뜻(최대 500자)이 모두 필요합니다.', 'deck-error');
+      message.setAttribute('role','alert');
+      if (rows.length > incomplete.length) message.append(button('미완성 '+incomplete.length+'개 행 제외하고 저장', () => submitDeck(true)));
+      input.parentElement.before(message);
+      message.scrollIntoView({block:'center'});
+      root.querySelector('form').addEventListener('input',()=>{message.remove();input.style.borderColor='';input.removeAttribute('aria-invalid')},{once:true});
       return;
     }
     const entries = [...new Map(rows.map(entry => [
@@ -222,8 +237,8 @@ export function createCustomDecks(root, { client, userId }) {
     const { error } = await client.from('wordstay_decks')
       .upsert({ id: draft.id, title, entries }, { onConflict: 'id', ignoreDuplicates: true });
     if (request !== version) return;
-    busy = false;
     if (error) {
+      busy = false;
       render();
       status('저장하지 못했습니다. 입력한 내용을 확인한 뒤 다시 저장해 주세요.', true);
       return;
@@ -231,6 +246,7 @@ export function createCustomDecks(root, { client, userId }) {
     const { data: savedDeck, error: readError } = await client.from('wordstay_decks')
       .select('id,title,entries,created_at').eq('id', draft.id).single();
     if (request !== version) return;
+    busy = false;
     if (readError) {
       render();
       status('저장한 단어장을 확인하지 못했습니다. 다시 저장을 누르면 확인할 수 있습니다.', true);
@@ -238,7 +254,48 @@ export function createCustomDecks(root, { client, userId }) {
     }
     decks = [savedDeck, ...decks.filter(deck => deck.id !== savedDeck.id)];
     draft = null;
-    await selectDeck(savedDeck);
+    loaded = true;
+    playDeck(savedDeck);
+    status(savedDeck.title + ' · 단어 ' + savedDeck.entries.length + '개를 저장했습니다.');
+
+  }
+
+  async function submitDeck(skip = false) {
+    const account = owner;
+    try { await saveDeck(skip); }
+    catch {
+      if (account !== owner || !draft) return;
+      busy = false;
+      render();
+      status('저장을 확인하지 못했습니다. 연결을 확인하고 다시 저장해 주세요.', true);
+    }
+  }
+
+  function playDeck(deck) {
+    active = deck;
+    if (new Set(deck.entries.map(item => normal(item.meaning))).size > 1) startQuiz();
+    else activate('cards');
+  }
+
+  function switcher() {
+    const bar = el('div',null,'deck-actions');
+    bar.append(button('단어장 변경',()=>loadDecks()),button('기본 OPIc 단어장',()=>document.getElementById('tabQuiz').click()));
+    root.append(bar);
+  }
+
+  function listen(word) {
+    if (!window.speechSynthesis) return status('이 브라우저에서는 발음을 지원하지 않습니다.',true);
+    speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(word);
+    voice.lang = 'en-US';
+    speechSynthesis.speak(voice);
+  }
+
+  function renderCards() {
+    switcher();
+    const card = shuffle(active.entries)[0];
+    root.append(el('h2',active.title),el('p',card.word,'deck-quiz-word'),el('p',card.meaning),
+      button('발음 듣기',()=>listen(card.word)),button('다음 랜덤 단어',render));
   }
 
   async function selectDeck(deck) {
@@ -351,7 +408,10 @@ export function createCustomDecks(root, { client, userId }) {
       const item = el('li');
       const text = el('div');
       text.append(el('strong', deck.title), el('p', deck.entries.length + '개 단어', 'muted'));
-      item.append(text, button('열기', () => selectDeck(deck)));
+      text.append(el('small',time(deck.created_at),'muted'));
+      const actions = el('div', null, 'deck-actions');
+      actions.append(button('열기', () => selectDeck(deck)),button('랜덤 테스트',()=>playDeck(deck),true));
+      item.append(text,actions);
       list.append(item);
     }
     root.append(list);
@@ -360,7 +420,7 @@ export function createCustomDecks(root, { client, userId }) {
   function renderEditor() {
     root.append(el('h2', '단어장 미리보기'));
     const form = el('form', null, 'deck-editor');
-    form.addEventListener('submit', event => { event.preventDefault(); void saveDeck(); });
+    form.addEventListener('submit', event => { event.preventDefault(); void submitDeck(); });
     const titleLabel = el('label', '단어장 이름');
     const title = el('input');
     title.id = 'deckTitle';
@@ -403,7 +463,7 @@ export function createCustomDecks(root, { client, userId }) {
       root.querySelectorAll('.deck-editor-row input').item((draft.entries.length - 1 - editorPage * PAGE_SIZE) * 2)?.focus();
     });
     add.disabled = busy;
-    const save = el('button', '단어장 저장', 'btn primary');
+    const save = el('button', busy ? '저장 중…' : '단어장 저장', 'btn primary');
     save.type = 'submit';
     save.disabled = busy;
     const cancel = button('취소', () => { draft = null; activate('list'); });
@@ -462,9 +522,10 @@ export function createCustomDecks(root, { client, userId }) {
   }
 
   function renderQuiz() {
+    switcher();
     const question = quiz.questions[quiz.pos];
     root.append(el('h2', active.title), el('p', (quiz.pos + 1) + ' / ' + quiz.questions.length + '문항 · 정답 뜻을 고르세요.', 'muted'));
-    root.append(el('p', question.word, 'deck-quiz-word'));
+    root.append(el('p', question.word, 'deck-quiz-word'), button('발음 듣기',()=>listen(question.word)));
     const choices = el('div', null, 'deck-choices');
     for (const meaning of question.options) {
       const option = button(meaning, event => {
@@ -498,11 +559,12 @@ export function createCustomDecks(root, { client, userId }) {
       retry.disabled = busy;
       actions.append(retry);
     }
+    if (past || result.saved) actions.append(button('다시 랜덤 테스트',()=>playDeck(active),true),button('단어장 변경',loadDecks));
     root.append(actions, displayResults(attempt.results));
   }
 
   const screens = {
-    list: renderList, editor: renderEditor, deck: renderDeck, quiz: renderQuiz,
+    cards: renderCards, list: renderList, editor: renderEditor, deck: renderDeck, quiz: renderQuiz,
     results: () => renderResults(), history: () => renderResults(true)
   };
 
