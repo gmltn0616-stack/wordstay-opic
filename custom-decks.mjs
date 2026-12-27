@@ -1,3 +1,4 @@
+import { makeBank } from './english-bank.mjs?v=1';
 const normal = value => value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
 const time = value => new Date(value).toLocaleString('ko-KR');
 const MAX_WORDS = 2000;
@@ -16,26 +17,6 @@ function button(text, action, primary = false) {
   node.type = 'button';
   node.addEventListener('click', action);
   return node;
-}
-
-function shuffle(items) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-function quizQuestions(entries, reviewIds) {
-  const pool = [...new Map(entries.map(entry => [normal(entry.meaning), entry.meaning])).values()];
-  if (pool.length < 2) return [];
-  const review = reviewIds ? new Set(reviewIds) : null;
-  const eligible = review ? entries.filter(entry => review.has(entry.id)) : entries;
-  return shuffle(eligible).slice(0, 20).map(entry => ({
-    entryId: entry.id, word: entry.word, meaning: entry.meaning,
-    options: shuffle([entry.meaning, ...shuffle(pool.filter(meaning => normal(meaning) !== normal(entry.meaning))).slice(0, 3)])
-  }));
 }
 
 function displayResults(results) {
@@ -61,13 +42,13 @@ function displayResults(results) {
   return list;
 }
 
-export function createCustomDecks(root, { client, userId }) {
+export function createCustomDecks(root, { client, userId, useDeck, baseBank }) {
   let owner = null;
   let decks = [];
   let active = null;
   let view = 'list';
   let draft = null;
-  let quiz = null;
+
   let result = null;
   let history = [];
   let wrongIds = [];
@@ -83,7 +64,7 @@ export function createCustomDecks(root, { client, userId }) {
     version++;
     owner = null;
     decks = [];
-    active = draft = quiz = result = selectedHistory = null;
+    active = draft = result = selectedHistory = null;
     history = [];
     wrongIds = [];
     busy = loaded = hasMore = false;
@@ -222,9 +203,20 @@ export function createCustomDecks(root, { client, userId }) {
       root.querySelector('form').addEventListener('input',()=>{message.remove();input.style.borderColor='';input.removeAttribute('aria-invalid')},{once:true});
       return;
     }
+    const badExample = rows.find(row=>row.example?.trim() && (row.example.split('___').length!==2 || !/[A-Za-z]/.test(row.example) || /[가-힣]/.test(row.example)));
+    if(badExample){
+      const i=draft.entries.indexOf(badExample);
+      editorPage=Math.floor(i/PAGE_SIZE);
+      render();
+      const detail=root.querySelectorAll('form details')[i%PAGE_SIZE];
+      detail.open=true;
+      status((i+1)+'번 영어 예문에 빈칸 ___ 을 하나 넣어 주세요.',true);
+      detail.querySelector('input').focus();
+      return;
+    }
     const entries = [...new Map(rows.map(entry => [
       normal(entry.word) + '\n' + normal(entry.meaning),
-      { id: entry.id || (entry.id = crypto.randomUUID()), word: entry.word.trim(), meaning: entry.meaning.trim() }
+      { id: entry.id || (entry.id = crypto.randomUUID()), word: entry.word.trim(), meaning: entry.meaning.trim(),example:entry.example?.trim()||undefined }
     ])).values()];
     if (!entries.length || entries.length > MAX_WORDS) {
       status('저장할 단어를 1개에서 ' + MAX_WORDS + '개까지 입력해 주세요.', true);
@@ -255,8 +247,8 @@ export function createCustomDecks(root, { client, userId }) {
     decks = [savedDeck, ...decks.filter(deck => deck.id !== savedDeck.id)];
     draft = null;
     loaded = true;
-    playDeck(savedDeck);
-    status(savedDeck.title + ' · 단어 ' + savedDeck.entries.length + '개를 저장했습니다.');
+    activate('list');
+    await playDeck(savedDeck);
 
   }
 
@@ -271,31 +263,21 @@ export function createCustomDecks(root, { client, userId }) {
     }
   }
 
-  function playDeck(deck) {
-    active = deck;
-    if (new Set(deck.entries.map(item => normal(item.meaning))).size > 1) startQuiz();
-    else activate('cards');
-  }
-
-  function switcher() {
-    const bar = el('div',null,'deck-actions');
-    bar.append(button('단어장 변경',()=>loadDecks()),button('기본 OPIc 단어장',()=>document.getElementById('tabQuiz').click()));
-    root.append(bar);
-  }
-
-  function listen(word) {
-    if (!window.speechSynthesis) return status('이 브라우저에서는 발음을 지원하지 않습니다.',true);
-    speechSynthesis.cancel();
-    const voice = new SpeechSynthesisUtterance(word);
-    voice.lang = 'en-US';
-    speechSynthesis.speak(voice);
-  }
-
-  function renderCards() {
-    switcher();
-    const card = shuffle(active.entries)[0];
-    root.append(el('h2',active.title),el('p',card.word,'deck-quiz-word'),el('p',card.meaning),
-      button('발음 듣기',()=>listen(card.word)),button('다음 랜덤 단어',render));
+  async function playDeck(deck) {
+    if(busy)return;
+    const request=++version;
+    busy=true;
+    status('영어 예문과 보기를 준비하고 있습니다.');
+    try{
+      const {data,error}=await client.from('wordstay_examples').select('examples').eq('deck_id',deck.id).maybeSingle();
+      if(request!==version)return;
+      if(error)throw error;
+      const questions=makeBank(deck,baseBank,data?.examples||[]);
+      if(!questions.length)return status('영어 단어를 확인해 주세요.',true);
+      notice='';
+      await useDeck(deck,questions);
+    }catch{if(request===version)status('예문을 불러오지 못했습니다. 다시 시도해 주세요.',true)}
+    finally{if(request===version){busy=false;render()}}
   }
 
   async function selectDeck(deck) {
@@ -342,29 +324,6 @@ export function createCustomDecks(root, { client, userId }) {
     render();
   }
 
-  function startQuiz(review = false) {
-    const questions = quizQuestions(active.entries, review ? wrongIds : null);
-    if (!questions.length) {
-      status(review ? '복습할 오답이 없거나 서로 다른 뜻이 두 개 이상 필요합니다.' : '시험을 만들려면 서로 다른 뜻이 두 개 이상 필요합니다.', true);
-      return;
-    }
-    quiz = { questions, answers: {}, pos: 0, review };
-    activate('quiz');
-  }
-
-  function finishQuiz() {
-    const rows = quiz.questions.map(question => ({ ...question, selected: quiz.answers[question.entryId] ?? null }));
-    const attempt = {
-      id: crypto.randomUUID(), deck_id: active.id, review: quiz.review,
-      score: rows.filter(row => row.selected === row.meaning).length, results: rows
-    };
-    quiz = null;
-    result = { attempt, saved: false };
-    setPending(attempt);
-    activate('results');
-    void saveAttempt();
-  }
-
   async function saveAttempt() {
     if (busy || !result || result.saved) return;
     const request = ++version;
@@ -387,7 +346,7 @@ export function createCustomDecks(root, { client, userId }) {
   }
 
   function renderList() {
-    root.append(el('h2', '내 단어장'));
+    root.append(el('h2', '내 단어장'),el('p','랜덤 테스트를 누르면 오답 노트, 학습 기록, 문장 연습에도 이 단어장이 적용됩니다.','muted'));
     const upload = el('div', null, 'deck-upload');
     const label = el('label', '단어장 PDF 선택');
     label.htmlFor = 'wordstayDeckPdf';
@@ -450,6 +409,16 @@ export function createCustomDecks(root, { client, userId }) {
       remove.disabled = busy;
       row.append(word, meaning, remove);
       form.append(row);
+      const details=el('details');
+      const sentence=el('input');
+      sentence.placeholder='예: I ate an ___ for breakfast.';
+      sentence.setAttribute('aria-label',(start+index+1)+'번 영어 예문');
+      sentence.value=entry.example||'';
+      sentence.disabled=busy;
+      sentence.maxLength=300;
+      sentence.oninput=()=>{entry.example=sentence.value};
+      details.append(el('summary','영어 예문 직접 입력 (선택)','muted'),sentence);
+      form.append(details);
     });
     const actions = el('div', null, 'deck-actions');
     const previous = button('이전', () => { editorPage--; render(); });
@@ -480,13 +449,7 @@ export function createCustomDecks(root, { client, userId }) {
     root.append(button('내 단어장', () => loadDecks()), el('h2', active.title));
     root.append(el('p', active.entries.length + '개 단어', 'muted'));
     const actions = el('div', null, 'deck-actions');
-    const begin = button('시험 시작', () => startQuiz(), true);
-    begin.disabled = busy || new Set(active.entries.map(entry => normal(entry.meaning))).size < 2;
-    const review = button('오답 복습 시험', () => startQuiz(true));
-    review.disabled = busy || !wrongIds.length || begin.disabled;
-    actions.append(begin, review);
-    root.append(actions);
-    if (!busy && begin.disabled) root.append(el('p', '시험을 만들려면 서로 다른 뜻이 두 개 이상 필요합니다.', 'muted'));
+    root.append(button('이 단어장으로 학습',()=>playDeck(active),true),el('p','아래는 이전 한글 뜻 시험 기록입니다. 새 기록은 상단 학습 기록에서 확인하세요.','muted'));
     const wrongSection = el('section', null, 'deck-section');
     wrongSection.append(el('h3', busy ? '오답 노트' : '오답 노트 · ' + wrongIds.length + '개'));
     if (busy) wrongSection.append(el('p', '오답 불러오는 중…', 'muted'));
@@ -521,31 +484,6 @@ export function createCustomDecks(root, { client, userId }) {
     root.append(historySection);
   }
 
-  function renderQuiz() {
-    switcher();
-    const question = quiz.questions[quiz.pos];
-    root.append(el('h2', active.title), el('p', (quiz.pos + 1) + ' / ' + quiz.questions.length + '문항 · 정답 뜻을 고르세요.', 'muted'));
-    root.append(el('p', question.word, 'deck-quiz-word'), button('발음 듣기',()=>listen(question.word)));
-    const choices = el('div', null, 'deck-choices');
-    for (const meaning of question.options) {
-      const option = button(meaning, event => {
-        quiz.answers[question.entryId] = meaning;
-        for (const other of choices.children) other.setAttribute('aria-pressed', String(other === event.currentTarget));
-      });
-      option.setAttribute('aria-pressed', String(quiz.answers[question.entryId] === meaning));
-      choices.append(option);
-    }
-    root.append(choices);
-    const actions = el('div', null, 'deck-actions');
-    const previous = button('이전 문제', () => { quiz.pos--; render(); });
-    previous.disabled = quiz.pos === 0;
-    const next = button('다음 문제', () => { quiz.pos++; render(); });
-    next.disabled = quiz.pos === quiz.questions.length - 1;
-    const grade = button('채점하기', finishQuiz, true);
-    actions.append(previous, next, grade);
-    root.append(actions);
-  }
-
   function renderResults(past = false) {
     const attempt = past ? selectedHistory : result.attempt;
     root.append(el('h2', active.title + ' 시험 결과'));
@@ -564,7 +502,7 @@ export function createCustomDecks(root, { client, userId }) {
   }
 
   const screens = {
-    cards: renderCards, list: renderList, editor: renderEditor, deck: renderDeck, quiz: renderQuiz,
+    list: renderList, editor: renderEditor, deck: renderDeck,
     results: () => renderResults(), history: () => renderResults(true)
   };
 
@@ -580,6 +518,7 @@ export function createCustomDecks(root, { client, userId }) {
   return {
     open() {
       const account = userId();
+      if(account===owner && view==='deck' && !busy)activate('list');
       if (!account || !client) return;
       if (account !== owner) {
         reset();
