@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wordstay · OPIc Vocabulary</title>
+<style>
+:root{--primary:#ff385c;--active:#e00b41;--ink:#222;--body:#3f3f3f;--muted:#6a6a6a;--line:#ddd;--soft:#f7f7f7;--shadow:0 0 0 1px rgba(0,0,0,.02),0 2px 6px rgba(0,0,0,.04),0 4px 8px rgba(0,0,0,.1)}
+*{box-sizing:border-box}body{margin:0;background:white;color:var(--ink);font:16px/1.5 'Airbnb Cereal VF',Circular,Inter,-apple-system,BlinkMacSystemFont,system-ui,'Malgun Gothic',sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}button:not(:disabled):active{transform:scale(.99)}.hidden{display:none!important}svg{width:24px;height:24px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.shell{max-width:1120px;margin:auto;padding:0 32px}header{border-bottom:1px solid #ebebeb;background:white}.top{height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:23px;font-weight:700;letter-spacing:-1.2px}.brand svg{width:35px;height:35px}.tabs{display:flex;align-self:stretch;gap:32px}.tab{background:none;border:0;border-bottom:2px solid transparent;padding:0 5px;color:var(--muted);font-size:15px;display:flex;align-items:center;gap:8px;font-weight:500}.tab.active{border-bottom-color:var(--ink);color:var(--ink);font-weight:600}.tab svg{width:21px;height:21px}.profile{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:8px 15px;white-space:nowrap}.intro{padding:40px 0 26px;display:flex;justify-content:space-between;align-items:end;gap:16px}.eyebrow{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.5px}h1{font-size:28px;line-height:1.35;margin:6px 0 7px;font-weight:650;letter-spacing:-.6px}h2{font-size:22px;font-weight:600;letter-spacing:-.35px;margin:0}h3{font-size:18px;font-weight:600;margin:0}.muted,small{color:var(--muted);font-size:14px}p{margin:0}.pill{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 0;box-shadow:var(--shadow);max-width:690px;margin:0 auto 40px;min-height:72px}.metric{flex:1;min-width:0;padding:0 24px;border-right:1px solid var(--line)}.metric:nth-child(3){border:0}.metric b{display:block;font-size:16px;font-weight:600}.metric small{font-size:12px;display:block}.orb{border:0;background:var(--primary);color:white;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;flex:none}.orb:hover,.primary:hover{background:var(--active)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:40px;align-items:start;padding-bottom:48px}.card{border:1px solid var(--line);border-radius:14px;background:white;padding:24px}.quizcard{padding:32px}.rail{position:sticky;top:24px;box-shadow:var(--shadow)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mode{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.mode svg{width:18px;height:18px}.bar{height:6px;background:#ebebeb;border-radius:999px;overflow:hidden;margin:16px 0 28px}.bar i{display:block;background:var(--primary);height:100%;border-radius:999px;transition:width .2s}.sentence{font-size:clamp(21px,3vw,28px);font-weight:550;line-height:1.55;letter-spacing:-.3px;margin:14px 0 28px;overflow-wrap:anywhere}.blank{color:var(--primary);border-bottom:2px solid var(--primary);padding:0 8px;white-space:pre-wrap}.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opt{display:flex;align-items:center;text-align:left;gap:12px;border:1px solid var(--line);border-radius:14px;background:white;min-height:64px;padding:14px;overflow-wrap:anywhere;font-weight:500}.opt span{min-width:0}.opt b{border:1px solid #e5e5e5;display:grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:600}.opt:not(:disabled):hover{border-color:var(--ink);background:var(--soft)}.opt.selected{border:2px solid var(--ink);padding:13px;background:var(--soft)}.opt.selected b{background:var(--ink);border-color:var(--ink);color:white}.opt.correct{background:#f1f8f3;border-color:#267448}.opt.wrong{background:#fff4f2;border-color:#c13515}.opt:disabled{opacity:1}.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:28px;border-top:1px solid #ebebeb;padding-top:24px}.btn{border:1px solid var(--ink);background:white;border-radius:8px;padding:12px 18px;min-height:48px;font-weight:550;font-size:15px}.primary{background:var(--primary);border-color:var(--primary);color:white}.primary:disabled{background:#ffd1da;border-color:#ffd1da;opacity:1}.link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:550;padding:10px 0;font-size:14px}.listen{display:flex;gap:7px;align-items:center;border:0;background:none;color:var(--muted);font-size:14px}.listen svg{width:19px;height:19px}.hint{margin-top:24px;padding:20px;background:var(--soft);border-radius:14px}.good{color:#267448}.bad{color:#c13515}.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}.dots button{height:40px;width:40px;max-width:100%;justify-self:center;border-radius:50%;border:1px solid var(--line);background:white;font-size:13px}.dots .done{background:#f2f2f2;border-color:#bdbdbd}.dots .current{background:var(--ink);border-color:var(--ink);color:white}.dots .correct:not(.current){border-color:#267448;color:#267448;background:#f1f8f3}.dots .wrong:not(.current){border-color:#c13515;color:#c13515;background:#fff4f2}.rail .btn{width:100%;margin-top:16px}.railnote{border-top:1px solid #ebebeb;margin-top:20px;padding-top:16px;font-size:13px;color:var(--muted)}.legend{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #aaa;margin-right:4px}.legend .filled{background:#ddd}.result{padding:32px}.score{font-size:64px;line-height:1.1;letter-spacing:-1px;font-weight:700;margin:20px 0 8px}.score span{font-size:24px;color:var(--muted);font-weight:500;letter-spacing:0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 32px}.wrongItem{padding:18px 0;border-top:1px solid #ebebeb}.wrongItem b{font-weight:600}.wrongItem div{margin:6px 0}.empty{padding:36px 0;color:var(--muted)}.listcard{max-width:850px;margin:0 auto 48px}.listhead{margin-bottom:24px}.historyrow{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #ebebeb;padding:18px 0}.historyrow b{font-size:20px}.footer{border-top:1px solid #ebebeb;padding:24px 0 32px;color:var(--muted);font-size:12px;line-height:1.8}.footer .shell{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.status{font-size:12px;color:var(--muted);margin-top:12px}.source{max-width:700px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 265px;gap:24px}.quizcard,.result{padding:24px}.tabs{gap:16px}.profile{display:none}.shell{padding:0 24px}}@media(max-width:743px){.shell{padding:0 16px}.top{height:auto;min-height:68px;flex-wrap:wrap;gap:0;padding-top:16px}.brand{font-size:21px}.tabs{order:2;width:100%;justify-content:space-around;gap:4px;margin-top:10px}.tab{padding:12px 6px;font-size:13px}.tab svg{width:18px;height:18px}.intro{padding:26px 0 22px;align-items:start;flex-direction:column;gap:8px}h1{font-size:25px}.pill{margin-bottom:24px;min-height:64px}.metric{padding:0 12px}.metric small{font-size:10px}.metric b{font-size:15px}.layout{grid-template-columns:1fr;gap:16px;padding-bottom:32px}.rail{position:static;box-shadow:none}.quizcard,.result,.card{padding:20px}.opts{grid-template-columns:1fr}.sentence{margin:12px 0 20px}.nav{gap:6px}.btn{padding:12px;font-size:14px}.listen{font-size:12px}.dots{grid-template-columns:repeat(5,1fr);gap:8px}.dots button{height:32px;width:32px;font-size:12px}.footer .shell{display:block}}@media(max-width:370px){.dots{grid-template-columns:repeat(5,1fr)}.metric{padding:0 8px}.tab{gap:4px}.quizcard{padding:16px}}
+
+.shadowPanel{border-top:1px solid var(--line);padding-top:24px;margin-top:24px}.shadowPlayer{background:var(--soft);border-radius:14px;padding:16px;margin:16px 0 8px}.shadowPlayer audio{width:100%;height:42px;margin-top:12px}.shadowControls,.shadowLinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.shadowControls label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}.shadowControls select{font:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--ink)}.shadowRow{padding:20px 0;border-bottom:1px solid var(--line)}.shadowRow.active{border-left:3px solid var(--primary);padding-left:12px}.shadowRow .example{font-size:18px;line-height:1.65;margin:8px 0}.shadowRow .example strong{font-weight:650}.shadowRow .shadowTop{display:flex;gap:8px;align-items:center;justify-content:space-between}.shadowRow .shadowLinks a{font-size:13px;color:var(--ink);text-underline-offset:3px}.shadowRow .shadowLinks button{min-height:44px}.shadowMeta{font-size:13px;color:var(--muted);margin-bottom:6px}.shadowRow .good,.shadowRow .bad{font-size:12px;font-weight:600}.shadowPanel .status{min-height:18px}.historyrow .historyActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}.historyDetail{border-top:1px solid var(--line);margin-top:24px}.historyDetail .shadowPanel{border:0;margin:0}.shadowPlayer .playingText{font-size:14px;margin-top:10px;font-weight:550}.shadowControls .btn{min-height:44px}.shadowLinks a{padding:10px 0}@media(max-width:743px){.shadowControls{gap:8px}.shadowPlayer{padding:12px}.shadowRow .example{font-size:17px}.historyrow{align-items:flex-start}.historyrow .historyActions{gap:4px;flex-direction:column;align-items:flex-end}}
+.resetbtn{color:#a52a16;border-color:#ddd}.resetbtn:hover{background:#fff4f2;border-color:#a52a16}.resetbox{padding:16px;margin-bottom:20px;border:1px solid #ddd;border-radius:14px;background:#f7f7f7}.resetbox p{margin-bottom:12px}.resetbox .row{justify-content:flex-end}.deleteRow{color:#a52a16;border:1px solid #ddd;background:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}.deleteRow:hover{background:#fff4f2;border-color:#a52a16}.rowDeleteActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.rowDeleteConfirm{font-size:13px;color:#a52a16}.wrongItem .rowDeleteActions{margin-top:8px;justify-content:flex-start}.historyrow .rowDeleteActions{justify-content:flex-end}@media(max-width:743px){.rowDeleteActions{justify-content:flex-start}} [hidden]{display:none!important}
+.login-shell{padding-top:44px;padding-bottom:56px}
+.login-card{max-width:430px;margin:auto;padding:28px}
+.login-card h1{font-size:26px;margin-bottom:8px}
+#loginForm{display:grid;gap:8px;margin-top:20px}
+#loginForm label{font-weight:600;font-size:14px;margin-top:4px}
+#loginForm input{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit}
+#loginSubmit{margin-top:8px}
+.account-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-top:16px}
+.account-actions{display:flex;gap:8px;flex-wrap:wrap}
+#accountEmail{overflow-wrap:anywhere}
+#syncStatus{margin-top:4px}
+@media (max-width:620px){.listhead > .row{justify-content:flex-start;gap:8px}}
+.choice-meanings{margin:12px 0;border:1px solid var(--line);border-radius:10px}
+.choice-meanings summary{padding:11px 13px;cursor:pointer;font-weight:650}
+.choice-meaning-list{list-style-type:upper-alpha;margin:0 0 8px;padding:0 12px 0 38px}
+.choice-meaning{padding:8px 0;border-top:1px solid var(--line)}
+.choice-meaning-label{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;overflow-wrap:anywhere}
+.choice-meaning-label span,.choice-unanswered{font-size:.78rem;font-weight:650}
+.choice-dictionary{color:var(--muted);font-size:.78rem;text-decoration:underline;text-underline-offset:2px}
+.choice-correct{color:#187047}.choice-selected{color:#744000}
+.choice-unanswered{margin-left:8px;color:var(--muted)}
+</style><link rel="stylesheet" href="./sentence-studio.css"><link rel="stylesheet" href="./custom-decks.css"><meta name="wordstay-coach-url" content="https://iaqdlamndrzlyigastge.supabase.co/functions/v1/wordstay-coach"></head><body>
+<header><div class="shell top"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c-3-3-11-5-11-13V5c5-1 9 1 11 4 2-3 6-5 11-4v9c0 8-8 10-11 13Z"/><path d="M16 9v18M9 10c2 0 3 1 4 2m10-2c-2 0-3 1-4 2"/></svg>wordstay</div><nav class="tabs" id="studyNav" aria-label="학습 메뉴" hidden><button class="tab active" id="tabQuiz"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 9 2 2 5-5M8 16h8"/></svg>랜덤 테스트</button><button class="tab" id="tabWrong"><svg viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"/><path d="M9 9h6m-6 4h4"/></svg>오답 노트</button><button class="tab" id="tabHistory"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>학습 기록</button><button class="tab" id="tabSentences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>문장 연습</button><button class="tab" id="tabDecks">내 단어장</button></nav><div class="profile">OPIc · IH–AL</div></div></header>
+<section id="loginPanel" class="shell login-shell" aria-labelledby="loginTitle">
+  <div class="card login-card">
+    <h1 id="loginTitle">Wordstay 로그인</h1>
+    <p class="muted">이메일과 비밀번호로 학습 기록을 저장하고 다른 기기에서 이어 보세요.</p>
+    <form id="loginForm">
+      <label for="loginEmail">이메일 아이디</label>
+      <input id="loginEmail" type="email" autocomplete="username" required>
+      <label for="loginPassword">비밀번호</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+      <div id="passwordConfirmation" hidden>
+        <label for="confirmPassword">비밀번호 확인</label>
+        <input id="confirmPassword" type="password" autocomplete="new-password" aria-describedby="loginStatus" disabled>
+      </div>
+      <button class="btn primary" id="loginSubmit" type="submit" disabled>로그인</button>
+      <button class="btn" id="toggleSignup" type="button" disabled>회원가입</button>
+    </form>
+    <p class="status" id="loginStatus" role="status">로그인 상태 확인 중…</p>
+    <div class="account-actions">
+      <button class="btn" id="retryLogin" type="button" hidden>다시 확인</button>
+      <button class="btn" id="changeAccount" type="button" hidden>로그아웃</button>
+    </div>
+  </div>
+</section>
+<section id="accountBar" class="shell account-bar" aria-label="학습 계정" hidden>
+  <div><strong id="accountEmail"></strong><p class="status" id="syncStatus" role="status"></p></div>
+  <div class="account-actions">
+    <button class="btn" id="syncNow" type="button">새로고침</button>
+    <button class="btn" id="logout" type="button">로그아웃</button>
+  </div>
+</section>
+<main class="shell" id="studyApp" hidden><div class="intro" id="studyIntro"><div><div class="eyebrow">OPIc VOCABULARY</div><h1>오늘도, 새로운 20문제</h1><p class="muted">전체 단어에서 무작위로 뽑아 문장 속에서 익혀보세요.</p></div><button class="btn primary" id="start">새 랜덤 테스트</button></div>
+<div class="pill" id="studyMetrics"><div class="metric"><small>전체 어휘 항목</small><b id="total">470개</b></div><div class="metric"><small>완료한 테스트</small><b id="completed">0회</b></div><div class="metric"><small>누적 오답</small><b id="miss">0개</b></div><button class="orb" id="orb" title="새 랜덤 테스트" aria-label="새 랜덤 테스트"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 3-2 4-4m4-4c1-2 2-4 4-4h3m-4-4 4 4-4 4"/></svg></button></div>
+<div id="testView" class="layout"><div><section class="card quizcard" id="quiz"><div class="row"><div class="mode"><svg viewBox="0 0 24 24"><path d="M4 6h4c4 0 5 12 10 12h2m-4-4 4 4-4 4M4 18h4c2 0 3-2 4-4m2-4c1-2 2-4 4-4h2m-4-4 4 4-4 4"/></svg><span id="counter"></span></div><span class="muted" id="answered"></span></div><div class="bar" role="progressbar" aria-label="응답 진행률" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="progress"></i></div><p class="muted">빈칸에 가장 알맞은 단어 또는 표현을 고르세요.</p><div class="sentence" id="sentence"></div><div class="opts" id="opts"></div><div id="feedback" class="hint hidden" aria-live="polite"></div><div class="nav"><button class="btn" id="prev">← 이전</button><button class="btn primary" id="next">다음 →</button></div><div class="status">키보드 1–4로 보기 선택 · 채점 후 정답 공개</div></section><section id="results" class="card result hidden"></section></div><aside class="card rail"><h2>문항별 진행</h2><p class="muted" id="railProgress" style="margin-top:6px"></p><div id="dots" class="dots"></div><div class="legend" id="legend"><span><i></i>미응답</span><span><i class="filled"></i>응답 완료</span></div><button class="btn primary" id="grade">채점하기</button><p class="status" id="gradeNote" aria-live="polite">미응답은 오답으로 처리되며, 채점 즉시 학습 기록에 저장됩니다.</p><div class="railnote">매번 전체 어휘에서 20문제를 새로 뽑아요. 같은 테스트 안에서는 동일한 정답 표현이 반복되지 않아요.</div><p class="status" id="saved"></p></aside></div>
+<section id="wrongView" class="card listcard hidden">
+  <div class="row listhead">
+    <div><h2>오답 노트</h2><p class="muted" id="wrongCount"></p><p class="status" id="wrongStatus" role="status"></p></div>
+    <div class="row">
+      <button class="btn resetbtn" id="resetWrong">오답 노트 초기화</button>
+      <button class="btn primary" id="review">오답 복습 시작</button>
+    </div>
+  </div>
+  <div id="wrongResetBox" class="resetbox hidden" role="group" aria-label="오답 노트 초기화 확인"></div>
+  <div id="wrongList"></div>
+</section>
+<section id="historyView" class="card listcard hidden"><div class="row listhead"><div><h2>학습 기록</h2><p class="muted">완료한 테스트의 점수와 날짜를 확인하세요.</p><p class="status" id="historyStatus" role="status"></p></div><div class="row"><button class="btn resetbtn" id="resetHistory">학습 기록 초기화</button><button class="btn" id="exportHistory">기록 백업</button><button class="btn" id="importHistory">기록 불러오기</button><input type="file" id="importFile" accept="application/json,.json" hidden></div></div><div id="historyResetBox" class="resetbox hidden" role="group" aria-label="학습 기록 초기화 확인"></div><div id="historyList"></div><div id="historyDetail" class="historyDetail hidden"></div></section>
+<section class="card" id="sentenceLibrary" hidden aria-labelledby="sentenceLibraryTitle">
+  <h2 id="sentenceLibraryTitle">문장 연습</h2>
+  <p class="muted">예문을 찾아 문장 구조를 확인하거나 내 발음을 녹음해 보세요.</p>
+  <div class="sentence-search">
+    <label for="sentenceSearch">예문 검색</label>
+    <input id="sentenceSearch" type="search" autocomplete="off" placeholder="영어 단어, 한국어 뜻, 주제">
+  </div>
+  <p class="status" id="sentenceCount" role="status"></p>
+  <ul id="sentenceList" class="sentence-library-list"></ul>
+  <button class="btn" id="sentenceMore" type="button">더 보기</button>
+</section>
+<section id="customDecksView" class="card deck-screen" aria-label="내 단어장" hidden></section><dialog id="sentenceStudio" class="sentence-studio" aria-labelledby="studioHeading"></dialog>
+</main><footer class="footer"><div class="shell"><div class="source">BellaOPIc_IH_AL_1Words.pdf 기반 · 학습용 예문과 보기<br>완료한 학습 기록과 오답 노트는 로그인한 계정에 저장됩니다.</div><div>wordstay · Study at your pace</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3/dist/umd/supabase.js" integrity="sha384-g8TQpKstPpyDTjwOLNQvGR++9KAGGvtxWv+P5XmDd3QZQx1jie8r1hx0gVpD+cdb" crossorigin="anonymous"></script>
+<script src="./sentence-studio.js"></script>
+<script>
+const bank=[{"id":0,"topic":"사는 곳","w":"house","m":"집, 단독 주택","g":"n","s":"My family lives in a detached ___ with a small garden.","a":"house","opts":["house","size","routine","decaf"]},{"id":1,"topic":"사는 곳","w":"studio","m":"원룸","g":"n","s":"I rent a ___ where my bed and kitchen are in the same room.","a":"studio","opts":["studio","highway","staff","cough"]},{"id":2,"topic":"사는 곳","w":"move in","m":"입주하다, 이사 오다","g":"v","s":"The apartment is ready, so I can ___ next Monday.","a":"move in","opts":["move in","dispose of","throw away","doze off"]},{"id":3,"topic":"사는 곳","w":"neighbor","m":"이웃","g":"n","s":"My next-door ___ helped me carry my groceries upstairs.","a":"neighbor","opts":["neighbor","cycling","environment","attraction"]},{"id":4,"topic":"사는 곳","w":"move out","m":"이사 나가다","g":"v","s":"My lease ends soon, so I need to ___ and return the keys.","a":"move out","opts":["move out","catch up","get on","throw away"]},{"id":5,"topic":"사는 곳","w":"concern","m":"우려, 염려","g":"n","s":"My biggest ___ about this apartment is the noise at night.","a":"concern","opts":["concern","shopping","headache","quality"]},{"id":6,"topic":"사는 곳","w":"rent","m":"임대료, 월세; 빌리다","g":"n","s":"I pay my ___ to the landlord on the first of every month.","a":"rent","opts":["rent","type","abundance","venue"]},{"id":7,"topic":"사는 곳","w":"problem/issue","m":"문제","g":"n","s":"The main ___ with my apartment is that the heater does not work.","a":"problem","opts":["problem","appointment","artist","discount"]},{"id":8,"topic":"사는 곳","w":"deposit","m":"보증금","g":"n","s":"I had to pay a security ___ before signing the lease.","a":"deposit","opts":["deposit","appointment","customer","cough"]},{"id":9,"topic":"사는 곳","w":"break","m":"부수다","g":"v","s":"Be careful not to ___ the glass when you move the table.","a":"break","opts":["break","drink","maintain","reuse"]},{"id":10,"topic":"사는 곳","w":"crack","m":"금; 금이 가다","g":"n","s":"I noticed a thin ___ in the wall above my window.","a":"crack","opts":["crack","artist","holiday","growth"]},{"id":11,"topic":"사는 곳","w":"lease","m":"임대 계약; 계약을 맺다","g":"n","s":"I signed a one-year ___ for my apartment.","a":"lease","opts":["lease","atmosphere","receipt","environment"]},{"id":12,"topic":"사는 곳","w":"leak","m":"새다; 누출","g":"v","s":"Water began to ___ from the pipe under the sink.","a":"leak","opts":["leak","leave","socialize","jog"]},{"id":13,"topic":"사는 곳","w":"couch potato","m":"오랫동안 가만히 TV만 보는 사람","g":"n","s":"On weekends, I become a ___ and watch TV all day.","a":"couch potato","opts":["couch potato","great deal","traditional food","bank teller"]},{"id":14,"topic":"사는 곳","w":"malfunction","m":"제대로 작동하지 않다; 고장","g":"v","s":"The elevator may ___ if its control system is damaged.","a":"malfunction","opts":["malfunction","run","diagnose","choose"]},{"id":15,"topic":"사는 곳","w":"fix/repair","m":"고치다, 수리하다","g":"v","s":"I called a plumber to ___ my broken sink.","a":"fix","opts":["fix","pray","shop","travel"]},{"id":16,"topic":"사는 곳","w":"replace","m":"교체하다","g":"v","s":"The bulb burned out, so I need to ___ it with a new one.","a":"replace","opts":["replace","prevent","climb","arrange"]},{"id":17,"topic":"사는 곳","w":"available","m":"가능한","g":"a","s":"I asked if any rooms were ___ to rent this weekend.","a":"available","opts":["available","pricey","lively","affordable"]},{"id":18,"topic":"사는 곳","w":"area","m":"지역, 면적, 범위","g":"n","s":"I live in a quiet residential ___ near a park.","a":"area","opts":["area","furniture","condition","check-in"]},{"id":19,"topic":"사는 곳","w":"price","m":"가격","g":"n","s":"The ___ of the apartment was too high for my budget.","a":"price","opts":["price","loan","infection","abundance"]},{"id":20,"topic":"사는 곳","w":"renovate","m":"개조하다, 보수하다","g":"v","s":"We plan to ___ our old kitchen by installing new cabinets.","a":"renovate","opts":["renovate","skyrocket","cancel","leave"]},{"id":21,"topic":"사는 곳","w":"renovation","m":"개조, 보수 작업","g":"n","s":"The kitchen ___ took two months to complete.","a":"renovation","opts":["renovation","island","furniture","haircut"]},{"id":22,"topic":"사는 곳","w":"provide information","m":"정보를 제공하다","g":"v","s":"The agent can ___ about the building's rules and facilities.","a":"provide information","opts":["provide information","throw away","tidy up","get on"]},{"id":23,"topic":"사는 곳","w":"interior design","m":"인테리어","g":"n","s":"I love the modern ___ of my apartment, especially the colors and furniture.","a":"interior design","opts":["interior design","blood pressure","long hair","day off"]},{"id":24,"topic":"사는 곳","w":"neighborhood","m":"동네","g":"n","s":"There are several parks and cafes in my ___.","a":"neighborhood","opts":["neighborhood","cashier","island","gathering"]},{"id":25,"topic":"사는 곳","w":"property","m":"재산, 부동산","g":"n","s":"The owner put the rental ___ up for sale.","a":"property","opts":["property","industry","bike","consumption"]},{"id":26,"topic":"사는 곳","w":"consider","m":"고려하다","g":"v","s":"Before choosing a new apartment, I always ___ the commute time.","a":"consider","opts":["consider","play","export","run"]},{"id":27,"topic":"사는 곳","w":"recent","m":"최근의","g":"a","s":"A ___ change in my building is the new security system.","a":"recent","opts":["recent","stunning","heavy","bald"]},{"id":28,"topic":"사는 곳","w":"option","m":"선택, 옵션, 대안","g":"n","s":"Taking the subway is another ___ if the bus is too slow.","a":"option","opts":["option","riverside","storage","destination"]},{"id":29,"topic":"사는 곳","w":"landlord","m":"임대인","g":"n","s":"I contacted my ___ to ask for repairs to the apartment I rent.","a":"landlord","opts":["landlord","customer","industry","innovation"]},{"id":30,"topic":"사는 곳","w":"view","m":"전망; 둘러보다","g":"n","s":"My balcony has a beautiful ___ of the mountains.","a":"view","opts":["view","island","dentist","cancellation"]},{"id":31,"topic":"사는 곳","w":"look for","m":"찾다","g":"v","s":"I need to ___ a new apartment near my workplace.","a":"look for","opts":["look for","dispose of","tidy up","drop off"]},{"id":32,"topic":"사는 곳","w":"real estate","m":"부동산","g":"n","s":"My uncle works in ___, helping people buy and sell houses.","a":"real estate","opts":["real estate","bank teller","mountain range","vacuum cleaner"]},{"id":33,"topic":"사는 곳","w":"vacant","m":"비어 있는","g":"a","s":"The apartment has been ___ since the last tenant left.","a":"vacant","opts":["vacant","online","cultural","affordable"]},{"id":34,"topic":"카페/커피 전문점","w":"calm","m":"잔잔한, 차분한","g":"a","s":"Soft music makes me feel ___ and less anxious.","a":"calm","opts":["calm","available","noisy","stylish"]},{"id":35,"topic":"카페/커피 전문점","w":"atmosphere","m":"분위기","g":"n","s":"The warm lights create a cozy ___ in my favorite cafe.","a":"atmosphere","opts":["atmosphere","product","device","waste"]},{"id":36,"topic":"카페/커피 전문점","w":"communicate","m":"소통하다","g":"v","s":"I use a group chat to ___ with my friends.","a":"communicate","opts":["communicate","request","return","export"]},{"id":37,"topic":"카페/커피 전문점","w":"lighting","m":"조명","g":"n","s":"The cafe uses warm ___ instead of bright fluorescent bulbs.","a":"lighting","opts":["lighting","performance","discount","quality"]},{"id":38,"topic":"카페/커피 전문점","w":"interior design","m":"인테리어","g":"n","s":"The wooden tables and neutral walls are part of the cafe's ___.","a":"interior design","opts":["interior design","cycling lane","online shopping","lovely memory"]},{"id":39,"topic":"카페/커피 전문점","w":"tons of","m":"엄청 많은","g":"q","s":"There are ___ books in this cafe—hundreds of them.","a":"tons of","opts":["tons of","a shortage of","a lack of","a handful of"]},{"id":40,"topic":"카페/커피 전문점","w":"gathering","m":"모임","g":"n","s":"We organized a small ___ of friends at a cafe.","a":"gathering","opts":["gathering","allergy","discount","product"]},{"id":41,"topic":"카페/커피 전문점","w":"lively","m":"활기찬","g":"a","s":"The cafe felt ___, with people laughing and chatting everywhere.","a":"lively","opts":["lively","available","cultural","durable"]},{"id":42,"topic":"카페/커피 전문점","w":"size","m":"사이즈","g":"n","s":"The barista asked what ___ I wanted: small, medium, or large.","a":"size","opts":["size","cash","storage","coupon"]},{"id":43,"topic":"카페/커피 전문점","w":"order","m":"주문하다; 주문","g":"v","s":"I usually ___ an iced latte as soon as I arrive.","a":"order","opts":["order","plan","prevent","reuse"]},{"id":44,"topic":"카페/커피 전문점","w":"friendly","m":"친절한","g":"a","s":"The staff are always ___ and welcome me with a smile.","a":"friendly","opts":["friendly","healthy","calming","fluffy"]},{"id":45,"topic":"카페/커피 전문점","w":"decaf","m":"디카페인","g":"n","s":"I asked for ___ because I wanted coffee without caffeine.","a":"decaf","opts":["decaf","venue","staff","therapy"]},{"id":46,"topic":"카페/커피 전문점","w":"menu","m":"메뉴","g":"n","s":"I checked the ___ to see what drinks were offered.","a":"menu","opts":["menu","transportation","type","destination"]},{"id":47,"topic":"카페/커피 전문점","w":"pay","m":"계산하다, 지불하다","g":"v","s":"Can I ___ for my coffee by card?","a":"pay","opts":["pay","confirm","cheer","reschedule"]},{"id":48,"topic":"술집/바","w":"pub/bar","m":"술집, 펍, 바","g":"n","s":"We went to a local ___ to have a beer after work.","a":"pub","opts":["pub","guest","discount","cooling"]},{"id":49,"topic":"술집/바","w":"drink","m":"술; 마시다","g":"v","s":"I rarely ___ alcohol during the week.","a":"drink","opts":["drink","play","replace","run"]},{"id":50,"topic":"술집/바","w":"hangout spot","m":"술을 마시거나 친구들이 만나는 장소","g":"n","s":"That little bar is our favorite ___ after work.","a":"hangout spot","opts":["hangout spot","online banking","interior design","traffic jam"]},{"id":51,"topic":"술집/바","w":"server","m":"서빙하는 사람","g":"n","s":"Our ___ brought the drinks and took our food order.","a":"server","opts":["server","invitation","congestion","discount"]},{"id":52,"topic":"술집/바","w":"cheers","m":"건배","g":"x","s":"We raised our glasses and said, '___!'","a":"cheers","opts":["cheers","welcome","excuse me","good night"]},{"id":53,"topic":"술집/바","w":"packed","m":"사람 많고 북적이는","g":"a","s":"The bar was so ___ that there were no empty seats.","a":"packed","opts":["packed","stylish","short","unforgettable"]},{"id":54,"topic":"술집/바","w":"grab a drink","m":"한잔하다","g":"v","s":"Would you like to ___ with me after work?","a":"grab a drink","opts":["grab a drink","climb a hill","take a break","ride a bike"]},{"id":55,"topic":"술집/바","w":"sip","m":"천천히 조금씩 마시다","g":"v","s":"I like to ___ my wine slowly rather than finish it quickly.","a":"sip","opts":["sip","consider","jog","increase"]},{"id":56,"topic":"술집/바","w":"sober up","m":"술이 깨다, 정신 차리다","g":"v","s":"He waited until he could ___ before going home.","a":"sober up","opts":["sober up","treat myself","throw away","tidy up"]},{"id":57,"topic":"술집/바","w":"go out for drinks","m":"술 마시러 나가다","g":"v","s":"My coworkers often ___ together on Friday evenings.","a":"go out for drinks","opts":["go out for drinks","buy","arrange","compare"]},{"id":58,"topic":"술집/바","w":"hang out","m":"놀다, 시간을 보내다","g":"v","s":"I like to ___ with my friends without making any special plans.","a":"hang out","opts":["hang out","tidy up","pick up","doze off"]},{"id":59,"topic":"술집/바","w":"tipsy","m":"살짝 취한","g":"a","s":"After just one glass of wine, I felt a little ___.","a":"tipsy","opts":["tipsy","high-interest","offline","accessible"]},{"id":60,"topic":"술집/바","w":"drunk","m":"취한","g":"a","s":"He was so ___ that he could barely walk straight.","a":"drunk","opts":["drunk","broken","calming","heartwarming"]},{"id":61,"topic":"술집/바","w":"noisy","m":"시끄러운","g":"a","s":"The bar was so ___ that I could hardly hear my friend.","a":"noisy","opts":["noisy","quiet","chill","awesome"]},{"id":62,"topic":"술집/바","w":"catch up","m":"근황을 나누다, 따라잡다","g":"v","s":"We hadn't met in months, so we got together to ___ on each other's lives.","a":"catch up","opts":["catch up","pick up","work out","tidy up"]},{"id":63,"topic":"술집/바","w":"socialize","m":"사람들과 어울리다","g":"v","s":"I go to parties to ___ and meet new people.","a":"socialize","opts":["socialize","malfunction","stimulate","return"]},{"id":64,"topic":"공원","w":"go for a walk","m":"산책 가다","g":"v","s":"After dinner, I like to ___ around the neighborhood.","a":"go for a walk","opts":["go for a walk","pray","recommend","compare"]},{"id":65,"topic":"공원","w":"playground","m":"놀이터","g":"n","s":"The children were playing on the swings at the ___.","a":"playground","opts":["playground","dentist","nutrition","coupon"]},{"id":66,"topic":"공원","w":"stroll","m":"산책","g":"n","s":"We took a leisurely ___ through the park after lunch.","a":"stroll","opts":["stroll","landlord","receipt","type"]},{"id":67,"topic":"공원","w":"walking path/trail","m":"산책로","g":"n","s":"A paved ___ runs along the river for pedestrians.","a":"walking path","opts":["walking path","strength training","cycling lane","personal information"]},{"id":68,"topic":"공원","w":"gathering","m":"모임","g":"n","s":"Our family held a small ___ in the park for my birthday.","a":"gathering","opts":["gathering","website","pedestrian","ancestor"]},{"id":69,"topic":"공원","w":"bike/cycle","m":"자전거","g":"n","s":"I rode my ___ to the park instead of taking the bus.","a":"bike","opts":["bike","shopping","ancestor","deposit"]},{"id":70,"topic":"공원","w":"cycling","m":"자전거 타기","g":"n","s":"I enjoy ___ because it lets me exercise on two wheels.","a":"cycling","opts":["cycling","customer","website","perm"]},{"id":71,"topic":"공원","w":"sit on the bench","m":"벤치에 앉다","g":"v","s":"When I get tired of walking, I like to ___ and watch people pass by.","a":"sit on the bench","opts":["sit on the bench","compare","protect","get lost in music"]},{"id":72,"topic":"공원","w":"chill","m":"느긋한, 침착한","g":"a","s":"The park has a really ___ vibe, so I never feel rushed there.","a":"chill","opts":["chill","reasonable","convenient","breathtaking"]},{"id":73,"topic":"공원","w":"Mother Nature","m":"어머니 자연","g":"n","s":"Spending time outdoors helps me feel connected to ___.","a":"Mother Nature","opts":["Mother Nature","traffic light","famous spot","traffic jam"]},{"id":74,"topic":"공원","w":"exercise/workout","m":"운동","g":"n","s":"A morning ___ helps me stay fit and energetic.","a":"exercise","opts":["exercise","manufacturing","connection","crack"]},{"id":75,"topic":"공원","w":"reserve","m":"보존하다","g":"v","s":"The city plans to ___ this area for wildlife and keep it free of development.","a":"reserve","opts":["reserve","cheer","arrive","break"]},{"id":76,"topic":"공원","w":"environment","m":"환경","g":"n","s":"We pick up litter to protect the ___ in our local park.","a":"environment","opts":["environment","condition","development","cash"]},{"id":77,"topic":"공원","w":"unwind","m":"긴장을 풀다","g":"v","s":"After a stressful day, I visit the park to ___ and forget about work.","a":"unwind","opts":["unwind","hike","sort","clap"]},{"id":78,"topic":"공원","w":"jog","m":"조깅하다","g":"v","s":"I usually ___ at a slow, steady pace for thirty minutes.","a":"jog","opts":["jog","exchange","organize","arrange"]},{"id":79,"topic":"공원","w":"run","m":"달리다","g":"v","s":"I try to ___ five kilometers as fast as I can every morning.","a":"run","opts":["run","clap","leave","buy"]},{"id":80,"topic":"공원","w":"peaceful","m":"평화로운","g":"a","s":"The park is incredibly ___ at sunrise, with almost no noise.","a":"peaceful","opts":["peaceful","recyclable","modern","noisy"]},{"id":81,"topic":"공원","w":"facility","m":"시설","g":"n","s":"The park has a new sports ___ with indoor courts.","a":"facility","opts":["facility","website","rehearsal","island"]},{"id":82,"topic":"쇼핑","w":"smartphone/cell phone/mobile phone","m":"핸드폰","g":"n","s":"I use my ___ to shop online wherever I am.","a":"smartphone","opts":["smartphone","decaf","braces","facility"]},{"id":83,"topic":"쇼핑","w":"shop","m":"쇼핑하다","g":"v","s":"I prefer to ___ online rather than visit crowded malls.","a":"shop","opts":["shop","climb","hike","prescribe"]},{"id":84,"topic":"쇼핑","w":"shopping","m":"쇼핑","g":"n","s":"I usually go ___ for clothes on weekends.","a":"shopping","opts":["shopping","view","price","schedule"]},{"id":85,"topic":"쇼핑","w":"rapid","m":"급격한, 신속한","g":"a","s":"There has been a ___ increase in online sales this year.","a":"rapid","opts":["rapid","cheap","trendy","tipsy"]},{"id":86,"topic":"쇼핑","w":"swift","m":"재빠른, 민첩한","g":"a","s":"I appreciated the company's ___ response to my complaint.","a":"swift","opts":["swift","awesome","mind-blowing","chill"]},{"id":87,"topic":"쇼핑","w":"delivery","m":"배송, 택배","g":"n","s":"The store offers free ___ to my home.","a":"delivery","opts":["delivery","orchestra","option","payment"]},{"id":88,"topic":"쇼핑","w":"buy","m":"사다","g":"v","s":"I need to ___ a new pair of shoes before my trip.","a":"buy","opts":["buy","bow","socialize","organize"]},{"id":89,"topic":"쇼핑","w":"purchase","m":"구매하다","g":"v","s":"You can ___ this product directly from the official website.","a":"purchase","opts":["purchase","shave","compare","advertise"]},{"id":90,"topic":"쇼핑","w":"order","m":"주문하다","g":"v","s":"I often ___ groceries online and have them delivered.","a":"order","opts":["order","leak","recycle","replace"]},{"id":91,"topic":"쇼핑","w":"compare","m":"비교하다","g":"v","s":"I always ___ prices from several stores before buying anything.","a":"compare","opts":["compare","unwind","climb","clap"]},{"id":92,"topic":"쇼핑","w":"online","m":"온라인으로","g":"r","s":"I bought my new laptop ___ without visiting a physical store.","a":"online","opts":["online","by hand","in advance","by accident"]},{"id":93,"topic":"쇼핑","w":"offline","m":"오프라인으로","g":"r","s":"I prefer to shop ___ in physical stores so I can try things on.","a":"offline","opts":["offline","in advance","by accident","at midnight"]},{"id":94,"topic":"쇼핑","w":"receipt","m":"영수증","g":"n","s":"Keep your ___ as proof that you paid for the item.","a":"receipt","opts":["receipt","payment","advice","website"]},{"id":95,"topic":"쇼핑","w":"market","m":"시장","g":"n","s":"I buy fresh vegetables at the traditional ___ near my home.","a":"market","opts":["market","neighborhood","accommodation","destination"]},{"id":96,"topic":"쇼핑","w":"mall","m":"쇼핑몰","g":"n","s":"The new shopping ___ has dozens of stores and a food court.","a":"mall","opts":["mall","gathering","passport","deposit"]},{"id":97,"topic":"쇼핑","w":"store","m":"상점","g":"n","s":"There is a clothing ___ on the corner of my street.","a":"store","opts":["store","staycation","house","pain"]},{"id":98,"topic":"쇼핑","w":"shop","m":"가게, 작은 상점","g":"n","s":"My favorite little coffee ___ is next to the station.","a":"shop","opts":["shop","perm","haircut","invitation"]},{"id":99,"topic":"쇼핑","w":"convenient","m":"편리한","g":"a","s":"Online shopping is ___ because I can do it from home.","a":"convenient","opts":["convenient","heavy","breathtaking","moving"]},{"id":100,"topic":"쇼핑","w":"offer","m":"제공하다, 제안하다","g":"v","s":"The store will ___ a discount to first-time customers.","a":"offer","opts":["offer","reschedule","rush","leave"]},{"id":101,"topic":"쇼핑","w":"discount","m":"할인","g":"n","s":"I got a 20 percent ___ on this jacket.","a":"discount","opts":["discount","orchestra","heating","style"]},{"id":102,"topic":"쇼핑","w":"coupon","m":"쿠폰","g":"n","s":"I entered a digital ___ at checkout to save ten dollars.","a":"coupon","opts":["coupon","clinic","decaf","therapy"]},{"id":103,"topic":"쇼핑","w":"return","m":"반품하다","g":"v","s":"The shoes don't fit, so I want to ___ them and get my money back.","a":"return","opts":["return","protect","join","break"]},{"id":104,"topic":"쇼핑","w":"exchange","m":"교환하다; 교환","g":"v","s":"Can I ___ this shirt for a larger size?","a":"exchange","opts":["exchange","celebrate","increase","advertise"]},{"id":105,"topic":"쇼핑","w":"shelf","m":"선반","g":"n","s":"The product was on the top ___, too high for me to reach.","a":"shelf","opts":["shelf","patient","salon","type"]},{"id":106,"topic":"쇼핑","w":"cashier","m":"계산원","g":"n","s":"The ___ scanned my items and gave me my change.","a":"cashier","opts":["cashier","property","venue","fever"]},{"id":107,"topic":"쇼핑","w":"staff","m":"직원","g":"n","s":"The store's ___ helped me find the right size.","a":"staff","opts":["staff","braces","stroll","account"]},{"id":108,"topic":"쇼핑","w":"customer","m":"고객","g":"n","s":"Every ___ who buys something receives a receipt.","a":"customer","opts":["customer","neighborhood","gathering","cost"]},{"id":109,"topic":"쇼핑","w":"cash","m":"현금","g":"n","s":"I paid in ___ using bills and coins instead of a card.","a":"cash","opts":["cash","tooth","suite","island"]},{"id":110,"topic":"쇼핑","w":"item","m":"물건","g":"n","s":"This is the only ___ in my shopping cart.","a":"item","opts":["item","customer","schedule","routine"]},{"id":111,"topic":"쇼핑","w":"product","m":"제품","g":"n","s":"The company launched a new skin care ___ last month.","a":"product","opts":["product","stroll","braces","price"]},{"id":112,"topic":"쇼핑","w":"goods","m":"상품","g":"n","s":"The store sells household ___ such as towels and dishes.","a":"goods","opts":["goods","attraction","advice","helmet"]},{"id":113,"topic":"쇼핑","w":"great deal","m":"좋은 거래, 좋은 혜택","g":"n","s":"I got a ___ on these shoes: they were half price.","a":"great deal","opts":["great deal","curly hair","brass instruments","cycling lane"]},{"id":114,"topic":"쇼핑","w":"price tag","m":"가격표","g":"n","s":"I checked the ___ attached to the jacket to see how much it cost.","a":"price tag","opts":["price tag","day off","parking lot","cycling lane"]},{"id":115,"topic":"쇼핑","w":"customer service","m":"고객 서비스","g":"n","s":"I contacted ___ to complain about a damaged delivery.","a":"customer service","opts":["customer service","interior design","financial services","plastic bag"]},{"id":116,"topic":"쇼핑","w":"opening hour","m":"영업 시간","g":"n","s":"According to the sign, the store has a new ___ of 10 a.m. instead of 9 a.m.","a":"opening hour","opts":["opening hour","parking lot","storage capacity","late checkout"]},{"id":117,"topic":"쇼핑","w":"window display","m":"진열창","g":"n","s":"The mannequins in the ___ caught my eye from the street.","a":"window display","opts":["window display","famous spot","holiday spirit","intense exercise"]},{"id":118,"topic":"영화","w":"pick up","m":"수령하다","g":"v","s":"I need to ___ my movie tickets at the counter.","a":"pick up","opts":["pick up","tidy up","provide information","dispose of"]},{"id":119,"topic":"영화","w":"go to the movies","m":"영화 보러 가다","g":"v","s":"My friends and I often ___ to watch the latest releases.","a":"go to the movies","opts":["go to the movies","recycle","maintain","trim"]},{"id":120,"topic":"영화","w":"atmosphere/vibe","m":"분위기","g":"n","s":"I like the cozy ___ of that small movie theater.","a":"atmosphere","opts":["atmosphere","recycling","furniture","advice"]},{"id":121,"topic":"영화","w":"genre","m":"장르","g":"n","s":"My favorite film ___ is romantic comedy.","a":"genre","opts":["genre","audience","immunity","riverside"]},{"id":122,"topic":"영화","w":"type","m":"종류","g":"n","s":"What ___ of movie do you usually watch?","a":"type","opts":["type","climate","problem","therapy"]},{"id":123,"topic":"영화","w":"style","m":"스타일","g":"n","s":"I love the director's unique visual ___, with bold colors and unusual camera angles.","a":"style","opts":["style","connection","tradition","check-in"]},{"id":124,"topic":"영화","w":"venue/place","m":"장소","g":"n","s":"We chose a small theater as the ___ for the film festival.","a":"venue","opts":["venue","innovation","environment","highway"]},{"id":125,"topic":"영화","w":"awesome/excellent","m":"멋진, 훌륭한","g":"a","s":"The movie was ___—I loved every minute of it.","a":"awesome","opts":["awesome","accessible","competitive","fluffy"]},{"id":126,"topic":"영화","w":"moving/touching","m":"감동적인","g":"a","s":"The reunion scene was so ___ that I cried.","a":"moving","opts":["moving","cheap","inexpensive","offline"]},{"id":127,"topic":"영화","w":"available","m":"가능한, 남아 있는","g":"a","s":"Are there any seats ___ for the evening screening?","a":"available","opts":["available","wireless","foldable","noisy"]},{"id":128,"topic":"영화","w":"book a ticket","m":"티켓을 예매하다","g":"v","s":"I usually ___ in advance to make sure I get a seat.","a":"book a ticket","opts":["book a ticket","take a break","get a haircut","climb a hill"]},{"id":129,"topic":"영화","w":"ticket price","m":"티켓 가격","g":"n","s":"The ___ for the movie was twelve dollars.","a":"ticket price","opts":["ticket price","mountain range","special period","customer service"]},{"id":130,"topic":"영화","w":"online booking","m":"온라인 예매","g":"n","s":"I use ___ to reserve my movie seats through the theater's website.","a":"online booking","opts":["online booking","curly hair","personal information","room key"]},{"id":131,"topic":"영화","w":"buy 1, get 1 free","m":"1+1 할인","g":"x","s":"The theater had a ___ promotion, so we paid for only one of our two tickets.","a":"buy 1, get 1 free","opts":["buy 1, get 1 free","sold out","members only","no refunds"]},{"id":132,"topic":"영화","w":"box office","m":"매표소","g":"n","s":"We bought our tickets in person at the theater's ___.","a":"box office","opts":["box office","traffic light","non-smoking room","bank manager"]},{"id":133,"topic":"영화","w":"lovely memory","m":"사랑스러운 기억","g":"n","s":"Watching that movie with my grandmother is a ___ I will always treasure.","a":"lovely memory","opts":["lovely memory","storage capacity","trash can","mountain range"]},{"id":134,"topic":"영화","w":"filled with love","m":"사랑으로 가득 찬","g":"p","s":"The story of the couple's life together was ___.","a":"filled with love","opts":["filled with love","out of stock","under repair","made of plastic"]},{"id":135,"topic":"콘서트 & 공연","w":"perform","m":"공연하다","g":"v","s":"The band will ___ live in Seoul next month.","a":"perform","opts":["perform","recommend","prepare","prevent"]},{"id":136,"topic":"콘서트 & 공연","w":"performance","m":"공연","g":"n","s":"The dancers gave an amazing ___ on stage last night.","a":"performance","opts":["performance","store","withdrawal","price"]},{"id":137,"topic":"콘서트 & 공연","w":"venue","m":"장소, 개최지","g":"n","s":"The concert's ___ is a large stadium downtown.","a":"venue","opts":["venue","blessing","cash","development"]},{"id":138,"topic":"콘서트 & 공연","w":"stage","m":"무대","g":"n","s":"The singer walked onto the ___ as the audience cheered.","a":"stage","opts":["stage","concern","helmet","weather"]},{"id":139,"topic":"콘서트 & 공연","w":"artist","m":"예술가","g":"n","s":"The festival features a local ___ who combines painting and music.","a":"artist","opts":["artist","instrument","quality","island"]},{"id":140,"topic":"콘서트 & 공연","w":"singer","m":"가수","g":"n","s":"My favorite ___ has an incredibly powerful voice.","a":"singer","opts":["singer","device","environment","coupon"]},{"id":141,"topic":"콘서트 & 공연","w":"backstage","m":"무대 뒤 공간","g":"r","s":"After the show, we were invited ___ to meet the performers.","a":"backstage","opts":["backstage","uphill","overseas","downstairs"]},{"id":142,"topic":"콘서트 & 공연","w":"audience","m":"관객","g":"n","s":"The ___ stood up and applauded at the end of the concert.","a":"audience","opts":["audience","cough","website","ancestor"]},{"id":143,"topic":"콘서트 & 공연","w":"intermission","m":"휴식 시간, 중간 휴식","g":"n","s":"We bought snacks during the fifteen-minute ___ between acts.","a":"intermission","opts":["intermission","coastline","destination","market"]},{"id":144,"topic":"콘서트 & 공연","w":"rehearsal","m":"리허설","g":"n","s":"The musicians had a final ___ before the actual concert.","a":"rehearsal","opts":["rehearsal","lease","gathering","connection"]},{"id":145,"topic":"콘서트 & 공연","w":"orchestra","m":"오케스트라","g":"n","s":"A full ___ of violinists, cellists, and other musicians played the symphony.","a":"orchestra","opts":["orchestra","flight","environment","cash"]},{"id":146,"topic":"콘서트 & 공연","w":"emotional","m":"감정적인, 감동적인","g":"a","s":"I became very ___ when the singer dedicated a song to her late father.","a":"emotional","opts":["emotional","chill","cheap","durable"]},{"id":147,"topic":"콘서트 & 공연","w":"practice","m":"연습하다; 연습","g":"v","s":"I need to ___ singing every day before the performance.","a":"practice","opts":["practice","unwind","organize","hike"]},{"id":148,"topic":"콘서트 & 공연","w":"great passion","m":"대단한 열정","g":"n","s":"She has a ___ for music and spends all her free time composing songs.","a":"great passion","opts":["great passion","box office","social media","long hair"]},{"id":149,"topic":"콘서트 & 공연","w":"play","m":"연주하다; 연극","g":"v","s":"My brother can ___ the piano very well.","a":"play","opts":["play","arrive","trim","prevent"]},{"id":150,"topic":"콘서트 & 공연","w":"staff","m":"관계자","g":"n","s":"The event ___ checked tickets and showed us to our seats.","a":"staff","opts":["staff","cycling","facility","gathering"]},{"id":151,"topic":"콘서트 & 공연","w":"enjoy","m":"즐기다","g":"v","s":"I always ___ listening to live music with my friends.","a":"enjoy","opts":["enjoy","trim","hike","break"]},{"id":152,"topic":"콘서트 & 공연","w":"light show","m":"조명 쇼","g":"n","s":"Colorful lasers and flashing lights created an amazing ___ during the concert.","a":"light show","opts":["light show","emergency room","traffic jam","interior design"]},{"id":153,"topic":"콘서트 & 공연","w":"unforgettable","m":"잊을 수 없는","g":"a","s":"It was such an ___ concert that I still remember every song years later.","a":"unforgettable","opts":["unforgettable","online","available","affordable"]},{"id":154,"topic":"콘서트 & 공연","w":"emotional","m":"감동적인, 감정을 자극하는","g":"a","s":"The singer's ___ tribute to her mother brought tears to my eyes.","a":"emotional","opts":["emotional","recyclable","competitive","convenient"]},{"id":155,"topic":"콘서트 & 공연","w":"breathtaking","m":"숨이 멎을 만큼 아름다운","g":"a","s":"The stage looked ___, with thousands of lights sparkling like stars.","a":"breathtaking","opts":["breathtaking","rusty","steep","vacant"]},{"id":156,"topic":"콘서트 & 공연","w":"heartwarming","m":"마음이 따뜻해지는","g":"a","s":"It was ___ to see the singer invite a young fan onto the stage.","a":"heartwarming","opts":["heartwarming","chill","steep","durable"]},{"id":157,"topic":"콘서트 & 공연","w":"spectacular","m":"멋진, 장관을 이루는","g":"a","s":"The concert ended with a ___ display of fireworks.","a":"spectacular","opts":["spectacular","durable","recyclable","chill"]},{"id":158,"topic":"콘서트 & 공연","w":"stunning","m":"굉장히 인상적인","g":"a","s":"The singer wore a ___ silver dress that drew everyone's attention.","a":"stunning","opts":["stunning","wild","sociable","soothing"]},{"id":159,"topic":"콘서트 & 공연","w":"mind-blowing","m":"충격적인, 놀라운","g":"a","s":"The special effects were absolutely ___; I couldn't believe what I was seeing.","a":"mind-blowing","opts":["mind-blowing","foldable","offline","lively"]},{"id":160,"topic":"콘서트 & 공연","w":"clap","m":"박수치다","g":"v","s":"Everyone began to ___ their hands when the song ended.","a":"clap","opts":["clap","travel","relax","hum"]},{"id":161,"topic":"콘서트 & 공연","w":"cheer","m":"응원하다, 함성 지르다","g":"v","s":"Fans began to ___ loudly when their favorite singer appeared.","a":"cheer","opts":["cheer","socialize","bow","cut"]},{"id":162,"topic":"콘서트 & 공연","w":"shout out","m":"소리 지르다","g":"v","s":"Fans would ___ the singer's name between songs.","a":"shout out","opts":["shout out","doze off","move out","get on"]},{"id":163,"topic":"음악","w":"get lost in music","m":"음악에 빠지다","g":"v","s":"When I put on my headphones, I often ___ and lose track of time.","a":"get lost in music","opts":["get lost in music","reduce","binge-watch","plan"]},{"id":164,"topic":"음악","w":"get immersed in music","m":"음악에 몰두하다","g":"v","s":"I close my eyes to ___ and focus entirely on the sounds.","a":"get immersed in music","opts":["get immersed in music","get on","recommend","book a ticket"]},{"id":165,"topic":"음악","w":"snap my fingers","m":"손가락을 튕기다","g":"v","s":"I can't help but ___ along to the rhythm.","a":"snap my fingers","opts":["snap my fingers","get a haircut","grab a drink","book a ticket"]},{"id":166,"topic":"음악","w":"hum","m":"흥얼거리다","g":"v","s":"I often ___ a tune with my mouth closed while cooking.","a":"hum","opts":["hum","organize","reuse","fix"]},{"id":167,"topic":"음악","w":"calming","m":"진정시키는","g":"a","s":"The soft piano melody has a ___ effect on my nerves.","a":"calming","opts":["calming","stylish","magnificent","warm"]},{"id":168,"topic":"음악","w":"soothing","m":"마음을 진정시키는","g":"a","s":"I listen to ___ music to ease my stress before bed.","a":"soothing","opts":["soothing","offline","packed","wireless"]},{"id":169,"topic":"음악","w":"chill","m":"느긋한, 편안한","g":"a","s":"I prefer ___ music with a slow tempo when I study.","a":"chill","opts":["chill","accessible","hilarious","reasonable"]},{"id":170,"topic":"음악","w":"intense","m":"강렬한","g":"a","s":"The heavy drums and loud guitars make the song sound ___.","a":"intense","opts":["intense","fluffy","convenient","lively"]},{"id":171,"topic":"음악","w":"instrument","m":"악기","g":"n","s":"The violin is the first musical ___ I learned to play.","a":"instrument","opts":["instrument","lighting","loan","intermission"]},{"id":172,"topic":"음악","w":"brass instruments","m":"금관 악기","g":"n","s":"Trumpets and trombones are examples of ___.","a":"brass instruments","opts":["brass instruments","box office","holiday spirit","online booking"]},{"id":173,"topic":"음악","w":"electronic instruments","m":"전자 악기","g":"n","s":"Synthesizers are ___ that generate sound electronically.","a":"electronic instruments","opts":["electronic instruments","recycling bin","special period","curly hair"]},{"id":174,"topic":"자전거","w":"work out","m":"운동하다","g":"v","s":"I try to ___ at the gym three times a week.","a":"work out","opts":["work out","hang out","tidy up","catch up"]},{"id":175,"topic":"자전거","w":"intense exercise","m":"격렬한 운동","g":"n","s":"Sprinting uphill is a form of ___ that really raises my heart rate.","a":"intense exercise","opts":["intense exercise","holiday spirit","brass instruments","room service"]},{"id":176,"topic":"자전거","w":"ride a bike","m":"자전거를 타다","g":"v","s":"I learned to ___ without training wheels when I was six.","a":"ride a bike","opts":["ride a bike","grow","drink","trim"]},{"id":177,"topic":"자전거","w":"climb a hill","m":"언덕을 오르다","g":"v","s":"It takes a lot of effort to ___ on my bicycle.","a":"climb a hill","opts":["climb a hill","rest","prescribe","doze off"]},{"id":178,"topic":"자전거","w":"cycling lane","m":"자전거 도로","g":"n","s":"I always use the designated ___ to stay away from cars.","a":"cycling lane","opts":["cycling lane","vacuum cleaner","bank teller","non-smoking room"]},{"id":179,"topic":"자전거","w":"steep","m":"가파른","g":"a","s":"The road was so ___ that I had to get off my bike and push it uphill.","a":"steep","opts":["steep","fluffy","heartwarming","tipsy"]},{"id":180,"topic":"자전거","w":"durable","m":"내구성이 강한","g":"a","s":"I need a ___ bicycle that will last for many years.","a":"durable","opts":["durable","chill","broken","foldable"]},{"id":181,"topic":"자전거","w":"helmet","m":"헬멧","g":"n","s":"I always wear a ___ to protect my head when cycling.","a":"helmet","opts":["helmet","quality","deposit","website"]},{"id":182,"topic":"자전거","w":"strength training","m":"체력 훈련","g":"n","s":"I do ___ with weights to build stronger muscles.","a":"strength training","opts":["strength training","holiday spirit","family gathering","curly hair"]},{"id":183,"topic":"자전거","w":"health","m":"건강","g":"n","s":"Regular cycling has improved my overall ___.","a":"health","opts":["health","quality","attraction","passport"]},{"id":184,"topic":"자전거","w":"routine","m":"루틴","g":"n","s":"Cycling to work has become part of my daily ___.","a":"routine","opts":["routine","perm","atmosphere","price"]},{"id":185,"topic":"자전거","w":"to stay in shape","m":"몸매를 유지하기 위해","g":"t","s":"I cycle every morning ___ rather than to compete in races.","a":"to stay in shape","opts":["to stay in shape","to catch a flight","to pay my rent","to book a ticket"]},{"id":186,"topic":"자전거","w":"eco-friendly","m":"친환경적인","g":"a","s":"Cycling is an ___ way to get around because it produces no exhaust fumes.","a":"eco-friendly","opts":["eco-friendly","intense","emotional","empty"]},{"id":187,"topic":"자전거","w":"light","m":"가벼운","g":"a","s":"My new bike is so ___ in weight that I can carry it up the stairs easily.","a":"light","opts":["light","vacant","modern","vibrant"]},{"id":188,"topic":"자전거","w":"heavy","m":"무거운","g":"a","s":"The old bike was too ___ for me to lift.","a":"heavy","opts":["heavy","healthy","recyclable","magnificent"]},{"id":189,"topic":"자전거","w":"stylish","m":"스타일리시한, 멋진","g":"a","s":"I chose a ___ helmet because I liked its fashionable design.","a":"stylish","opts":["stylish","healthy","recent","fluffy"]},{"id":190,"topic":"자전거","w":"rusty","m":"녹슨","g":"a","s":"After years in the rain, the bicycle chain became ___.","a":"rusty","opts":["rusty","breathtaking","intense","cultural"]},{"id":191,"topic":"집에서 보내는 휴가","w":"staycation","m":"집에서 보내는 휴가","g":"n","s":"Instead of traveling abroad, I decided to have a ___ at home.","a":"staycation","opts":["staycation","feature","cooling","style"]},{"id":192,"topic":"집에서 보내는 휴가","w":"day off","m":"휴일, 쉬는 날","g":"n","s":"I have a ___ tomorrow, so I don't need to go to work.","a":"day off","opts":["day off","walking path","mountain range","social media"]},{"id":193,"topic":"집에서 보내는 휴가","w":"take a break","m":"잠깐 쉬다","g":"v","s":"I've been working for hours, so I need to ___ for ten minutes.","a":"take a break","opts":["take a break","climb a hill","grab a drink","ride a bike"]},{"id":194,"topic":"집에서 보내는 휴가","w":"comfort","m":"편안함","g":"n","s":"I enjoy the ___ of my own bed during a holiday at home.","a":"comfort","opts":["comfort","price","pain","landlord"]},{"id":195,"topic":"집에서 보내는 휴가","w":"leisure","m":"여가","g":"n","s":"Reading novels is one of my favorite ___ activities.","a":"leisure","opts":["leisure","deposit","performance","neighborhood"]},{"id":196,"topic":"집에서 보내는 휴가","w":"doze off","m":"잠이 들다, 졸다","g":"v","s":"I sometimes ___ on the sofa while watching late-night TV.","a":"doze off","opts":["doze off","get off","drop off","pick up"]},{"id":197,"topic":"집에서 보내는 휴가","w":"binge-watch","m":"몰아서 보다","g":"v","s":"I plan to ___ an entire season of my favorite TV show this weekend.","a":"binge-watch","opts":["binge-watch","sort","leak","choose"]},{"id":198,"topic":"집에서 보내는 휴가","w":"treat oneself","m":"자신에게 보상을 주다","g":"v","s":"After a hard week, I like to ___ to a nice meal.","a":"treat myself","opts":["treat myself","hang out","sober up","move in"]},{"id":199,"topic":"집에서 보내는 휴가","w":"fluffy","m":"솜털 같은, 푹신푹신한","g":"a","s":"I bought a ___ blanket that feels soft like a cloud.","a":"fluffy","opts":["fluffy","wild","pricey","secure"]},{"id":200,"topic":"집에서 보내는 휴가","w":"warm","m":"따뜻한, 포근한","g":"a","s":"I like to stay ___ under a thick blanket on cold winter nights.","a":"warm","opts":["warm","accessible","packed","spectacular"]},{"id":201,"topic":"집에서 보내는 휴가","w":"tidy up","m":"정리하다, 청소하다","g":"v","s":"I need to ___ my room and put everything back in its place.","a":"tidy up","opts":["tidy up","catch up","pick up","get off"]},{"id":202,"topic":"집에서 보내는 휴가","w":"organize","m":"정리하다","g":"v","s":"I want to ___ my books by subject and author.","a":"organize","opts":["organize","trim","travel","commute"]},{"id":203,"topic":"집에서 보내는 휴가","w":"vacuum cleaner","m":"진공 청소기","g":"n","s":"I use a ___ to remove dust from the carpet.","a":"vacuum cleaner","opts":["vacuum cleaner","wavy hair","storage capacity","hangout spot"]},{"id":204,"topic":"집에서 보내는 휴가","w":"relax","m":"정신적 긴장을 풀다","g":"v","s":"I like to ___ by listening to gentle music after work.","a":"relax","opts":["relax","reduce","arrange","book"]},{"id":205,"topic":"집에서 보내는 휴가","w":"rest","m":"육체적 휴식을 취하다","g":"v","s":"My legs are tired after the hike, so I need to ___ for a while.","a":"rest","opts":["rest","order","decline","purchase"]},{"id":206,"topic":"집에서 보내는 휴가","w":"chill","m":"편히 쉬다, 느긋하게 지내다","g":"v","s":"On Sunday, I just want to ___ on the sofa with no plans.","a":"chill","opts":["chill","arrange","drink","recycle"]},{"id":207,"topic":"집에서 보내는 휴가","w":"unwind","m":"긴장을 풀다, 여유를 가지다","g":"v","s":"A hot bath helps me ___ after a stressful week.","a":"unwind","opts":["unwind","leave","celebrate","stimulate"]},{"id":208,"topic":"여행","w":"travel","m":"여행하다","g":"v","s":"I want to ___ around Europe by train next summer.","a":"travel","opts":["travel","clap","recycle","leak"]},{"id":209,"topic":"여행","w":"climate","m":"기후","g":"n","s":"The region has a tropical ___, with high temperatures throughout the year.","a":"climate","opts":["climate","material","singer","concern"]},{"id":210,"topic":"여행","w":"weather","m":"날씨","g":"n","s":"I checked the ___ forecast to see if it would rain tomorrow.","a":"weather","opts":["weather","transaction","server","store"]},{"id":211,"topic":"여행","w":"suitcase","m":"여행 가방","g":"n","s":"I packed all my clothes in a large rolling ___.","a":"suitcase","opts":["suitcase","surgery","dentist","routine"]},{"id":212,"topic":"여행","w":"book/reserve","m":"예약하다","g":"v","s":"I need to ___ a hotel room before the holiday season begins.","a":"book","opts":["book","discuss","perform","prevent"]},{"id":213,"topic":"여행","w":"night market","m":"야시장","g":"n","s":"We visited a ___ to try street food after sunset.","a":"night market","opts":["night market","financial services","traffic jam","real estate"]},{"id":214,"topic":"여행","w":"tour","m":"관광","g":"n","s":"We joined a guided ___ to learn about the city's history.","a":"tour","opts":["tour","rehearsal","neighborhood","atmosphere"]},{"id":215,"topic":"여행","w":"flight","m":"비행, 항공편","g":"n","s":"My ___ to Sydney leaves at 9 a.m. from Incheon Airport.","a":"flight","opts":["flight","shelf","routine","braces"]},{"id":216,"topic":"여행","w":"passport","m":"여권","g":"n","s":"The immigration officer asked to see my ___ at the border.","a":"passport","opts":["passport","store","highway","area"]},{"id":217,"topic":"여행","w":"attraction","m":"명소","g":"n","s":"The palace is a popular tourist ___ that draws thousands of visitors.","a":"attraction","opts":["attraction","sustainability","tooth","appointment"]},{"id":218,"topic":"여행","w":"famous spot","m":"유명한 장소","g":"n","s":"That waterfall is a ___ for tourists who want to take photos.","a":"famous spot","opts":["famous spot","curly hair","parking lot","social media"]},{"id":219,"topic":"여행","w":"schedule","m":"일정; 일정을 정하다","g":"n","s":"My travel ___ lists the times of my flights and tours.","a":"schedule","opts":["schedule","health","pub","studio"]},{"id":220,"topic":"여행","w":"plan","m":"계획; 계획하다","g":"v","s":"I like to ___ my trips carefully before I leave home.","a":"plan","opts":["plan","relax","play","recycle"]},{"id":221,"topic":"여행","w":"accommodation","m":"숙박","g":"n","s":"We found affordable ___ for three nights near the beach.","a":"accommodation","opts":["accommodation","allergy","sustainability","vitamins"]},{"id":222,"topic":"여행","w":"destination","m":"여행지","g":"n","s":"Jeju Island is my favorite holiday ___.","a":"destination","opts":["destination","studio","shopping","deposit"]},{"id":223,"topic":"여행","w":"expense","m":"비용","g":"n","s":"The biggest ___ of my trip was the airfare.","a":"expense","opts":["expense","stroll","symptom","discount"]},{"id":224,"topic":"여행","w":"route","m":"경로, 루트","g":"n","s":"We chose a scenic ___ that took us along the coast.","a":"route","opts":["route","patient","type","lease"]},{"id":225,"topic":"여행","w":"advice","m":"조언, 팁","g":"n","s":"My friend gave me some useful ___ about traveling alone.","a":"advice","opts":["advice","patient","cashier","sustainability"]},{"id":226,"topic":"호텔","w":"reservation","m":"예약","g":"n","s":"I have a ___ under my name for two nights at this hotel.","a":"reservation","opts":["reservation","gathering","staff","concern"]},{"id":227,"topic":"호텔","w":"check-in","m":"체크인","g":"n","s":"Hotel ___ begins at 3 p.m., when guests can collect their keys.","a":"check-in","opts":["check-in","development","area","braces"]},{"id":228,"topic":"호텔","w":"front desk","m":"프런트 데스크","g":"n","s":"I went to the ___ in the lobby to ask for my room number.","a":"front desk","opts":["front desk","night market","emergency room","hangout spot"]},{"id":229,"topic":"호텔","w":"room key","m":"객실 열쇠","g":"n","s":"I couldn't unlock the hotel door because I had lost my ___.","a":"room key","opts":["room key","real estate","wavy hair","blood pressure"]},{"id":230,"topic":"호텔","w":"suite","m":"스위트 룸","g":"n","s":"We stayed in a hotel ___ with a separate living room and bedroom.","a":"suite","opts":["suite","growth","island","environment"]},{"id":231,"topic":"호텔","w":"amenities","m":"호텔 제공 편의 시설","g":"n","s":"The hotel's ___ include a swimming pool, a gym, and free Wi-Fi.","a":"amenities","opts":["amenities","braces","furniture","schedule"]},{"id":232,"topic":"호텔","w":"room service","m":"룸 서비스","g":"n","s":"I ordered dinner through ___ and had it delivered to my hotel room.","a":"room service","opts":["room service","Mother Nature","vacuum cleaner","mountain range"]},{"id":233,"topic":"호텔","w":"late checkout","m":"늦은 체크아웃 옵션","g":"n","s":"I requested ___ so I could keep my hotel room until 2 p.m.","a":"late checkout","opts":["late checkout","special period","bank manager","internet addiction"]},{"id":234,"topic":"호텔","w":"refund","m":"환불","g":"n","s":"The hotel gave me a full ___ after charging me twice.","a":"refund","opts":["refund","furniture","renovation","comfort"]},{"id":235,"topic":"호텔","w":"arrange","m":"조정하다, 마련하다 (자료: 변경하다)","g":"v","s":"Can you ___ for me to move to a different room tomorrow?","a":"arrange","opts":["arrange","recycle","attend","jog"]},{"id":236,"topic":"호텔","w":"request","m":"요청하다","g":"v","s":"I'd like to ___ an extra towel for my room.","a":"request","opts":["request","dye","cheer","jog"]},{"id":237,"topic":"호텔","w":"stay","m":"숙박하다, 머무르다","g":"v","s":"We decided to ___ at a hotel near the station for two nights.","a":"stay","opts":["stay","reuse","clap","dye"]},{"id":238,"topic":"호텔","w":"arrive","m":"도착하다","g":"v","s":"We expect to ___ at the hotel around 7 p.m.","a":"arrive","opts":["arrive","decline","recommend","break"]},{"id":239,"topic":"호텔","w":"leave","m":"떠나다","g":"v","s":"We need to ___ the hotel before noon to catch our flight.","a":"leave","opts":["leave","grow","recover","travel"]},{"id":240,"topic":"호텔","w":"cancellation","m":"예약 취소","g":"n","s":"The hotel's ___ policy explains how to cancel a booking without a fee.","a":"cancellation","opts":["cancellation","shop","website","quality"]},{"id":241,"topic":"호텔","w":"guest","m":"손님","g":"n","s":"Each hotel ___ receives a complimentary bottle of water.","a":"guest","opts":["guest","holiday","stage","deposit"]},{"id":242,"topic":"호텔","w":"non-smoking room","m":"금연 객실","g":"n","s":"I booked a ___ because I don't want my room to smell of cigarettes.","a":"non-smoking room","opts":["non-smoking room","recycling bin","real estate","financial services"]},{"id":243,"topic":"재활용","w":"recycling","m":"재활용","g":"n","s":"Our apartment has a separate area for ___, where we sort used paper and plastic.","a":"recycling","opts":["recycling","highway","shortage","audience"]},{"id":244,"topic":"재활용","w":"recycle","m":"재활용하다","g":"v","s":"We should ___ empty cans so the metal can be made into new products.","a":"recycle","opts":["recycle","grow","export","pay"]},{"id":245,"topic":"재활용","w":"plastic bag","m":"비닐봉지","g":"n","s":"I try not to use a single-use ___ when buying groceries.","a":"plastic bag","opts":["plastic bag","parking lot","non-smoking room","internet addiction"]},{"id":246,"topic":"재활용","w":"dispose of","m":"처리하다, 폐기하다","g":"v","s":"We must ___ old batteries safely at a collection point.","a":"dispose of","opts":["dispose of","provide information","work out","look for"]},{"id":247,"topic":"재활용","w":"sort","m":"분류하다","g":"v","s":"I ___ my waste into paper, glass, and plastic before taking it outside.","a":"sort","opts":["sort","replace","recommend","grow"]},{"id":248,"topic":"재활용","w":"material","m":"재료","g":"n","s":"Glass is a ___ that can be recycled repeatedly.","a":"material","opts":["material","respect","headache","shelf"]},{"id":249,"topic":"재활용","w":"waste/trash/garbage","m":"쓰레기","g":"n","s":"We try to produce less ___ by avoiding disposable products.","a":"waste","opts":["waste","atmosphere","flight","passport"]},{"id":250,"topic":"재활용","w":"trash can","m":"쓰레기통","g":"n","s":"Please put your used tissue in the ___ instead of leaving it on the floor.","a":"trash can","opts":["trash can","opening hour","emergency room","brass instruments"]},{"id":251,"topic":"재활용","w":"garbage bin","m":"쓰레기통","g":"n","s":"The garbage truck empties our ___ every Tuesday.","a":"garbage bin","opts":["garbage bin","traffic light","brass instruments","household chore"]},{"id":252,"topic":"재활용","w":"recycling bin/container","m":"재활용품 수거함","g":"n","s":"I put empty glass bottles into the designated ___.","a":"recycling bin","opts":["recycling bin","personal information","online banking","family gathering"]},{"id":253,"topic":"재활용","w":"reduce","m":"줄이다","g":"v","s":"I use a reusable cup to ___ the amount of plastic waste I create.","a":"reduce","opts":["reduce","return","offer","replace"]},{"id":254,"topic":"재활용","w":"reuse","m":"재사용하다","g":"v","s":"I wash empty jars and ___ them to store spices.","a":"reuse","opts":["reuse","exchange","cut","request"]},{"id":255,"topic":"재활용","w":"recycle","m":"재활용하다","g":"v","s":"Our city collects paper to ___ it into new paper products.","a":"recycle","opts":["recycle","join","prevent","maintain"]},{"id":256,"topic":"재활용","w":"recyclable","m":"재활용 가능한","g":"a","s":"This cardboard box is ___, so it doesn't belong in general waste.","a":"recyclable","opts":["recyclable","vacant","broken","efficient"]},{"id":257,"topic":"재활용","w":"environment","m":"환경","g":"n","s":"Reducing pollution is one way to protect the ___.","a":"environment","opts":["environment","deposit","therapy","staff"]},{"id":258,"topic":"재활용","w":"throw away","m":"버리다","g":"v","s":"Don't ___ that old shirt; you can donate it instead.","a":"throw away","opts":["throw away","get on","tidy up","pick up"]},{"id":259,"topic":"재활용","w":"sustainability","m":"지속 가능성","g":"n","s":"Using fewer natural resources is an important part of ___.","a":"sustainability","opts":["sustainability","house","audience","renovation"]},{"id":260,"topic":"재활용","w":"consumption","m":"소비","g":"n","s":"We need to cut our energy ___ to reduce our environmental impact.","a":"consumption","opts":["consumption","account","technology","check-in"]},{"id":261,"topic":"지형","w":"mountain range","m":"산맥","g":"n","s":"The Alps are a well-known ___ stretching across several countries.","a":"mountain range","opts":["mountain range","electronic instruments","storage capacity","opening hour"]},{"id":262,"topic":"지형","w":"riverside","m":"강가","g":"n","s":"We enjoyed a picnic on the ___ beside the flowing water.","a":"riverside","opts":["riverside","bike","appliance","tour"]},{"id":263,"topic":"지형","w":"island","m":"섬","g":"n","s":"Jeju is an ___ surrounded by the sea.","a":"island","opts":["island","artist","immunity","option"]},{"id":264,"topic":"지형","w":"peninsula","m":"반도","g":"n","s":"Korea is a ___ surrounded by water on three sides.","a":"peninsula","opts":["peninsula","market","sustainability","venue"]},{"id":265,"topic":"지형","w":"high in the east, low in the west","m":"동고서저","g":"p","s":"Korea's terrain is generally ___, with higher mountains in the eastern region.","a":"high in the east, low in the west","opts":["high in the east, low in the west","flat from east to west","surrounded by desert","covered in ice"]},{"id":266,"topic":"지형","w":"hike","m":"하이킹하다, 도보 여행하다","g":"v","s":"We like to ___ along mountain trails with our backpacks.","a":"hike","opts":["hike","maintain","serve","malfunction"]},{"id":267,"topic":"지형","w":"climb","m":"오르다, 등반하다","g":"v","s":"It took us four hours to ___ to the top of the mountain.","a":"climb","opts":["climb","rest","confirm","reuse"]},{"id":268,"topic":"지형","w":"magnificent","m":"참으로 아름다운, 감탄할 만한","g":"a","s":"The view of the massive mountains was absolutely ___.","a":"magnificent","opts":["magnificent","electric","calming","quiet"]},{"id":269,"topic":"지형","w":"vibrant","m":"활기찬, 생생한","g":"a","s":"In autumn, the forest is full of ___ red and yellow colors.","a":"vibrant","opts":["vibrant","cheap","chill","short"]},{"id":270,"topic":"지형","w":"wild","m":"자연 그대로의, 거친","g":"a","s":"We explored a ___ area of forest untouched by human development.","a":"wild","opts":["wild","vacant","hilarious","state-of-the-art"]},{"id":271,"topic":"지형","w":"coastline","m":"해안선","g":"n","s":"We drove along the rocky ___ with the ocean beside us.","a":"coastline","opts":["coastline","decaf","smartphone","exercise"]},{"id":272,"topic":"지형","w":"gorgeous","m":"매우 아름다운, 눈부신","g":"a","s":"The sunset over the sea was absolutely ___.","a":"gorgeous","opts":["gorgeous","swift","noisy","peaceful"]},{"id":273,"topic":"지형","w":"charming","m":"매력적인, 사랑스러운","g":"a","s":"We found a ___ little village with colorful houses and friendly locals.","a":"charming","opts":["charming","calm","reasonable","precious"]},{"id":274,"topic":"지형","w":"magnificent","m":"장엄한, 웅장한","g":"a","s":"The ___ cliffs towered above the valley and left us in awe.","a":"magnificent","opts":["magnificent","friendly","professional","packed"]},{"id":275,"topic":"지형","w":"spectacular","m":"장관인, 멋진","g":"a","s":"The waterfall was a ___ sight as it plunged down the cliff.","a":"spectacular","opts":["spectacular","chill","peaceful","pricey"]},{"id":276,"topic":"명절/휴일","w":"holiday","m":"명절, 휴일","g":"n","s":"Chuseok is a major traditional ___ in Korea.","a":"holiday","opts":["holiday","appointment","shortage","venue"]},{"id":277,"topic":"명절/휴일","w":"traffic jam","m":"교통 체증","g":"n","s":"We were stuck in a huge ___ on the highway during the holiday.","a":"traffic jam","opts":["traffic jam","non-smoking room","long hair","price tag"]},{"id":278,"topic":"명절/휴일","w":"pray","m":"기도하다; 기도","g":"v","s":"Many people visit temples to ___ for good luck in the new year.","a":"pray","opts":["pray","join","rest","leave"]},{"id":279,"topic":"명절/휴일","w":"tradition","m":"전통","g":"n","s":"Making songpyeon together is a family ___ passed down through generations.","a":"tradition","opts":["tradition","condition","smartphone","style"]},{"id":280,"topic":"명절/휴일","w":"family gathering","m":"가족 모임","g":"n","s":"We have a big ___ every Chuseok, when all our relatives come together.","a":"family gathering","opts":["family gathering","social media","great deal","wavy hair"]},{"id":281,"topic":"명절/휴일","w":"precious","m":"소중한","g":"a","s":"The time I spend with my grandparents is incredibly ___ to me.","a":"precious","opts":["precious","emotional","awesome","inexpensive"]},{"id":282,"topic":"명절/휴일","w":"rite","m":"의식, 차례","g":"n","s":"Our family performs a traditional ancestral ___ during Chuseok.","a":"rite","opts":["rite","climate","quality","server"]},{"id":283,"topic":"명절/휴일","w":"lunar new year","m":"설","g":"n","s":"Seollal, the Korean ___, follows the lunar calendar.","a":"Lunar New Year","opts":["Lunar New Year","venue","exercise","clinic"]},{"id":284,"topic":"명절/휴일","w":"special period","m":"특별한 기간","g":"n","s":"The holidays are a ___ when I can spend more time with my family.","a":"special period","opts":["special period","great deal","bank teller","personal information"]},{"id":285,"topic":"명절/휴일","w":"cultural","m":"문화적인","g":"a","s":"Traditional holiday customs are an important part of Korea's ___ heritage.","a":"cultural","opts":["cultural","convenient","unforgettable","calming"]},{"id":286,"topic":"명절/휴일","w":"holiday spirit","m":"명절 분위기","g":"n","s":"Decorations and family celebrations put everyone in the ___.","a":"holiday spirit","opts":["holiday spirit","late checkout","personal information","emergency room"]},{"id":287,"topic":"명절/휴일","w":"traditional food","m":"전통 음식","g":"n","s":"Tteokguk is a popular Korean ___ eaten on Seollal.","a":"traditional food","opts":["traditional food","room service","customer service","great passion"]},{"id":288,"topic":"명절/휴일","w":"blessing","m":"복","g":"n","s":"My grandmother said that good health was a wonderful ___ to be thankful for.","a":"blessing","opts":["blessing","cycling","staff","appointment"]},{"id":289,"topic":"명절/휴일","w":"ancestor","m":"조상","g":"n","s":"We learned about an ___ who lived hundreds of years before us.","a":"ancestor","opts":["ancestor","orchestra","artist","immunity"]},{"id":290,"topic":"명절/휴일","w":"bow","m":"절하다","g":"v","s":"Children usually ___ to their elders as a sign of respect on Seollal.","a":"bow","opts":["bow","replace","order","achieve"]},{"id":291,"topic":"명절/휴일","w":"respect","m":"존경","g":"n","s":"We honor our elders to show our ___ for them.","a":"respect","opts":["respect","invitation","cooling","lease"]},{"id":292,"topic":"은행","w":"customer","m":"고객","g":"n","s":"The bank offers a special welcome gift to each new ___.","a":"customer","opts":["customer","highway","sustainability","pub"]},{"id":293,"topic":"은행","w":"online banking","m":"인터넷 뱅킹","g":"n","s":"I use ___ to transfer money without visiting a bank branch.","a":"online banking","opts":["online banking","walking path","emergency room","interior design"]},{"id":294,"topic":"은행","w":"accessible","m":"접근 가능한","g":"a","s":"The bank's services are easily ___ to people with disabilities.","a":"accessible","opts":["accessible","heavy","swift","lively"]},{"id":295,"topic":"은행","w":"convenient","m":"편리한","g":"a","s":"Mobile banking is ___ because I can check my balance anywhere.","a":"convenient","opts":["convenient","trendy","wireless","noisy"]},{"id":296,"topic":"은행","w":"secure","m":"안전한","g":"a","s":"The bank uses encryption to keep my account information ___.","a":"secure","opts":["secure","inexpensive","vibrant","vacant"]},{"id":297,"topic":"은행","w":"account","m":"계좌","g":"n","s":"I opened a savings ___ at a local bank.","a":"account","opts":["account","advice","health","decaf"]},{"id":298,"topic":"은행","w":"deposit","m":"예금","g":"n","s":"I made a cash ___ into my savings account.","a":"deposit","opts":["deposit","furniture","studio","concern"]},{"id":299,"topic":"은행","w":"withdrawal","m":"인출","g":"n","s":"The ATM charged me a fee for a cash ___ from my account.","a":"withdrawal","opts":["withdrawal","leisure","cooling","amenities"]},{"id":300,"topic":"은행","w":"high-interest","m":"높은 이자율의","g":"a","s":"I chose a ___ savings account to earn more interest on my money.","a":"high-interest","opts":["high-interest","moving","tipsy","durable"]},{"id":301,"topic":"은행","w":"apply for","m":"신청하다","g":"v","s":"I need to ___ a credit card at the bank.","a":"apply for","opts":["apply for","work out","move in","dispose of"]},{"id":302,"topic":"은행","w":"loan","m":"대출","g":"n","s":"We took out a bank ___ to help pay for our new house.","a":"loan","opts":["loan","store","guest","nutrition"]},{"id":303,"topic":"은행","w":"ATM","m":"자동현금지급기","g":"n","s":"I withdrew cash from an ___ outside the bank.","a":"ATM","opts":["ATM","artist","intermission","audience"]},{"id":304,"topic":"은행","w":"bank manager","m":"은행 관리자, 지점장","g":"n","s":"The ___ oversees the staff and operations of the entire branch.","a":"bank manager","opts":["bank manager","wavy hair","household chore","lovely memory"]},{"id":305,"topic":"은행","w":"(bank) teller","m":"은행 창구 직원","g":"n","s":"The ___ at the counter counted my cash and updated my account.","a":"bank teller","opts":["bank teller","box office","trash can","great deal"]},{"id":306,"topic":"은행","w":"financial services","m":"금융 서비스","g":"n","s":"The bank provides ___ such as loans, savings accounts, and money transfers.","a":"financial services","opts":["financial services","interior design","mountain range","window display"]},{"id":307,"topic":"은행","w":"transaction","m":"거래","g":"n","s":"I checked my account history to confirm that the online ___ had been processed successfully.","a":"transaction","opts":["transaction","renovation","immunity","check-in"]},{"id":308,"topic":"은행","w":"payment","m":"지불, 납부","g":"n","s":"My monthly loan ___ is due on the fifteenth.","a":"payment","opts":["payment","receipt","atmosphere","staff"]},{"id":309,"topic":"인터넷","w":"website","m":"웹사이트","g":"n","s":"I visited the company's ___ to find its contact information.","a":"website","opts":["website","view","deposit","audience"]},{"id":310,"topic":"인터넷","w":"search","m":"검색하다","g":"v","s":"I often ___ the internet for information about new restaurants.","a":"search","opts":["search","fix","recycle","run"]},{"id":311,"topic":"인터넷","w":"connection","m":"연결","g":"n","s":"My video call froze because my internet ___ was unstable.","a":"connection","opts":["connection","deposit","gathering","audience"]},{"id":312,"topic":"인터넷","w":"email","m":"이메일","g":"n","s":"I sent an ___ with the document attached to my colleague.","a":"email","opts":["email","expense","appliance","atmosphere"]},{"id":313,"topic":"인터넷","w":"social media","m":"소셜 미디어, 온라인 소통 플랫폼","g":"n","s":"I use ___ such as Instagram to share photos with friends.","a":"social media","opts":["social media","family gathering","strength training","ticket price"]},{"id":314,"topic":"인터넷","w":"online shopping","m":"온라인 쇼핑","g":"n","s":"I prefer ___ because I can buy things without leaving home.","a":"online shopping","opts":["online shopping","great deal","household chore","famous spot"]},{"id":315,"topic":"인터넷","w":"internet addiction","m":"인터넷 중독","g":"n","s":"Spending nearly all day online and being unable to stop can be a sign of ___.","a":"internet addiction","opts":["internet addiction","emergency room","brass instruments","online booking"]},{"id":316,"topic":"인터넷","w":"privacy","m":"사생활, 개인 정보","g":"n","s":"I adjust my account settings to protect my online ___.","a":"privacy","opts":["privacy","passport","clinic","mall"]},{"id":317,"topic":"인터넷","w":"personal information","m":"개인 정보","g":"n","s":"Never share sensitive ___ such as your home address with strangers online.","a":"personal information","opts":["personal information","cycling lane","family gathering","day off"]},{"id":318,"topic":"인터넷","w":"prevent","m":"막다","g":"v","s":"A strong password can help ___ unauthorized access to your account.","a":"prevent","opts":["prevent","practice","compare","renovate"]},{"id":319,"topic":"인터넷","w":"(being) exposed","m":"노출된","g":"p","s":"I worry about my private details being ___ to strangers online.","a":"exposed","opts":["exposed","recycled","delivered","renovated"]},{"id":320,"topic":"인터넷","w":"protect","m":"방어하다","g":"v","s":"I use two-factor authentication to ___ my online accounts.","a":"protect","opts":["protect","prescribe","arrive","choose"]},{"id":321,"topic":"인터넷","w":"security","m":"보안","g":"n","s":"The website improved its ___ to stop hackers from accessing user accounts.","a":"security","opts":["security","neighbor","stroll","area"]},{"id":322,"topic":"인터넷","w":"interactive","m":"상호작용하는","g":"a","s":"The learning website is ___, allowing users to answer questions and receive feedback.","a":"interactive","opts":["interactive","magnificent","emotional","fluffy"]},{"id":323,"topic":"인터넷","w":"online","m":"온라인의","g":"a","s":"I took an ___ course over the internet instead of attending class in person.","a":"online","opts":["online","unforgettable","emotional","intense"]},{"id":324,"topic":"인터넷","w":"offline","m":"오프라인의","g":"a","s":"The app has an ___ mode that works without internet access.","a":"offline","opts":["offline","efficient","intense","affordable"]},{"id":325,"topic":"인터넷","w":"wireless","m":"무선","g":"a","s":"I connect to the internet using a ___ network instead of a cable.","a":"wireless","opts":["wireless","broken","wild","drunk"]},{"id":326,"topic":"인터넷","w":"reliable","m":"신뢰할 수 있는","g":"a","s":"I need a ___ internet connection that doesn't drop during meetings.","a":"reliable","opts":["reliable","spectacular","trendy","high-tech"]},{"id":327,"topic":"헤어스타일","w":"haircut","m":"헤어컷","g":"n","s":"My hair was getting too long, so I went to get a ___.","a":"haircut","opts":["haircut","schedule","rent","leisure"]},{"id":328,"topic":"헤어스타일","w":"salon","m":"미용실","g":"n","s":"I made an appointment at a hair ___ to get my hair styled.","a":"salon","opts":["salon","helmet","sustainability","storage"]},{"id":329,"topic":"헤어스타일","w":"perm","m":"파마, 펌","g":"n","s":"I got a ___ to make my straight hair curly for several months.","a":"perm","opts":["perm","health","reservation","schedule"]},{"id":330,"topic":"헤어스타일","w":"dye","m":"염색; 염색하다","g":"v","s":"I want to ___ my hair a darker shade of brown.","a":"dye","opts":["dye","break","compare","return"]},{"id":331,"topic":"헤어스타일","w":"trim","m":"다듬다","g":"v","s":"Could you ___ just the ends without making my hair much shorter?","a":"trim","opts":["trim","buy","compare","import"]},{"id":332,"topic":"헤어스타일","w":"cut","m":"자르다","g":"v","s":"I asked the stylist to ___ my hair from shoulder length to chin length.","a":"cut","opts":["cut","prescribe","maintain","celebrate"]},{"id":333,"topic":"헤어스타일","w":"professional","m":"전문적인","g":"a","s":"I prefer a ___ hairstylist who has proper training and experience.","a":"professional","opts":["professional","stunning","convenient","warm"]},{"id":334,"topic":"헤어스타일","w":"bald","m":"대머리의","g":"a","s":"My grandfather is completely ___ and has no hair on his head.","a":"bald","opts":["bald","magnificent","cultural","foldable"]},{"id":335,"topic":"헤어스타일","w":"get a haircut","m":"머리를 자르다","g":"v","s":"I need to ___ before my job interview because my hair is too long.","a":"get a haircut","opts":["get a haircut","take a break","snap my fingers","climb a hill"]},{"id":336,"topic":"헤어스타일","w":"short hair","m":"짧은 머리","g":"n","s":"I prefer ___ that doesn't even reach my ears.","a":"short hair","opts":["short hair","great deal","holiday spirit","real estate"]},{"id":337,"topic":"헤어스타일","w":"long hair","m":"긴 머리","g":"n","s":"She has ___ that reaches all the way down to her waist.","a":"long hair","opts":["long hair","rush hour","bank manager","brass instruments"]},{"id":338,"topic":"헤어스타일","w":"curly hair","m":"곱슬머리","g":"n","s":"My sister has naturally ___ with tight ringlets.","a":"curly hair","opts":["curly hair","special period","night market","traditional food"]},{"id":339,"topic":"헤어스타일","w":"wavy hair","m":"웨이브가 있는 머리","g":"n","s":"Her ___ falls in loose S-shaped waves.","a":"wavy hair","opts":["wavy hair","recycling bin","blood pressure","box office"]},{"id":340,"topic":"헤어스타일","w":"shave","m":"면도하다; 면도","g":"v","s":"I usually ___ my beard with a razor every morning.","a":"shave","opts":["shave","order","recover","achieve"]},{"id":341,"topic":"헤어스타일","w":"tidy up","m":"정리하다, 머리를 정돈하다","g":"v","s":"I quickly ___ my messy hair before joining a video call.","a":"tidy up","opts":["tidy up","dispose of","doze off","move out"]},{"id":342,"topic":"헤어스타일","w":"trendy","m":"유행하는","g":"a","s":"That hairstyle is ___ right now, and many celebrities are wearing it.","a":"trendy","opts":["trendy","abundant","charming","state-of-the-art"]},{"id":343,"topic":"헤어스타일","w":"modern","m":"현대적인","g":"a","s":"The salon has a ___ interior with sleek furniture and contemporary lighting.","a":"modern","opts":["modern","precious","durable","recent"]},{"id":344,"topic":"산업","w":"industry","m":"산업","g":"n","s":"The automotive ___ includes companies that manufacture and sell cars.","a":"industry","opts":["industry","coastline","destination","fever"]},{"id":345,"topic":"산업","w":"economy","m":"경제","g":"n","s":"Exports play a major role in South Korea's ___.","a":"economy","opts":["economy","environment","connection","transportation"]},{"id":346,"topic":"산업","w":"manufacturing","m":"제조업","g":"n","s":"The city is known for ___, especially the production of cars and machinery.","a":"manufacturing","opts":["manufacturing","highway","symptom","tooth"]},{"id":347,"topic":"산업","w":"technology","m":"기술","g":"n","s":"New battery ___ has made electric vehicles more efficient.","a":"technology","opts":["technology","vitamins","appointment","salon"]},{"id":348,"topic":"산업","w":"innovation","m":"혁신","g":"n","s":"The company encourages ___ by developing entirely new ways to solve problems.","a":"innovation","opts":["innovation","studio","appointment","destination"]},{"id":349,"topic":"산업","w":"state-of-the-art","m":"최신식의","g":"a","s":"The factory uses ___ equipment with the newest available technology.","a":"state-of-the-art","opts":["state-of-the-art","cheap","wireless","empty"]},{"id":350,"topic":"산업","w":"competitive","m":"경쟁력 있는","g":"a","s":"The company needs to remain ___ to keep up with rival businesses.","a":"competitive","opts":["competitive","awesome","available","soothing"]},{"id":351,"topic":"산업","w":"export","m":"수출; 수출하다","g":"v","s":"Korean companies ___ cars to buyers overseas.","a":"export","opts":["export","renovate","purchase","organize"]},{"id":352,"topic":"산업","w":"import","m":"수입; 수입하다","g":"v","s":"We ___ raw materials from other countries for our factories.","a":"import","opts":["import","replace","renovate","drink"]},{"id":353,"topic":"산업","w":"market","m":"시장","g":"n","s":"The company wants to enter the European ___ to reach new customers.","a":"market","opts":["market","destination","payment","goods"]},{"id":354,"topic":"산업","w":"development","m":"개발","g":"n","s":"The company invested in the ___ of a new product.","a":"development","opts":["development","delivery","tour","ancestor"]},{"id":355,"topic":"산업","w":"growth","m":"성장","g":"n","s":"The company achieved strong sales ___, with revenue rising every year.","a":"growth","opts":["growth","neighbor","climate","problem"]},{"id":356,"topic":"산업","w":"corporation","m":"기업","g":"n","s":"Samsung is a large multinational ___ with offices around the world.","a":"corporation","opts":["corporation","passenger","furniture","cancellation"]},{"id":357,"topic":"산업","w":"product","m":"제품 (자료에 ‘생산하다’로 표기됨; 예문에서는 명사로 사용)","g":"n","s":"The company introduced a new ___ designed for home use.","a":"product","opts":["product","type","orchestra","advice"]},{"id":358,"topic":"산업","w":"achieve","m":"성취하다","g":"v","s":"We worked hard to ___ our annual sales target.","a":"achieve","opts":["achieve","replace","pay","organize"]},{"id":359,"topic":"산업","w":"grow","m":"성장하다","g":"v","s":"The company hopes to ___ from a small startup into a global business.","a":"grow","opts":["grow","chill","recycle","leak"]},{"id":360,"topic":"산업","w":"increase","m":"증가하다","g":"v","s":"The company expects sales to ___ from 100 to 120 units next month.","a":"increase","opts":["increase","celebrate","serve","discuss"]},{"id":361,"topic":"산업","w":"skyrocket","m":"급등하다","g":"v","s":"Demand began to ___, rising tenfold in just a few days.","a":"skyrocket","opts":["skyrocket","unwind","practice","plan"]},{"id":362,"topic":"산업","w":"decline","m":"감소하다","g":"v","s":"Sales began to ___ after demand for the product fell.","a":"decline","opts":["decline","unwind","prevent","hum"]},{"id":363,"topic":"산업","w":"shortage","m":"부족","g":"n","s":"A chip ___ forced several factories to slow production.","a":"shortage","opts":["shortage","extraction","appliance","weather"]},{"id":364,"topic":"산업","w":"short","m":"부족한","g":"a","s":"We are ___ of raw materials and need to order more.","a":"short","opts":["short","electric","broken","peaceful"]},{"id":365,"topic":"산업","w":"abundance","m":"풍부함, 풍성함","g":"n","s":"There is an ___ of skilled workers in this region.","a":"abundance","opts":["abundance","account","environment","amenities"]},{"id":366,"topic":"산업","w":"abundant","m":"풍부한, 많은","g":"a","s":"The region has ___ natural resources, with more than enough for local needs.","a":"abundant","opts":["abundant","heartwarming","breathtaking","magnificent"]},{"id":367,"topic":"가구","w":"furniture","m":"가구","g":"n","s":"We bought new ___, including a sofa, a bed, and a dining table.","a":"furniture","opts":["furniture","playground","cash","venue"]},{"id":368,"topic":"가구","w":"appliance","m":"가전제품","g":"n","s":"A washing machine is a household ___ that saves time.","a":"appliance","opts":["appliance","flight","style","orchestra"]},{"id":369,"topic":"가구","w":"serve","m":"수행하다, 제공하다","g":"v","s":"This sofa can also ___ as a bed for guests.","a":"serve","opts":["serve","order","cut","prevent"]},{"id":370,"topic":"가구","w":"automated","m":"자동으로 작동되는","g":"a","s":"Our ___ vacuum cleaner starts cleaning at a scheduled time without any help.","a":"automated","opts":["automated","wireless","reasonable","steep"]},{"id":371,"topic":"가구","w":"household chore","m":"집안일 (자료의 household, chore를 결합)","g":"n","s":"Washing dishes is my least favorite ___.","a":"household chore","opts":["household chore","wavy hair","cycling lane","social media"]},{"id":372,"topic":"가구","w":"function","m":"기능; 기능하다, 작동하다","g":"n","s":"The main ___ of this device is to keep the room warm.","a":"function","opts":["function","coupon","cancellation","decaf"]},{"id":373,"topic":"가구","w":"feature","m":"특징","g":"n","s":"My favorite ___ of this desk is its adjustable height.","a":"feature","opts":["feature","staff","ancestor","ATM"]},{"id":374,"topic":"가구","w":"task","m":"할 일, 업무","g":"n","s":"Assembling the new bookshelf was a difficult ___ that took two hours.","a":"task","opts":["task","venue","customer","payment"]},{"id":375,"topic":"가구","w":"electric","m":"전기의","g":"a","s":"We use an ___ kettle that plugs into a wall socket.","a":"electric","opts":["electric","awesome","intense","offline"]},{"id":376,"topic":"가구","w":"efficient","m":"효율적인","g":"a","s":"The new washing machine is more ___ because it uses less water and energy.","a":"efficient","opts":["efficient","mind-blowing","available","accessible"]},{"id":377,"topic":"가구","w":"arrange","m":"배치하다","g":"v","s":"I want to ___ the furniture so that the sofa faces the window.","a":"arrange","opts":["arrange","cheer","prevent","perform"]},{"id":378,"topic":"가구","w":"replace","m":"교체하다","g":"v","s":"We need to ___ our old refrigerator with a new one.","a":"replace","opts":["replace","socialize","return","commute"]},{"id":379,"topic":"가구","w":"repair","m":"수리하다","g":"v","s":"I called a technician to ___ our broken washing machine.","a":"repair","opts":["repair","reschedule","decline","drink"]},{"id":380,"topic":"가구","w":"broken","m":"고장 난","g":"a","s":"The toaster is ___ and no longer works.","a":"broken","opts":["broken","recent","bald","peaceful"]},{"id":381,"topic":"가구","w":"foldable","m":"접을 수 있는","g":"a","s":"I bought a ___ chair that I can store flat under my bed.","a":"foldable","opts":["foldable","gorgeous","competitive","sociable"]},{"id":382,"topic":"가구","w":"durable","m":"내구성이 있는","g":"a","s":"I chose a ___ table made of strong wood that will last for years.","a":"durable","opts":["durable","stylish","healthy","cheap"]},{"id":383,"topic":"가구","w":"high-tech","m":"첨단 기술의","g":"a","s":"Our ___ refrigerator has a touchscreen and connects to the internet.","a":"high-tech","opts":["high-tech","eco-friendly","wireless","online"]},{"id":384,"topic":"가구","w":"heating","m":"난방","g":"n","s":"Our apartment has underfloor ___ to keep us warm in winter.","a":"heating","opts":["heating","mall","passport","cash"]},{"id":385,"topic":"가구","w":"cooling","m":"냉방","g":"n","s":"The building's ___ system keeps the rooms comfortable during summer.","a":"cooling","opts":["cooling","rehearsal","playground","lighting"]},{"id":386,"topic":"교통","w":"transportation","m":"교통수단","g":"n","s":"Public ___ in Seoul includes buses and subway trains.","a":"transportation","opts":["transportation","market","schedule","haircut"]},{"id":387,"topic":"교통","w":"get on","m":"타다","g":"v","s":"We need to ___ the bus at the next stop.","a":"get on","opts":["get on","treat myself","sober up","look for"]},{"id":388,"topic":"교통","w":"get off","m":"내리다","g":"v","s":"You should ___ the train at City Hall Station to visit the museum.","a":"get off","opts":["get off","work out","look for","dispose of"]},{"id":389,"topic":"교통","w":"pick up","m":"태우다, 데리러 가다","g":"v","s":"I'll ___ my friend from the airport in my car.","a":"pick up","opts":["pick up","sober up","move in","tidy up"]},{"id":390,"topic":"교통","w":"drop off","m":"내려 주다","g":"v","s":"Can you ___ the children at school on your way to work?","a":"drop off","opts":["drop off","treat myself","sober up","doze off"]},{"id":391,"topic":"교통","w":"congestion","m":"혼잡","g":"n","s":"The city is trying to reduce traffic ___ by improving public transit.","a":"congestion","opts":["congestion","performance","passport","cancellation"]},{"id":392,"topic":"교통","w":"noisy","m":"시끄러운","g":"a","s":"The subway was so ___ that I couldn't hear my phone ring.","a":"noisy","opts":["noisy","short","modern","steep"]},{"id":393,"topic":"교통","w":"quiet","m":"조용한","g":"a","s":"The train carriage was very ___; nobody was talking.","a":"quiet","opts":["quiet","durable","modern","available"]},{"id":394,"topic":"교통","w":"rush","m":"서두르다 (예문에서 동사로 사용; 자료: 바쁜, 성급한)","g":"v","s":"I have to ___ to catch the last train before it leaves.","a":"rush","opts":["rush","increase","arrange","organize"]},{"id":395,"topic":"교통","w":"rush hour","m":"출퇴근 시간","g":"n","s":"I avoid driving during ___, when everyone is commuting to work.","a":"rush hour","opts":["rush hour","customer service","light show","short hair"]},{"id":396,"topic":"교통","w":"commute","m":"출퇴근","g":"v","s":"I ___ to work by subway every weekday.","a":"commute","opts":["commute","recycle","increase","treat"]},{"id":397,"topic":"교통","w":"destination","m":"목적지","g":"n","s":"The navigation app shows the fastest route to our ___.","a":"destination","opts":["destination","industry","artist","passport"]},{"id":398,"topic":"교통","w":"parking lot","m":"주차장","g":"n","s":"We left our car in the ___ next to the station.","a":"parking lot","opts":["parking lot","room service","blood pressure","real estate"]},{"id":399,"topic":"교통","w":"highway","m":"고속도로","g":"n","s":"We drove along the ___ at 100 kilometers per hour.","a":"highway","opts":["highway","problem","loan","artist"]},{"id":400,"topic":"교통","w":"traffic light","m":"신호등","g":"n","s":"We stopped at the red ___ before crossing the intersection.","a":"traffic light","opts":["traffic light","night market","interior design","strength training"]},{"id":401,"topic":"교통","w":"passenger","m":"승객","g":"n","s":"Each ___ on the bus must pay a fare.","a":"passenger","opts":["passenger","expense","innovation","discount"]},{"id":402,"topic":"교통","w":"pedestrian","m":"보행자","g":"n","s":"Drivers must stop when a ___ is crossing the street.","a":"pedestrian","opts":["pedestrian","device","vitamins","corporation"]},{"id":403,"topic":"교통","w":"empty","m":"도로가 비어 있는","g":"a","s":"The roads were completely ___ at dawn, with no cars in sight.","a":"empty","opts":["empty","online","wild","short"]},{"id":404,"topic":"교통","w":"packed","m":"도로가 꽉 찬","g":"a","s":"The road was ___ with cars during the morning commute.","a":"packed","opts":["packed","peaceful","precious","magnificent"]},{"id":405,"topic":"건강","w":"healthy","m":"건강한","g":"a","s":"I try to eat a ___ diet with plenty of vegetables.","a":"healthy","opts":["healthy","noisy","heartwarming","wireless"]},{"id":406,"topic":"건강","w":"maintain","m":"유지하다","g":"v","s":"I exercise regularly to ___ a healthy weight.","a":"maintain","opts":["maintain","advertise","renovate","commute"]},{"id":407,"topic":"건강","w":"condition","m":"상태","g":"n","s":"The doctor checked my physical ___ after the accident.","a":"condition","opts":["condition","dentist","intermission","stroll"]},{"id":408,"topic":"건강","w":"therapy","m":"치료법","g":"n","s":"I received physical ___ to help my injured knee heal.","a":"therapy","opts":["therapy","pub","industry","singer"]},{"id":409,"topic":"건강","w":"immunity","m":"면역력","g":"n","s":"Vaccination helps the body develop ___ against certain diseases.","a":"immunity","opts":["immunity","feature","manufacturing","ATM"]},{"id":410,"topic":"건강","w":"meditate","m":"명상하다","g":"v","s":"I like to ___ with my eyes closed for ten minutes every morning.","a":"meditate","opts":["meditate","reduce","request","socialize"]},{"id":411,"topic":"건강","w":"recover","m":"회복하다","g":"v","s":"It took me a week to ___ from the flu.","a":"recover","opts":["recover","return","organize","purchase"]},{"id":412,"topic":"건강","w":"stimulate","m":"자극하다","g":"v","s":"Regular exercise can ___ blood circulation in the body.","a":"stimulate","opts":["stimulate","plan","sort","trim"]},{"id":413,"topic":"건강","w":"nutrition","m":"영양","g":"n","s":"Good ___ means getting the nutrients your body needs.","a":"nutrition","opts":["nutrition","cavity","helmet","highway"]},{"id":414,"topic":"건강","w":"vitamins","m":"비타민","g":"n","s":"Fruits and vegetables contain essential ___ such as vitamin C.","a":"vitamins","opts":["vitamins","tradition","view","discount"]},{"id":415,"topic":"건강","w":"diagnose","m":"진단하다","g":"v","s":"The doctor ordered a blood test to ___ the illness.","a":"diagnose","opts":["diagnose","stay","play","offer"]},{"id":416,"topic":"건강","w":"treat","m":"치료하다","g":"v","s":"The doctor prescribed medication to ___ the infection.","a":"treat","opts":["treat","replace","pay","recommend"]},{"id":417,"topic":"건강","w":"prevent","m":"예방하다","g":"v","s":"Washing your hands regularly can help ___ the spread of germs.","a":"prevent","opts":["prevent","discuss","pray","sort"]},{"id":418,"topic":"건강","w":"symptom","m":"증상","g":"n","s":"A sore throat is a common ___ of a cold.","a":"symptom","opts":["symptom","attraction","house","venue"]},{"id":419,"topic":"건강","w":"blood pressure","m":"혈압","g":"n","s":"The nurse measured my ___ with a cuff around my arm.","a":"blood pressure","opts":["blood pressure","special period","online banking","night market"]},{"id":420,"topic":"건강","w":"prescribe","m":"처방하다","g":"v","s":"The doctor may ___ medication if my symptoms get worse.","a":"prescribe","opts":["prescribe","sip","order","compare"]},{"id":421,"topic":"MP3 플레이어","w":"device","m":"기기","g":"n","s":"My MP3 player is a small electronic ___ for listening to music.","a":"device","opts":["device","shortage","menu","congestion"]},{"id":422,"topic":"MP3 플레이어","w":"storage","m":"저장소","g":"n","s":"I keep all my music files in the device's internal ___.","a":"storage","opts":["storage","lease","growth","performance"]},{"id":423,"topic":"MP3 플레이어","w":"storage capacity","m":"저장 용량","g":"n","s":"The player's ___ is 128 GB, so it can hold thousands of songs.","a":"storage capacity","opts":["storage capacity","special period","electronic instruments","holiday spirit"]},{"id":424,"topic":"MP3 플레이어","w":"quality","m":"품질","g":"n","s":"The sound ___ of these headphones is excellent, with clear audio.","a":"quality","opts":["quality","type","passenger","innovation"]},{"id":425,"topic":"MP3 플레이어","w":"price","m":"가격","g":"n","s":"I checked the ___ of the MP3 player before deciding whether to buy it.","a":"price","opts":["price","function","flight","cooling"]},{"id":426,"topic":"MP3 플레이어","w":"cost","m":"비용","g":"n","s":"The total ___ of repairing my music player was fifty dollars.","a":"cost","opts":["cost","climate","size","symptom"]},{"id":427,"topic":"MP3 플레이어","w":"pricey","m":"가격이 비싼","g":"a","s":"That MP3 player is a little too ___ for my limited budget.","a":"pricey","opts":["pricey","broken","soothing","sociable"]},{"id":428,"topic":"MP3 플레이어","w":"affordable","m":"가격이 적당한","g":"a","s":"I found an ___ music player that fits my budget.","a":"affordable","opts":["affordable","unforgettable","emotional","eco-friendly"]},{"id":429,"topic":"MP3 플레이어","w":"discount","m":"할인","g":"n","s":"The electronics store gave me a 15 percent ___ on the device.","a":"discount","opts":["discount","privacy","recycling","appliance"]},{"id":430,"topic":"MP3 플레이어","w":"cheap","m":"싼, 싸구려의","g":"a","s":"The headphones were so ___ that they only cost two dollars.","a":"cheap","opts":["cheap","magnificent","soothing","calming"]},{"id":431,"topic":"MP3 플레이어","w":"reasonable","m":"가격이 적당한","g":"a","s":"Considering its excellent sound quality, the price seems quite ___.","a":"reasonable","opts":["reasonable","efficient","heavy","steep"]},{"id":432,"topic":"MP3 플레이어","w":"inexpensive","m":"비싸지 않은","g":"a","s":"I bought an ___ MP3 player without spending much money.","a":"inexpensive","opts":["inexpensive","emotional","intense","abundant"]},{"id":433,"topic":"MP3 플레이어","w":"change","m":"변경하다","g":"v","s":"I want to ___ the settings on my music player.","a":"change","opts":["change","relax","export","fix"]},{"id":434,"topic":"MP3 플레이어","w":"recommend","m":"추천하다","g":"v","s":"Can you ___ a good music player for running?","a":"recommend","opts":["recommend","dye","replace","hike"]},{"id":435,"topic":"MP3 플레이어","w":"choose","m":"선택하다","g":"v","s":"I need to ___ one of these two models before buying.","a":"choose","opts":["choose","organize","rest","unwind"]},{"id":436,"topic":"MP3 플레이어","w":"compare","m":"비교하다","g":"v","s":"I always ___ the features of different devices before making a decision.","a":"compare","opts":["compare","fix","reschedule","bow"]},{"id":437,"topic":"MP3 플레이어","w":"advertise","m":"광고하다","g":"v","s":"Companies often ___ new music players on social media to attract buyers.","a":"advertise","opts":["advertise","arrive","replace","book"]},{"id":438,"topic":"병원/치과","w":"appointment","m":"예약","g":"n","s":"I made an ___ to see my dentist at 10 a.m. tomorrow.","a":"appointment","opts":["appointment","economy","ATM","appliance"]},{"id":439,"topic":"병원/치과","w":"emergency room","m":"응급실","g":"n","s":"After the serious accident, the ambulance took him to the ___.","a":"emergency room","opts":["emergency room","personal information","wavy hair","walking path"]},{"id":440,"topic":"병원/치과","w":"clinic","m":"동네 병원","g":"n","s":"I visited a small local ___ to get my cold checked.","a":"clinic","opts":["clinic","island","loan","respect"]},{"id":441,"topic":"병원/치과","w":"headache","m":"두통","g":"n","s":"I have a terrible ___, and my head has been hurting all morning.","a":"headache","opts":["headache","bike","riverside","deposit"]},{"id":442,"topic":"병원/치과","w":"cough","m":"기침","g":"n","s":"My dry ___ keeps waking me up at night.","a":"cough","opts":["cough","discount","expense","destination"]},{"id":443,"topic":"병원/치과","w":"fever","m":"열","g":"n","s":"I have a high ___; my temperature is 39 degrees Celsius.","a":"fever","opts":["fever","waste","product","price"]},{"id":444,"topic":"병원/치과","w":"allergy","m":"알레르기","g":"n","s":"I have an ___ to peanuts, so I must avoid eating them.","a":"allergy","opts":["allergy","innovation","option","instrument"]},{"id":445,"topic":"병원/치과","w":"patient","m":"환자","g":"n","s":"The doctor examined the next ___ in the waiting room.","a":"patient","opts":["patient","advice","lighting","venue"]},{"id":446,"topic":"병원/치과","w":"pain","m":"통증","g":"n","s":"I felt a sharp ___ in my lower back when I bent over.","a":"pain","opts":["pain","storage","bike","intermission"]},{"id":447,"topic":"병원/치과","w":"infection","m":"감염","g":"n","s":"The wound developed a bacterial ___ and became red and swollen.","a":"infection","opts":["infection","routine","view","decaf"]},{"id":448,"topic":"병원/치과","w":"dentist","m":"치과 의사","g":"n","s":"I visit my ___ twice a year to have my teeth checked.","a":"dentist","opts":["dentist","ancestor","item","refund"]},{"id":449,"topic":"병원/치과","w":"tooth","m":"치아 (복수: teeth)","g":"n","s":"I broke a ___ while biting something hard.","a":"tooth","opts":["tooth","congestion","leisure","website"]},{"id":450,"topic":"병원/치과","w":"cavity","m":"충치","g":"n","s":"The dentist found a small ___, or hole, in my tooth.","a":"cavity","opts":["cavity","instrument","industry","destination"]},{"id":451,"topic":"병원/치과","w":"braces","m":"교정기","g":"n","s":"I wore ___ for two years to straighten my teeth.","a":"braces","opts":["braces","tour","routine","economy"]},{"id":452,"topic":"병원/치과","w":"extraction","m":"발치","g":"n","s":"I had a tooth ___ because my wisdom tooth was badly damaged.","a":"extraction","opts":["extraction","rehearsal","suite","suitcase"]},{"id":453,"topic":"병원/치과","w":"surgery","m":"수술","g":"n","s":"The doctor said I needed ___ to repair my injured knee.","a":"surgery","opts":["surgery","gathering","destination","size"]},{"id":454,"topic":"파티","w":"invitation","m":"초대장","g":"n","s":"I received an ___ to my friend's birthday party.","a":"invitation","opts":["invitation","environment","attraction","intermission"]},{"id":455,"topic":"파티","w":"prepare","m":"준비하다","g":"v","s":"We need to ___ food and drinks before the guests arrive.","a":"prepare","opts":["prepare","consider","prevent","rush"]},{"id":456,"topic":"파티","w":"venue/location","m":"장소","g":"n","s":"We rented a rooftop space as the ___ for our party.","a":"venue","opts":["venue","riverside","sustainability","flight"]},{"id":457,"topic":"파티","w":"sociable","m":"사교적인","g":"a","s":"My friend is very ___ and enjoys meeting new people at parties.","a":"sociable","opts":["sociable","pricey","chill","reasonable"]},{"id":458,"topic":"파티","w":"hilarious","m":"아주 웃긴","g":"a","s":"His joke was so ___ that everyone burst out laughing.","a":"hilarious","opts":["hilarious","drunk","interactive","cultural"]},{"id":459,"topic":"파티","w":"lively","m":"활기찬","g":"a","s":"The party became ___ as people started dancing and chatting.","a":"lively","opts":["lively","magnificent","bald","cultural"]},{"id":460,"topic":"파티","w":"join","m":"참여하다","g":"v","s":"Would you like to ___ us for dinner at the party?","a":"join","opts":["join","prescribe","change","choose"]},{"id":461,"topic":"파티","w":"confirm","m":"확인하다","g":"v","s":"Please ___ whether you will attend by replying to the invitation.","a":"confirm","opts":["confirm","book","skyrocket","cheer"]},{"id":462,"topic":"파티","w":"cancel","m":"취소하다","g":"v","s":"We had to ___ the party because of the storm, so it won't take place.","a":"cancel","opts":["cancel","exchange","order","run"]},{"id":463,"topic":"파티","w":"reschedule","m":"일정을 변경하다","g":"v","s":"We decided to ___ the party from Friday to Sunday.","a":"reschedule","opts":["reschedule","import","sip","clap"]},{"id":464,"topic":"파티","w":"attend","m":"참석하다","g":"v","s":"I plan to ___ my coworker's birthday celebration tomorrow.","a":"attend","opts":["attend","repair","jog","stimulate"]},{"id":465,"topic":"파티","w":"organize","m":"조직하다","g":"v","s":"I'm going to ___ a surprise party, including the guest list and decorations.","a":"organize","opts":["organize","consider","grow","choose"]},{"id":466,"topic":"파티","w":"plan","m":"계획하다","g":"v","s":"We should ___ the event carefully before making any bookings.","a":"plan","opts":["plan","recover","hum","commute"]},{"id":467,"topic":"파티","w":"discuss","m":"논의하다","g":"v","s":"Let's ___ our ideas for the party before making a decision.","a":"discuss","opts":["discuss","unwind","increase","order"]},{"id":468,"topic":"파티","w":"arrive","m":"도착하다","g":"v","s":"Please ___ at the party venue by 7 p.m.","a":"arrive","opts":["arrive","choose","hum","grow"]},{"id":469,"topic":"파티","w":"celebrate","m":"축하하다","g":"v","s":"We got together to ___ my friend's graduation.","a":"celebrate","opts":["celebrate","commute","meditate","play"]}];
+const $=id=>document.getElementById(id);
+let store=emptyStore(),session=null;
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sample(ids,max=20){const seen=new Set(),out=[];for(const id of shuffle(ids)){const q=bank[id];if(!q)continue;const k=q.a.trim().toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(id);if(out.length===max)break}return out}
+function stats() {
+  $('total').textContent = bank.length + '개';
+  $('completed').textContent = store.history.length + '회';
+  $('miss').textContent = Object.keys(store.wrong).length + '개';
+  $('review').disabled = $('resetWrong').disabled = !Object.keys(store.wrong).length;
+  $('resetHistory').disabled = !store.history.length;
+}
+function persist(){store.attempt=session;save()}
+function view(name) {
+  stopAudio();
+  $('wrongResetBox').classList.add('hidden');
+  $('historyResetBox').classList.add('hidden');
+  for (const [key, id, tab] of [
+    ['test', 'testView', 'tabQuiz'], ['wrong', 'wrongView', 'tabWrong'], ['history', 'historyView', 'tabHistory'],
+    ['sentences', 'sentenceLibrary', 'tabSentences'], ['decks', 'customDecksView', 'tabDecks']
+  ]) {
+    if (key === 'decks' || key === 'sentences') $(id).hidden = key !== name;
+    else $(id).classList.toggle('hidden', key !== name);
+    $(tab).classList.toggle('active', key === name);
+    $(tab).setAttribute('aria-current', key === name ? 'page' : 'false');
+  }
+  $('studyIntro').hidden = $('studyMetrics').hidden = name === 'decks';
+  if (name === 'wrong') wrongList();
+  if (name === 'history') historyList();
+  if (name === 'decks') void openCustomDecks();
+}
+
+let customDecks;
+async function openCustomDecks() {
+  const root = $('customDecksView');
+  try {
+    const { createCustomDecks } = await import('./custom-decks.mjs');
+    customDecks ??= createCustomDecks(root, {
+      client, userId: () => activeAccount?.ready ? activeAccount.id : null
+    });
+    if (!root.hidden) customDecks.open();
+  } catch {
+    root.replaceChildren(el('p', '단어장 기능을 불러오지 못했습니다. 사이트를 새로고침해 주세요.', 'status'));
+  }
+}
+let restartPending=false;function start(review=false,ask=true){if(ask&&session&&!session.graded&&Object.keys(session.answers).length&&!restartPending){restartPending=true;$('start').textContent='응답 초기화 · 한 번 더 클릭';$('gradeNote').textContent='새 테스트를 시작하려면 새 랜덤 테스트 버튼을 한 번 더 누르세요.';return}restartPending=false;$('start').textContent='새 랜덤 테스트';const ids=sample(review?Object.keys(store.wrong).map(Number):bank.map(q=>q.id));if(!ids.length)return;session={review,ids,choices:{},answers:{},pos:0,graded:false};for(const i of ids)session.choices[i]=shuffle(bank[i].opts);persist();view('test');render()}
+function rail(){const n=session.ids.length,count=Object.keys(session.answers).length;$('gradeNote').textContent=session.graded?(session.historyCleared?'채점 완료 · 이 테스트의 학습 기록은 삭제되었습니다.':'채점 완료 · 학습 기록에서 점수를 확인할 수 있어요.'):(count<n?'미응답 '+(n-count)+'개는 오답 처리됩니다. 채점 즉시 기록에 저장됩니다.':'모든 응답 완료 · 채점 즉시 기록에 저장됩니다.');$('railProgress').textContent=count+' / '+n+'문제 응답 완료';$('grade').textContent=session.graded?'결과 보기':'채점하기';$('legend').innerHTML=session.graded?'<span>정답 / 오답 표시</span>':'<span><i></i>미응답</span><span><i class="filled"></i>응답 완료</span>';$('dots').replaceChildren();session.ids.forEach((id,j)=>{const b=el('button',String(j+1));b.setAttribute('aria-label',(j+1)+'번 문항');if(session.answers[id]!=null)b.classList.add('done');if(session.graded)b.classList.add(session.answers[id]===bank[id].a?'correct':'wrong');if(j===session.pos)b.classList.add('current');b.onclick=()=>{session.pos=j;persist();render()};$('dots').append(b)})}
+function render(){stopAudio();if(!session)return;$('quiz').classList.remove('hidden');$('results').classList.add('hidden');const i=session.ids[session.pos],q=bank[i],n=session.ids.length,chosen=session.answers[i],count=Object.keys(session.answers).length;$('counter').textContent=(session.review?'오답 복습':'랜덤 테스트')+' · '+(session.pos+1)+' / '+n;$('answered').textContent=count+'개 응답';$('progress').style.width=count/n*100+'%';$('bar').setAttribute('aria-valuenow',Math.round(count/n*100));const s=$('sentence');s.replaceChildren();const [a,b]=q.s.split('___');s.append(document.createTextNode(a),el('span',session.graded?q.a:'_____','blank'),document.createTextNode(b));$('opts').replaceChildren();session.choices[i].forEach((v,j)=>{const c=el('button',null,'opt');c.type='button';c.append(el('b','ABCD'[j]),el('span',v));c.setAttribute('aria-pressed',String(v===chosen));if(v===chosen)c.classList.add('selected');if(session.graded){c.disabled=true;if(v===q.a)c.classList.add('correct');else if(v===chosen)c.classList.add('wrong')}c.onclick=()=>{session.answers[i]=v;persist();render()};$('opts').append(c)});$('feedback').classList.toggle('hidden',!session.graded);$('feedback').replaceChildren();if(session.graded){$('feedback').append(el('b',chosen===q.a?'정답!':'정답: '+q.a,chosen===q.a?'good':'bad'),el('div',q.w+' · '+q.m),el('small',q.topic),sentencePracticeButton(q.id))}$('prev').disabled=session.pos===0;$('next').textContent=session.pos===n-1?(session.graded?'결과 보기':'채점하기'):'다음 →';rail()}
+function grade() {
+  if (!session) return;
+  if (!session.graded) {
+    session.graded = true;
+    restartPending = false;
+    $('start').textContent = '새 랜덤 테스트';
+    let score = 0;
+    for (const id of session.ids) {
+      if (session.answers[id] === bank[id].a) {
+        score++;
+        delete store.wrong[id];
+      } else {
+        store.wrong[id] = true;
+      }
+    }
+    session.historyAt = new Date().toISOString();
+    store.history.unshift({
+      score,
+      n: session.ids.length,
+      at: session.historyAt,
+      review: session.review,
+      ids: [...session.ids],
+      answers: { ...session.answers },
+      choices: copyRecordChoices(session.ids, session.choices)
+    });
+    persist();
+  }
+  showResults();
+}
+function showResults(){stopAudio();const n=session.ids.length,wrong=session.ids.filter(i=>session.answers[i]!==bank[i].a),score=n-wrong.length,r=$('results');$('quiz').classList.add('hidden');r.classList.remove('hidden');r.replaceChildren(el('div',session.review?'오답 복습 결과':'랜덤 테스트 결과','eyebrow'));const sc=el('div',String(Math.round(score/n*100)),'score');sc.append(el('span',' / 100점'));r.append(sc,el('p','정답 '+score+'개 · 오답 '+wrong.length+'개','muted'));const savedResult=el('p',session.historyCleared?'채점 완료 · 이 테스트의 학습 기록은 삭제되었습니다.':'채점 완료 · 상단에서 동기화 상태를 확인할 수 있어요.','status');savedResult.setAttribute('role','status');r.append(savedResult);const ctr=el('div',null,'actions'),back=el('button','전체 문항 해설','btn'),again=el('button','새 랜덤 20문제','btn primary'),rev=el('button','오답 복습','btn');back.onclick=()=>{session.pos=0;persist();render()};again.onclick=()=>start(false,false);rev.onclick=()=>start(true,false);rev.disabled=!Object.keys(store.wrong).length;const hist=el('button','학습 기록 보기','btn');hist.onclick=()=>view('history');ctr.append(again,back,rev,hist);r.append(ctr,shadowPanel(session.ids,session.answers,{vocabulary:{choices:session.choices}}));rail()}
+const extraChoiceMeanings = {
+  'a shortage of': '~의 부족', 'a lack of': '~의 결핍, 부족', 'a handful of': '한 줌의, 소수의',
+  'welcome': '환영합니다', 'excuse me': '실례합니다', 'good night': '잘 자요, 안녕히 주무세요',
+  'by hand': '손으로, 수작업으로', 'in advance': '미리, 사전에', 'by accident': '우연히, 실수로',
+  'at midnight': '자정에', 'sold out': '매진된, 다 팔린', 'members only': '회원 전용',
+  'no refunds': '환불 불가', 'out of stock': '품절된', 'under repair': '수리 중인',
+  'made of plastic': '플라스틱으로 만들어진', 'uphill': '오르막으로, 오르막의',
+  'overseas': '해외로, 해외에서', 'downstairs': '아래층으로, 아래층에',
+  'to catch a flight': '비행기를 타기 위해', 'to pay my rent': '내 월세를 내기 위해',
+  'to book a ticket': '표를 예매하기 위해', 'flat from east to west': '동서로 평평한',
+  'surrounded by desert': '사막으로 둘러싸인', 'covered in ice': '얼음으로 뒤덮인',
+  'recycled': '재활용된', 'delivered': '배달된, 배송된', 'renovated': '개조된, 새로 단장한'
+};
+
+const choiceGlosses = new Map();
+for (const question of bank) {
+  for (const term of new Set([question.a, question.w])) {
+    if (!choiceGlosses.has(term)) choiceGlosses.set(term, []);
+    choiceGlosses.get(term).push(question);
+  }
+}
+
+function choiceMeaning(question, term) {
+  if (term === question.a) return question.m;
+  const entries = choiceGlosses.get(term) || [];
+  const glosses = entries.filter(entry => entry.topic === question.topic);
+  const meanings = [...new Set((glosses.length ? glosses : entries).map(entry => entry.m))];
+  return meanings.join(' / ') || extraChoiceMeanings[term] || '등록된 뜻 없음';
+}
+
+function validRecordChoices(question, choices) {
+  return Array.isArray(choices) && choices.length === 4
+    && choices.every(term => typeof term === 'string' && term.trim() && term.length <= 200)
+    && new Set(choices).size === 4 && choices.includes(question.a);
+}
+
+function copyRecordChoices(ids, source) {
+  const choices = {};
+  for (const id of ids) {
+    const options = source?.[id];
+    if (validRecordChoices(bank[id], options)) choices[id] = [...options];
+  }
+  return choices;
+}
+
+function dictionaryLink(term, label = '네이버 사전 ↗') {
+  const link = el('a', label);
+  link.href = 'https://en.dict.naver.com/#/search?query=' + encodeURIComponent(term);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', term + ' 네이버 영어사전 (새 탭)');
+  return link;
+}
+
+function choiceMeanings(question, selected, recorded) {
+  const details = el('details', null, 'choice-meanings');
+  const summary = el('summary', '보기 단어 뜻');
+  if (!selected) summary.append(el('small', '미응답', 'choice-unanswered'));
+  const list = el('ol', null, 'choice-meaning-list');
+  const options = validRecordChoices(question, recorded) ? recorded : question.opts;
+  for (const term of options) {
+    const row = el('li', null, 'choice-meaning');
+    const label = el('div', null, 'choice-meaning-label');
+    label.append(el('strong', term));
+    if (term === question.a) label.append(el('span', '정답', 'choice-correct'));
+    if (term === selected) label.append(el('span', '내가 고른 보기', 'choice-selected'));
+    const dictionary = dictionaryLink(term);
+    dictionary.className = 'choice-dictionary';
+    label.append(dictionary);
+    row.append(label, el('div', choiceMeaning(question, term), 'muted'));
+    list.append(row);
+  }
+  details.append(summary, list);
+  return details;
+}
+
+function rowDelete(label,onConfirm){const wrap=el('div',null,'rowDeleteActions'),button=el('button','삭제','deleteRow');button.type='button';button.setAttribute('aria-label',label+' 삭제');wrap.append(button);button.onclick=()=>{wrap.replaceChildren(el('span','삭제할까요?','rowDeleteConfirm'));const cancel=el('button','취소','deleteRow'),ok=el('button','삭제 확인','deleteRow');cancel.type=ok.type='button';cancel.onclick=()=>{wrap.replaceChildren(button);button.focus()};ok.onclick=onConfirm;wrap.append(cancel,ok);cancel.focus()};return wrap}
+function currentHistory(h){if(!session||!session.graded||session.historyCleared)return false;if(session.historyAt)return session.historyAt===h.at;const match=store.history.find(x=>x.review===session.review&&JSON.stringify(x.ids)===JSON.stringify(session.ids)&&JSON.stringify(x.answers)===JSON.stringify(session.answers));return match===h}
+function removeWrong(id){stopAudio();delete store.wrong[id];save();wrongList();$('wrongStatus').textContent='오답 항목을 삭제했습니다.';}
+function removeHistory(h){stopAudio();const idx=store.history.indexOf(h);if(idx<0)return;const active=currentHistory(h);store.history.splice(idx,1);if(active){session.historyCleared=true;store.attempt=session}save();if(active)showResults();historyList();$('historyStatus').textContent='학습 기록 1건을 삭제했습니다.';}
+function showStudyDetail(detail, title, ids, answers, options) {
+  stopAudio();
+  detail.replaceChildren(el('h2', title), shadowPanel(ids, answers, options));
+  detail.classList.remove('hidden');
+  detail.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+function renderStudyList(list, detail, entries, emptyMessage) {
+  list.replaceChildren();
+  detail.replaceChildren();
+  detail.classList.add('hidden');
+  if (!entries.length) {
+    list.append(el('div', emptyMessage, 'empty'));
+    return;
+  }
+  for (const entry of entries) {
+    const row = el('div', null, 'historyrow');
+    const content = el('div');
+    content.append(el('div', entry.title), el('small', entry.meta));
+    const actions = el('div', null, 'historyActions');
+    if (entry.score) actions.append(el('b', entry.score));
+    if (entry.practice) {
+      const open = el('button', '쉐도잉 다시 하기', 'btn');
+      open.type = 'button';
+      open.onclick = () => showStudyDetail(detail, entry.practice.title, entry.practice.ids,
+        entry.practice.answers, entry.practice.options);
+      actions.append(open);
+    }
+    actions.append(rowDelete(entry.deleteLabel, entry.remove));
+    row.append(content, actions);
+    list.append(row);
+  }
+}
+
+function lastWrongAnswers(ids) {
+  const pending = new Set(ids);
+  const answers = {};
+  for (const entry of store.history) {
+    if (!Array.isArray(entry.ids)) continue;
+    for (const id of entry.ids) {
+      if (!pending.has(id) || entry.answers?.[id] === bank[id].a) continue;
+      answers[id] = entry.answers?.[id] ?? null;
+      pending.delete(id);
+    }
+    if (!pending.size) break;
+  }
+  return answers;
+}
+
+function wrongList() {
+  const ids = Object.keys(store.wrong).map(Number).filter(id => bank[id]);
+  $('wrongCount').textContent = ids.length + '개 항목 · 복습 테스트는 최대 20문제';
+  const content = ids.length
+    ? shadowPanel(ids, lastWrongAnswers(ids), { wrongNote: true })
+    : el('div', '아직 누적 오답이 없어요. 랜덤 테스트를 시작해 보세요.', 'empty');
+  $('wrongList').replaceChildren(content);
+  stats();
+}
+
+function historyList() {
+  const entries = store.history.map(record => {
+    const date = new Date(record.at).toLocaleString('ko-KR');
+    const ids = Array.isArray(record.ids) ? record.ids.filter(id => bank[id]) : [];
+    return {
+      title: record.review ? '오답 복습' : '랜덤 / 기존 테스트',
+      meta: date,
+      score: record.score + ' / ' + record.n,
+      practice: ids.length ? {
+        title: date + ' 학습', ids, answers: record.answers || {},
+        options: { vocabulary: { choices: record.choices, history: true } }
+      } : null,
+      deleteLabel: date + ' 학습 기록',
+      remove: () => removeHistory(record)
+    };
+  });
+  renderStudyList($('historyList'), $('historyDetail'), entries, '아직 완료한 테스트가 없어요.');
+}
+$('start').onclick=$('orb').onclick=()=>start(false);$('review').onclick=()=>start(true);$('tabQuiz').onclick=()=>view('test');$('tabWrong').onclick=()=>view('wrong');$('tabHistory').onclick=()=>view('history');$('tabSentences').onclick=()=>view('sentences');$('tabDecks').onclick=()=>view('decks');$('prev').onclick=()=>{if(session.pos>0){session.pos--;persist();render()}};$('next').onclick=()=>{if(session.pos===session.ids.length-1)grade();else{session.pos++;persist();render()}};$('grade').onclick=grade;
+let playing = null;
+let playTimer = null;
+let playToken = 0;
+const synth = window.speechSynthesis;
+const exampleAudio = typeof window.Audio === 'function' ? new Audio() : null;
+const normalizeVoiceLanguage = lang => String(lang).toLowerCase().replace('_', '-');
+
+function chosenVoice() {
+  const voices = synth?.getVoices() || [];
+  const english = voices.filter(voice => /^en(?:-|$)/.test(normalizeVoiceLanguage(voice.lang)));
+  const american = english.filter(voice => normalizeVoiceLanguage(voice.lang) === 'en-us');
+  return american.find(voice => voice.name.trim().toLowerCase() === 'google us english')
+    || american.find(voice => voice.default) || american[0]
+    || english.find(voice => voice.default) || english[0];
+}
+
+function stopAudio() {
+  playToken++;
+  clearTimeout(playTimer);
+  playTimer = null;
+  const previous = playing;
+  playing = null;
+  if (!previous) return;
+  if (previous.audio) {
+    previous.audio.onended = previous.audio.onerror = previous.audio.onplaying = null;
+    previous.audio.pause();
+  }
+  if (previous.utterance && synth) {
+    previous.utterance.onend = previous.utterance.onerror = previous.utterance.onstart = null;
+    synth.cancel();
+  }
+  previous.row?.classList.remove('active');
+  if (previous.status) previous.status.textContent = '재생 중지';
+}
+
+function playSentence(q, status, options = {}) {
+  const audio = options.audio || exampleAudio;
+  const isSameClip = audio && playing?.audio === audio && playing.id === q.id;
+  stopAudio();
+  const token = playToken;
+  const rate = Number(options.rate || .88);
+  options.row?.classList.add('active');
+  status.textContent = '음성 준비 중…';
+
+  function complete(message, success) {
+    if (token !== playToken) return;
+    if (playing?.audio) {
+      playing.audio.onended = playing.audio.onerror = playing.audio.onplaying = null;
+    }
+    playing = null;
+    options.row?.classList.remove('active');
+    status.textContent = message;
+    if (success) options.done?.(token);
+  }
+
+  function deviceSpeech() {
+    if (token !== playToken) return;
+    if (!synth || typeof SpeechSynthesisUtterance !== 'function') {
+      complete('음성을 재생할 수 없습니다. 연결을 확인하고 예문 듣기를 다시 눌러 주세요.');
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(q.s.replace('___', () => q.a));
+    try {
+      const voice = chosenVoice();
+      if (voice) utterance.voice = voice;
+      utterance.lang = voice?.lang || 'en-US';
+      utterance.rate = rate;
+      utterance.onstart = () => { if (token === playToken) status.textContent = '재생 중 · 기기 영어 음성'; };
+      utterance.onend = () => complete('재생 완료', true);
+      utterance.onerror = () => complete('음성을 재생할 수 없습니다. 기기의 미디어 볼륨을 확인하고 다시 눌러 주세요.');
+      playing = { utterance, status, row: options.row };
+      synth.speak(utterance);
+    } catch {
+      complete('음성을 재생할 수 없습니다. 예문 듣기를 다시 눌러 주세요.');
+    }
+  }
+
+  if (!audio) {
+    deviceSpeech();
+    return;
+  }
+  function fallback() {
+    if (token !== playToken || playing?.audio !== audio) return;
+    audio.onended = audio.onerror = audio.onplaying = null;
+    audio.pause();
+    deviceSpeech();
+  }
+  playing = { audio, id: q.id, status, row: options.row };
+  audio.onended = () => complete('재생 완료', true);
+  audio.onerror = fallback;
+  audio.onplaying = () => { if (token === playToken) status.textContent = '재생 중'; };
+  const source = new URL('./example-audio/' + q.id + '.mp3', document.baseURI).href;
+  if (audio.src !== source) audio.src = source;
+  if (isSameClip || audio.readyState > 0) audio.currentTime = 0;
+  audio.playbackRate = rate;
+  try {
+    audio.play().catch(error => {
+      if (error.name === 'NotAllowedError') complete('예문 듣기를 다시 눌러 재생해 주세요.');
+      else fallback();
+    });
+  } catch {
+    fallback();
+  }
+}
+
+function shadowPanel(ids,answers,{wrongNote=false,vocabulary}={}){const panel=el('div',null,'shadowPanel'),head=el('h2','쉐도잉 연습 · '+ids.length+'문장'),description=el('p',wrongNote?'오답 예문을 듣고 소리 내어 따라 읽어 보세요.':'정답이 들어간 전체 예문을 듣고 소리 내어 따라 읽어 보세요.','muted'),player=el('div',null,'shadowPlayer'),controls=el('div',null,'shadowControls'),all=el('button','▷ 전체 이어 듣기','btn primary'),stop=el('button','■ 중지','btn'),rate=el('select'),repeat=el('select'),gap=el('select'),status=el('p','','status'),now=el('p','문장을 선택해 주세요.','playingText'),audio=el('audio'),rows=[];audio.controls=true;audio.hidden=true;audio.preload='none';audio.setAttribute('aria-label','쉐도잉 음성 플레이어');status.setAttribute('role','status');function selector(label,select,options,def){for(const [v,t] of options){const o=el('option',t);o.value=v;select.append(o)}select.value=def;const l=el('label',label);l.append(select);return l}controls.append(all,stop,selector('속도',rate,[['0.75','0.75×'],['0.88','0.88× · 또렷하게'],['1','1×'],['1.15','1.15×']],'0.88'),selector('반복',repeat,[['1','1회'],['2','2회'],['3','3회']],'2'),selector('따라 읽기',gap,[['2','2초'],['4','4초'],['6','6초']],'4'));player.append(controls,now,audio,status,el('small','미국 영어 예문 음성 · 기본 속도 0.88배'));panel.append(head,description,player);if(vocabulary?.history&&ids.some(id=>!validRecordChoices(bank[id],vocabulary.choices?.[id])))panel.append(el('p','보기 순서가 저장되지 않은 이전 문항은 기본 순서로 표시합니다.','status'));function run(i,left,continuous){if(i>=ids.length){status.textContent='전체 쉐도잉 재생 완료';return}const q=bank[ids[i]];now.textContent=(i+1)+' / '+ids.length+' · '+q.s.replace('___',q.a);playSentence(q,status,{audio,rate:rate.value,row:rows[i],done:token=>{if(token!==playToken)return;if(left>1||continuous&&i+1<ids.length){status.textContent='따라 읽을 시간 · '+gap.value+'초';playTimer=setTimeout(()=>{if(token!==playToken)return;left>1?run(i,left-1,continuous):run(i+1,Number(repeat.value),true)},Number(gap.value)*1000)}else{status.textContent=continuous?'전체 쉐도잉 재생 완료':'문장 재생 완료'}}})}all.onclick=()=>run(0,Number(repeat.value),true);stop.onclick=()=>{stopAudio();audio.pause();status.textContent='재생 중지'};rate.onchange=()=>{audio.playbackRate=Number(rate.value)};ids.forEach((id,i)=>{const q=bank[id],row=el('div',null,'shadowRow'),top=el('div',null,'shadowTop'),label=el('b',String(i+1).padStart(2,'0')+' · '+q.w+' — '+q.m),correct=answers[id]===q.a,hasAnswer=Object.hasOwn(answers,id);top.append(label,el('span',correct?'정답':wrongNote||answers[id]?'오답':'미응답',correct?'good':'bad'));const sentence=el('p',null,'example'),parts=q.s.split('___');sentence.append(document.createTextNode(parts[0]),el('strong',q.a),document.createTextNode(parts.slice(1).join('___')));const links=el('div',null,'shadowLinks'),button=el('button','▷ 예문 듣기','btn'),dict=dictionaryLink(q.a,'네이버 사전 발음 ↗');button.onclick=()=>run(i,Number(repeat.value),false);links.append(button,sentencePracticeButton(id),sentencePracticeButton(id,'speech'),dict);if(wrongNote)links.append(rowDelete(q.w,()=>removeWrong(id)));row.append(top,sentence,el('div','내 답: '+(answers[id]??(wrongNote&&!hasAnswer?'기록 없음':'미응답'))+' · 정답: '+q.a+' · '+q.topic,'shadowMeta'));if(vocabulary)row.append(choiceMeanings(q,answers[id],vocabulary.choices?.[id]));row.append(links);rows.push(row);panel.append(row)});return panel}
+function requestReset(type){const isHistory=type==='history',box=$(isHistory?'historyResetBox':'wrongResetBox'),label=isHistory?'학습 기록':'오답 노트';box.replaceChildren(el('p',label+'를 모두 삭제할까요? '+(isHistory?'오답 노트는 유지됩니다.':'학습 기록은 유지됩니다.')+' 삭제한 내용은 백업 없이는 복구할 수 없습니다.'));const actions=el('div',null,'row'),cancel=el('button','취소','btn'),confirm=el('button','초기화 확인','btn primary');cancel.onclick=()=>box.classList.add('hidden');confirm.onclick=()=>{stopAudio();if(isHistory){store.history=[];if(session&&session.graded){session.historyCleared=true;store.attempt=session}}else store.wrong={};save();box.classList.add('hidden');if(isHistory)historyList();else wrongList();$(isHistory?'historyStatus':'wrongStatus').textContent=label+'를 초기화했습니다.';if(session&&session.graded&&isHistory)showResults()};actions.append(cancel,confirm);box.append(actions);box.classList.remove('hidden');cancel.focus()}
+$('resetWrong').onclick=()=>requestReset('wrong');$('resetHistory').onclick=()=>requestReset('history');
+$('exportHistory').onclick=()=>{const blob=new Blob([JSON.stringify({history:store.history,wrong:store.wrong,attempt:store.attempt},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='wordstay-study-backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('importHistory').onclick = () => $('importFile').click();
+$('importFile').onchange = async event => {
+  const file = event.target.files[0];
+  const account = activeAccount;
+  if (!file || !account?.ready) return;
+  try {
+    const backup = JSON.parse(await file.text());
+    if (account !== activeAccount) return;
+    if (!Array.isArray(backup.history) || !backup.wrong || typeof backup.wrong !== 'object') {
+      throw new Error('Invalid backup');
+    }
+    const keys = new Set(store.history.map(historyKey));
+    for (const entry of backup.history) {
+      if (!entry || !Number.isInteger(entry.score) || !Number.isInteger(entry.n) || entry.n < 1
+          || entry.score < 0 || entry.score > entry.n || typeof entry.at !== 'string'
+          || !Number.isFinite(Date.parse(entry.at))) continue;
+      const { score, n, at, review } = entry;
+      const record = { score, n, at, review: Boolean(review) };
+      if (Array.isArray(entry.ids)) {
+        record.ids = entry.ids.filter(id => Number.isInteger(id) && bank[id]);
+        record.answers = Object.fromEntries(record.ids
+          .filter(id => typeof entry.answers?.[id] === 'string')
+          .map(id => [id, entry.answers[id]]));
+        if (entry.choices) record.choices = copyRecordChoices(record.ids, entry.choices);
+      }
+      const key = historyKey(record);
+      if (keys.has(key)) continue;
+      keys.add(key);
+      store.history.push(record);
+    }
+    store.history.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    for (const id of Object.keys(backup.wrong)) if (bank[Number(id)]) store.wrong[Number(id)] = true;
+    save();
+    historyList();
+    $('historyStatus').textContent = '백업 기록을 불러왔습니다. 상단에서 동기화 상태를 확인하세요.';
+  } catch {
+    if (account === activeAccount) $('historyStatus').textContent = '백업 파일을 읽을 수 없습니다.';
+  } finally {
+    event.target.value = '';
+  }
+};
+document.addEventListener('keydown',e=>{if(!activeAccount?.ready||$('sentenceStudio').open||$('studyApp').inert||e.target?.matches?.('input,textarea,select,[contenteditable]')||!session||session.graded||$('quiz').classList.contains('hidden')||$('testView').classList.contains('hidden')||e.ctrlKey||e.altKey||e.metaKey)return;const j=Number(e.key)-1;if(j>=0&&j<4){e.preventDefault();$('opts').children[j]?.click()}});
+const client = window.supabase?.createClient(
+  'https://iaqdlamndrzlyigastge.supabase.co',
+  'sb_publishable_1a42BYrZZenPCVNPxABTnA_ZEKsC1Ip',
+  { auth: { storageKey: 'wordstay-auth-v1', detectSessionInUrl: false } }
+);
+let activeAccount = null;
+let signupMode = false;
+
+function emptyStore() {
+  return { history: [], wrong: {}, attempt: null };
+}
+
+function historyKey(entry) {
+  return JSON.stringify([entry.at, entry.score, entry.n, Boolean(entry.review)]);
+}
+
+function memberData(row) {
+  return { history: row?.history || [], wrong: row?.wrong || {} };
+}
+
+function changesBetween(previous, next) {
+  const oldHistory = new Map(previous.history.map(entry => [historyKey(entry), entry]));
+  const newHistory = new Map(next.history.map(entry => [historyKey(entry), entry]));
+  return {
+    addHistory: [...newHistory].filter(([key]) => !oldHistory.has(key)),
+    removeHistory: [...oldHistory.keys()].filter(key => !newHistory.has(key)),
+    addWrong: Object.keys(next.wrong).filter(id => !previous.wrong[id]),
+    removeWrong: Object.keys(previous.wrong).filter(id => !next.wrong[id])
+  };
+}
+
+function applyChanges(row, changes) {
+  const history = new Map(row.history.map(entry => [historyKey(entry), entry]));
+  for (const key of changes.removeHistory) history.delete(key);
+  for (const [key, entry] of changes.addHistory) history.set(key, entry);
+  const wrong = { ...row.wrong };
+  for (const id of changes.removeWrong) delete wrong[id];
+  for (const id of changes.addWrong) wrong[id] = true;
+  return { history: [...history.values()].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)), wrong };
+}
+
+function localSnapshot() {
+  return { history: [...store.history], wrong: { ...store.wrong } };
+}
+
+function readProgress(account) {
+  return client.from('wordstay_progress').select('history,wrong,revision')
+    .eq('user_id', account.id).maybeSingle();
+}
+
+async function writeChanges(account, changes) {
+  for (let attempt = 0; attempt < 5 && account === activeAccount; attempt++) {
+    const { data, error } = await readProgress(account);
+    if (error) throw error;
+    if (account !== activeAccount) return;
+    const updated = applyChanges(memberData(data), changes);
+    const table = client.from('wordstay_progress');
+    const query = data
+      ? table.update({ ...updated, revision: data.revision + 1 })
+          .eq('user_id', account.id).eq('revision', data.revision)
+      : table.upsert({ ...updated, user_id: account.id }, { onConflict: 'user_id', ignoreDuplicates: true });
+    const result = await query.select('revision').maybeSingle();
+    if (result.error) throw result.error;
+    if (result.data) return;
+  }
+  throw new Error('Concurrent updates');
+}
+
+function syncMessage(message, retry = false) {
+  $('syncStatus').textContent = message;
+  $('syncNow').textContent = retry ? '다시 동기화' : '새로고침';
+}
+
+function flushProgress(account) {
+  if (account.saving) return account.saving;
+  account.saving = (async () => {
+    while (account === activeAccount && account.pending.length) {
+      syncMessage('학습 기록을 저장하는 중…');
+      await writeChanges(account, account.pending[0]);
+      account.pending.shift();
+    }
+    if (account === activeAccount) syncMessage('학습 기록과 오답 노트 동기화 완료');
+    return true;
+  })().catch(() => {
+    if (account === activeAccount) syncMessage('저장하지 못했습니다. 연결을 확인한 뒤 다시 동기화해 주세요.', true);
+    return false;
+  }).finally(() => { account.saving = null; });
+  return account.saving;
+}
+
+function save() {
+  const account = activeAccount;
+  if (!account?.ready) return;
+  try {
+    if (store.attempt && !store.attempt.graded) {
+      localStorage.setItem('wordstay-draft:' + account.id, JSON.stringify(store.attempt));
+    } else {
+      localStorage.removeItem('wordstay-draft:' + account.id);
+    }
+  } catch {}
+  const next = localSnapshot();
+  const changes = changesBetween(account.snapshot, next);
+  account.snapshot = next;
+  if (Object.values(changes).some(items => items.length)) {
+    account.editCount++;
+    account.pending.push(changes);
+    void flushProgress(account);
+  }
+  stats();
+}
+
+function showStudy(visible) {
+  for (const id of ['studyApp', 'studyNav', 'accountBar']) $(id).hidden = !visible;
+  $('loginPanel').hidden = visible;
+}
+
+function setAuthBusy(busy) {
+  $('loginEmail').disabled = busy;
+  $('loginPassword').disabled = busy;
+  $('confirmPassword').disabled = busy || !signupMode;
+  $('loginSubmit').disabled = busy;
+  $('toggleSignup').disabled = busy;
+}
+
+function useSignupMode(enabled) {
+  signupMode = enabled;
+  $('loginTitle').textContent = enabled ? 'Wordstay 회원가입' : 'Wordstay 로그인';
+  $('loginSubmit').textContent = enabled ? '계정 만들기' : '로그인';
+  $('toggleSignup').textContent = enabled ? '로그인 화면으로' : '회원가입';
+  $('loginPassword').autocomplete = enabled ? 'new-password' : 'current-password';
+  $('loginPassword').minLength = enabled ? 8 : 0;
+  $('loginPassword').value = '';
+  $('passwordConfirmation').hidden = !enabled;
+  const confirmation = $('confirmPassword');
+  confirmation.required = enabled;
+  confirmation.disabled = !enabled;
+  confirmation.value = '';
+  confirmation.removeAttribute('aria-invalid');
+}
+
+async function loadAccount(account) {
+  setAuthBusy(true);
+  $('retryLogin').hidden = true;
+  $('changeAccount').hidden = false;
+  $('loginStatus').textContent = '학습 기록을 불러오는 중…';
+  try {
+    const { data, error } = await readProgress(account);
+    if (error) throw error;
+    if (account !== activeAccount) return;
+    store = { ...emptyStore(), ...memberData(data) };
+    try { store.attempt = JSON.parse(localStorage.getItem('wordstay-draft:' + account.id)); } catch {}
+    account.snapshot = localSnapshot();
+    account.ready = true;
+    $('accountEmail').textContent = account.email;
+    $('loginPassword').value = '';
+    $('confirmPassword').value = '';
+    $('historyStatus').textContent = '';
+    $('wrongStatus').textContent = '';
+    restartPending = false;
+    $('start').textContent = '새 랜덤 테스트';
+    syncMessage('학습 기록과 오답 노트 동기화 완료');
+    showStudy(true);
+    view('test');
+    stats();
+    const draft = store.attempt;
+    if (draft?.ids?.length && draft.ids.every(id => bank[id] && Array.isArray(draft.choices?.[id]))
+        && draft.answers && Number.isInteger(draft.pos) && draft.pos >= 0 && draft.pos < draft.ids.length) {
+      session = draft;
+      session.graded ? showResults() : render();
+    } else {
+      start(false, false);
+    }
+  } catch {
+    if (account !== activeAccount) return;
+    $('loginStatus').textContent = '학습 기록을 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.';
+    $('retryLogin').hidden = false;
+  }
+}
+
+function applyAuthSession(authSession) {
+  const user = authSession?.user;
+  if (user && activeAccount?.id === user.id) return;
+  stopAudio();
+  sentenceStudio?.reset();
+  customDecks?.reset();
+  session = null;
+  store = emptyStore();
+  activeAccount = user ? { id: user.id, email: user.email, pending: [], editCount: 0, ready: false } : null;
+  showStudy(false);
+  for (const id of ['results', 'dots', 'historyList', 'historyDetail', 'wrongList']) $(id).replaceChildren();
+  $('retryLogin').hidden = true;
+  $('changeAccount').hidden = !user;
+  if (activeAccount) {
+    void loadAccount(activeAccount);
+  } else {
+    useSignupMode(false);
+    $('loginEmail').value = '';
+    $('loginStatus').textContent = '';
+    setAuthBusy(false);
+  }
+}
+
+function authError(error) {
+  const messages = {
+    invalid_credentials: '이메일이나 비밀번호를 확인해 주세요.',
+    email_not_confirmed: '인증 메일의 링크를 확인한 뒤 로그인해 주세요.',
+    user_already_exists: '이미 가입한 이메일입니다. 로그인 화면을 이용해 주세요.',
+    signup_disabled: '현재 프로젝트의 회원가입이 비활성화되어 있습니다.',
+    weak_password: '비밀번호가 너무 짧거나 쉬워요. 다른 비밀번호를 사용해 주세요.',
+    email_address_not_authorized: '인증 메일을 보낼 수 없습니다. 운영자에게 문의해 주세요.',
+    over_email_send_rate_limit: '메일 전송 요청이 많습니다. 잠시 뒤 다시 시도해 주세요.'
+  };
+  return messages[error.code] || '요청을 처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+}
+
+$('toggleSignup').onclick = () => {
+  useSignupMode(!signupMode);
+  $('loginStatus').textContent = '';
+};
+$('loginPassword').oninput = $('confirmPassword').oninput = () => {
+  const confirmation = $('confirmPassword');
+  if (confirmation.hasAttribute('aria-invalid')) {
+    confirmation.removeAttribute('aria-invalid');
+    $('loginStatus').textContent = '';
+  }
+};
+$('loginForm').onsubmit = async event => {
+  event.preventDefault();
+  if (!client || activeAccount) return;
+  const signingUp = signupMode;
+  const credentials = { email: $('loginEmail').value.trim(), password: $('loginPassword').value };
+  const confirmation = $('confirmPassword');
+  if (signingUp && (!confirmation.value || credentials.password !== confirmation.value)) {
+    confirmation.setAttribute('aria-invalid', 'true');
+    $('loginStatus').textContent = '비밀번호가 일치하지 않습니다. 다시 확인해 주세요.';
+    confirmation.focus();
+    return;
+  }
+  setAuthBusy(true);
+  $('loginStatus').textContent = signingUp ? '계정을 만드는 중…' : '로그인 중…';
+  try {
+    const { data, error } = await (signingUp
+      ? client.auth.signUp(credentials)
+      : client.auth.signInWithPassword(credentials));
+    if (error) throw error;
+    if (data.session) {
+      applyAuthSession(data.session);
+      return;
+    }
+    useSignupMode(false);
+    $('loginStatus').textContent = '받은편지함에서 인증 메일을 확인한 뒤 로그인해 주세요. 이미 가입했다면 바로 로그인하세요.';
+    setAuthBusy(false);
+  } catch (error) {
+    $('loginStatus').textContent = authError(error);
+    setAuthBusy(false);
+  }
+};
+
+async function logout() {
+  const account = activeAccount;
+  if (!account) return;
+  $('studyApp').inert = true;
+  $('studyNav').inert = true;
+  $('logout').disabled = true;
+  $('changeAccount').disabled = true;
+  try {
+    if (account.pending.length && !await flushProgress(account)) return;
+    const { error } = await client.auth.signOut({ scope: 'local' });
+    if (error) throw error;
+    if (account === activeAccount) applyAuthSession(null);
+  } catch {
+    const message = '로그아웃에 실패했습니다. 잠시 뒤 다시 시도해 주세요.';
+    if (account.ready) syncMessage(message);
+    else $('loginStatus').textContent = message;
+  } finally {
+    $('studyApp').inert = false;
+    $('studyNav').inert = false;
+    $('logout').disabled = false;
+    $('changeAccount').disabled = false;
+  }
+}
+
+$('logout').onclick = $('changeAccount').onclick = logout;
+$('retryLogin').onclick = () => { if (activeAccount) void loadAccount(activeAccount); };
+$('syncNow').onclick = async () => {
+  const account = activeAccount;
+  if (!account?.ready) return;
+  $('syncNow').disabled = true;
+  try {
+    if (account.pending.length && !await flushProgress(account)) return;
+    const editCount = account.editCount;
+    const { data, error } = await readProgress(account);
+    if (error) throw error;
+    if (account !== activeAccount || account.pending.length || account.editCount !== editCount) return;
+    const remote = memberData(data);
+    store.history = remote.history;
+    store.wrong = remote.wrong;
+    if (session?.graded && !store.history.some(currentHistory)) session.historyCleared = true;
+    account.snapshot = localSnapshot();
+    if (!$('historyView').classList.contains('hidden')) historyList();
+    if (!$('wrongView').classList.contains('hidden')) wrongList();
+    if (!$('results').classList.contains('hidden')) showResults();
+    stats();
+    syncMessage('학습 기록과 오답 노트 동기화 완료');
+  } catch {
+    if (account === activeAccount) syncMessage('기록을 불러오지 못했습니다. 연결을 확인해 주세요.', true);
+  } finally {
+    $('syncNow').disabled = false;
+  }
+};
+
+window.addEventListener('online', () => {
+  if (activeAccount?.pending.length) void flushProgress(activeAccount);
+});
+window.addEventListener('beforeunload', event => {
+  if (!activeAccount?.pending.length) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
+
+if (client) {
+  client.auth.onAuthStateChange((event, authSession) => {
+    if (['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT'].includes(event)) {
+      setTimeout(() => applyAuthSession(authSession), 0);
+    }
+  });
+} else {
+  $('loginStatus').textContent = '로그인 모듈을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.';
+}
+const sentenceStudio = window.WordstaySentenceStudio?.setup({
+  bank,
+  client,
+  play: playSentence,
+  stop: stopAudio,
+  isSignedIn: () => Boolean(activeAccount?.ready)
+});
+
+function sentencePracticeButton(id, mode = 'grammar') {
+  const control = el('button', mode === 'speech' ? '발음 연습' : '문장 분석', 'btn');
+  control.type = 'button';
+  control.onclick = () => sentenceStudio?.open(id, mode);
+  return control;
+}
+</script></body></html>
