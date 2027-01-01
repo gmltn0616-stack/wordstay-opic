@@ -33,7 +33,7 @@
 <section id="loginPanel" class="shell login-shell" aria-labelledby="loginTitle">
   <div class="card login-card">
     <h1 id="loginTitle">Wordstay 로그인</h1>
-    <p class="muted">이메일과 비밀번호로 학습 기록을 저장하고 다른 기기에서 이어 보세요.</p>
+    <p class="muted" id="loginDescription">이메일과 비밀번호로 학습 기록을 저장하고 다른 기기에서 이어 보세요.</p>
     <form id="loginForm">
       <label for="loginEmail">이메일 아이디</label>
       <input id="loginEmail" type="email" autocomplete="username" required>
@@ -45,6 +45,7 @@
       </div>
       <button class="btn primary" id="loginSubmit" type="submit" disabled>로그인</button>
       <button class="btn" id="toggleSignup" type="button" disabled>회원가입</button>
+      <button class="btn" id="forgotPassword" type="button" disabled>비밀번호 찾기</button>
     </form>
     <p class="status" id="loginStatus" role="status">로그인 상태 확인 중…</p>
     <div class="account-actions">
@@ -541,13 +542,87 @@ $('importFile').onchange = async event => {
   }
 };
 document.addEventListener('keydown',e=>{if(!activeAccount?.ready||$('sentenceStudio').open||$('studyApp').inert||e.target?.matches?.('input,textarea,select,[contenteditable]')||!session||session.graded||$('quiz').classList.contains('hidden')||$('testView').classList.contains('hidden')||e.ctrlKey||e.altKey||e.metaKey)return;const j=Number(e.key)-1;if(j>=0&&j<4){e.preventDefault();$('opts').children[j]?.click()}});
+const recoveryParams=new URLSearchParams(location.hash.slice(1));
+const recoveryPage=recoveryParams.get('type')==='recovery'||recoveryParams.has('error_description')||new URLSearchParams(location.search).get('error_code')==='otp_expired';
 const client = window.supabase?.createClient(
   'https://iaqdlamndrzlyigastge.supabase.co',
   'sb_publishable_1a42BYrZZenPCVNPxABTnA_ZEKsC1Ip',
-  { auth: { storageKey: 'wordstay-auth-v1', detectSessionInUrl: false } }
+  { auth: recoveryPage ? {storageKey:'wordstay-recovery',persistSession:false,autoRefreshToken:false,detectSessionInUrl:true}
+    : { storageKey: 'wordstay-auth-v1', detectSessionInUrl: false } }
 );
 let activeAccount = null;
-let signupMode = false;
+let signupMode = false, requestingReset=false, verifiedReset=false;
+const loginDescription=$('loginDescription').textContent;
+const homeUrl=location.origin+location.pathname.replace(/index\.html$/,'');
+function requestMode(enabled){
+  useSignupMode(false);
+  requestingReset=enabled;
+  $('loginTitle').textContent=enabled?'비밀번호 찾기':'Wordstay 로그인';
+  $('loginDescription').textContent=enabled?'가입한 이메일로 비밀번호 재설정 링크를 보내 드려요.':loginDescription;
+  $('loginSubmit').textContent=enabled?'재설정 메일 보내기':'로그인';
+  $('toggleSignup').textContent=enabled?'로그인으로 돌아가기':'회원가입';
+  $('loginPassword').hidden=enabled;
+  document.querySelector('label[for="loginPassword"]').hidden=enabled;
+  $('forgotPassword').hidden=enabled;
+  $('loginStatus').textContent='';
+  setAuthBusy(false);
+  $('loginEmail').focus();
+}
+$('forgotPassword').onclick=()=>requestMode(true);
+async function recoveryScreen(){
+  $('forgotPassword').hidden=true;
+  $('loginTitle').textContent='비밀번호 재설정';
+  $('loginDescription').textContent='메일 링크를 확인하고 있어요.';
+  $('loginStatus').textContent='';
+  $('loginForm').style.display='none';
+  try{
+    const {data,error}=await client.auth.getSession();
+    history.replaceState(null,'',homeUrl);
+    if(error||!data.session?.user?.email)throw Error();
+    verifiedReset=true;
+    useSignupMode(true);
+    $('loginEmail').value=data.session.user.email;
+    $('loginDescription').textContent='8자 이상으로 새 비밀번호를 입력해 주세요.';
+    document.querySelector('label[for="loginPassword"]').textContent='새 비밀번호';
+    $('loginTitle').textContent='새 비밀번호 설정';
+    $('loginSubmit').textContent='비밀번호 변경';
+    $('toggleSignup').textContent='취소';
+    $('loginForm').style.display='';
+    setAuthBusy(false);
+    $('loginPassword').focus();
+  }catch{
+    history.replaceState(null,'',homeUrl);
+    $('loginDescription').textContent='링크가 만료되었거나 유효하지 않아요. 로그인 화면에서 비밀번호 찾기를 다시 눌러 주세요.';
+    $('retryLogin').hidden=false;
+    $('retryLogin').textContent='로그인으로 돌아가기';
+    $('retryLogin').onclick=()=>location.replace(homeUrl);
+  }
+}
+async function resetAction(credentials){
+  setAuthBusy(true);
+  $('loginStatus').textContent=verifiedReset?'비밀번호 변경 중…':'메일 요청 중…';
+  try{
+    if(requestingReset){
+      const {error}=await client.auth.resetPasswordForEmail(credentials.email,{redirectTo:homeUrl});
+      if(error)throw error;
+      $('loginStatus').textContent='가입된 이메일이라면 재설정 링크가 발송됩니다. 받은편지함과 스팸함을 확인해 주세요.';
+    }else if(verifiedReset){
+      const {error}=await client.auth.updateUser({password:credentials.password});
+      if(error)throw error;
+      verifiedReset=false;
+      $('loginPassword').value=$('confirmPassword').value='';
+      $('loginTitle').textContent='비밀번호 변경 완료';
+      $('loginDescription').textContent='새 비밀번호로 로그인해 주세요.';
+      $('loginForm').style.display='none';
+      $('loginStatus').textContent='';
+      $('retryLogin').textContent='로그인으로 돌아가기';
+      $('retryLogin').onclick=()=>location.replace(homeUrl);
+      $('retryLogin').hidden=false;
+      await client.auth.signOut({scope:'local'}).catch(()=>{});
+    }
+  }catch(error){$('loginStatus').textContent=authError(error)}
+  finally{setAuthBusy(false)}
+}
 
 function emptyStore() {
   return { history: [], wrong: {}, attempt: null };
@@ -659,8 +734,9 @@ function showStudy(visible) {
 }
 
 function setAuthBusy(busy) {
-  $('loginEmail').disabled = busy;
-  $('loginPassword').disabled = busy;
+  $('forgotPassword').disabled=busy;
+  $('loginEmail').disabled = busy || recoveryPage;
+  $('loginPassword').disabled = busy || requestingReset;
   $('confirmPassword').disabled = busy || !signupMode;
   $('loginSubmit').disabled = busy;
   $('toggleSignup').disabled = busy;
@@ -668,6 +744,7 @@ function setAuthBusy(busy) {
 
 function useSignupMode(enabled) {
   signupMode = enabled;
+  $('forgotPassword').hidden=enabled||recoveryPage;
   $('loginTitle').textContent = enabled ? 'Wordstay 회원가입' : 'Wordstay 로그인';
   $('loginSubmit').textContent = enabled ? '계정 만들기' : '로그인';
   $('toggleSignup').textContent = enabled ? '로그인 화면으로' : '회원가입';
@@ -746,6 +823,8 @@ function applyAuthSession(authSession) {
 
 function authError(error) {
   const messages = {
+    same_password:'기존 비밀번호와 다른 비밀번호를 입력해 주세요.',
+    session_expired:'재설정 시간이 지났어요. 다시 메일을 요청해 주세요.',
     invalid_credentials: '이메일이나 비밀번호를 확인해 주세요.',
     email_not_confirmed: '인증 메일의 링크를 확인한 뒤 로그인해 주세요.',
     user_already_exists: '이미 가입한 이메일입니다. 로그인 화면을 이용해 주세요.',
@@ -758,6 +837,8 @@ function authError(error) {
 }
 
 $('toggleSignup').onclick = () => {
+  if(recoveryPage)return location.replace(homeUrl);
+  if(requestingReset)return requestMode(false);
   useSignupMode(!signupMode);
   $('loginStatus').textContent = '';
 };
@@ -770,7 +851,7 @@ $('loginPassword').oninput = $('confirmPassword').oninput = () => {
 };
 $('loginForm').onsubmit = async event => {
   event.preventDefault();
-  if (!client || activeAccount) return;
+  if (!client || activeAccount || $('loginSubmit').disabled || (recoveryPage&&!verifiedReset)) return;
   const signingUp = signupMode;
   const credentials = { email: $('loginEmail').value.trim(), password: $('loginPassword').value };
   const confirmation = $('confirmPassword');
@@ -780,6 +861,7 @@ $('loginForm').onsubmit = async event => {
     confirmation.focus();
     return;
   }
+  if(requestingReset||verifiedReset)return resetAction(credentials);
   setAuthBusy(true);
   $('loginStatus').textContent = signingUp ? '계정을 만드는 중…' : '로그인 중…';
   try {
@@ -862,7 +944,9 @@ window.addEventListener('beforeunload', event => {
   event.returnValue = '';
 });
 
-if (client) {
+if(client && recoveryPage){
+  void recoveryScreen();
+}else if (client) {
   client.auth.onAuthStateChange((event, authSession) => {
     if (['INITIAL_SESSION', 'SIGNED_IN', 'SIGNED_OUT'].includes(event)) {
       setTimeout(() => applyAuthSession(authSession), 0);
