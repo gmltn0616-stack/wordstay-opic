@@ -74,6 +74,7 @@
 
   function grammarResult(data) {
     const output = element('div', null, 'studio-grammar');
+    output.append(element('p','기기에서 분석한 예상 구조입니다. 복잡한 문장의 형식과 품사에는 오류가 있을 수 있어요.','muted'));
     const structure = grammarSection(output, '문장 형식');
     for (const clause of data.clauses) {
       const card = element('div', null, 'studio-clause');
@@ -169,29 +170,7 @@
     }
     if (rmsPeak < 0.002) throw new Error('quiet');
 
-    const buffer = new ArrayBuffer(44 + samples.length * 2);
-    const wav = new DataView(buffer);
-    function tag(offset, name) {
-      for (let i = 0; i < name.length; i++) wav.setUint8(offset + i, name.charCodeAt(i));
-    }
-    tag(0, 'RIFF'); tag(8, 'WAVE'); tag(12, 'fmt '); tag(36, 'data');
-    wav.setUint32(4, buffer.byteLength - 8, true);
-    wav.setUint32(16, 16, true);
-    wav.setUint16(20, 1, true);
-    wav.setUint16(22, 1, true);
-    wav.setUint32(24, SAMPLE_RATE, true);
-    wav.setUint32(28, SAMPLE_RATE * 2, true);
-    wav.setUint16(32, 2, true);
-    wav.setUint16(34, 16, true);
-    wav.setUint32(40, samples.length * 2, true);
-    for (let i = 0; i < samples.length; i++) {
-      const sample = Math.max(-1, Math.min(1, samples[i]));
-      wav.setInt16(44 + i * 2, sample < 0 ? sample * 32768 : sample * 32767, true);
-    }
-    const bytes = new Uint8Array(buffer);
-    let binary = '';
-    for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-    return btoa(binary);
+    return samples;
   }
 
   function setup({ bank, client, play, stop, isSignedIn }) {
@@ -223,27 +202,9 @@
     }
     dialog.addEventListener('close', () => { if (!dialog.open) closeCurrent(); });
 
-    async function requestFeedback(state, payload) {
-      if (location.protocol === 'file:') throw new Error('live');
-      const { data, error } = await client.auth.getSession();
-      if (error || !data.session) throw new Error('login');
-      const endpoint = document.querySelector('meta[name="wordstay-coach-url"]')?.content || '/api/sentence-coach';
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + data.session.access_token },
-        body: JSON.stringify(bank[payload.id]?.custom ? {...payload,reference:sentenceOf(bank[payload.id])} : payload),
-        signal: state.request.signal
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.feedback) {
-        throw new Error(response.status === 429 ? 'limit' : result.error || 'feedback');
-      }
-      return result.feedback;
-    }
-
     function errorMessage(error) {
       return ({
-        live: 'AI 분석은 배포된 Wordstay 사이트에서 사용할 수 있습니다.',
+        engine:'음성 모델을 열지 못했어요. 최신 Chrome 또는 Edge에서 연결을 확인한 뒤 다시 시도해 주세요.',timeout:'분석 시간이 길어졌어요. 짧게 녹음해 다시 시도해 주세요.',
         login: '다시 로그인한 뒤 분석을 요청해 주세요.',
         limit: '요청이 많습니다. 잠시 뒤 다시 시도해 주세요.',
         quota: '이번 달 AI 사용 한도에 도달했습니다. 한도가 갱신되면 다시 이용할 수 있어요.',
@@ -251,7 +212,7 @@
         quiet: '음성이 너무 작게 녹음됐습니다. 마이크 가까이에서 다시 읽어 주세요.',
         audio: '이 브라우저에서 녹음을 분석할 수 없습니다.',
         recording: '녹음이 너무 짧거나 길어요. 문장을 한 번 또렷하게 읽어 주세요.'
-      })[error.message] || '분석을 완료하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+      })[error.message] || '분석 파일을 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.';
     }
 
     function open(id, initial = 'grammar') {
@@ -302,9 +263,9 @@
         analyse.disabled = true;
         analyse.hidden = true;
         translation.hidden = false;
-        translation.textContent = '한국어 해석을 불러오는 중…';
+        translation.textContent = '문장 구조를 분석하는 중…';
         try {
-          const data = await requestFeedback(state, { mode: 'grammar', id });
+          const data = window.LocalCoach.grammar(q);
           if (current !== state) return;
           const output = grammarResult(data);
           grammarCache.set(id, data);
@@ -359,7 +320,7 @@
 
       const recStatus = element('p', '예문을 듣고 한 문장을 소리 내어 읽어 보세요.', 'status');
       recStatus.setAttribute('role', 'status');
-      const privacy = element('p', '최대 25초까지 녹음할 수 있어요. 발음 분석 요청 시 음성이 AI 서비스로 전송되며, Wordstay 학습 기록에는 저장되지 않습니다.', 'muted studio-privacy');
+      const privacy = element('p', '최대 25초 · 녹음은 기기에서만 분석합니다. 처음 분석할 때 약 64MB의 모델을 다운로드하며 기기에 따라 몇 분 걸릴 수 있어요.', 'muted studio-privacy');
       const recData = element('div');
       const recordActions = element('div', null, 'studio-record-actions');
       const record = button('녹음 시작', startRecording, 'btn primary');
@@ -473,15 +434,16 @@
       async function analyseRecording() {
         if (!state.blob) return;
         record.disabled = check.disabled = true;
+        recStatus.textContent='음성 분석 준비 중…';
         recStatus.textContent = '녹음을 듣고 발음과 억양을 분석하고 있어요…';
         recData.replaceChildren();
         try {
           const audio = await convertRecording(state.blob);
           if (current !== state) return;
-          const data = await requestFeedback(state, { mode: 'speech', id, audio });
+          const data = await window.LocalCoach.speech(audio,sentenceOf(q),state.request.signal,message=>{if(current===state)recStatus.textContent=message});
           if (current !== state) return;
           recData.append(speechResult(data));
-          recStatus.textContent = data.usable ? '발음 분석 완료 · AI 연습 피드백' : '음성을 다시 확인해 주세요.';
+          recStatus.textContent = data.usable ? '발음 분석 완료 · 기기 내 음성 인식' : '음성을 다시 확인해 주세요.';
         } catch (error) {
           if (current === state) recStatus.textContent = errorMessage(error);
         } finally {
