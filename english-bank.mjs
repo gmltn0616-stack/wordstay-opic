@@ -116,11 +116,11 @@ export function makeBank(deck,original=[],examples=[]){
  const base=new Map(original.map(q=>[q.a.toLowerCase(),q.s]));
  const bank=[];
  for(const [index,entry] of deck.entries.entries()){
-   if(examples.length){const pair=examples[index];if(pair)bank.push({id:bank.length,custom:true,topic:deck.title,w:clean(entry.word),m:entry.meaning,s:pair[0],a:pair[1],opts:[pair[1]]});continue;}
+   if(examples.length){const pair=examples[index];if(pair)bank.push({id:bank.length,custom:true,topic:deck.title,w:clean(entry.word),m:entry.meaning,ko:pair[2],s:pair[0],a:pair[1],opts:[pair[1]]});continue;}
    const w=clean(entry.word);
    if(!/^[A-Za-z]/.test(w)||/[가-힣_]|-$/.test(w)||/^(the|when|whenever|a|an)$/i.test(w))continue;
    if(entry.example){
-     bank.push({id:bank.length,custom:true,topic:deck.title,w,m:entry.meaning,s:entry.example,a:w,opts:[w]});
+     bank.push({id:bank.length,custom:true,topic:deck.title,w,m:entry.meaning,ko:entry.ko,s:entry.example,a:w,opts:[w]});
      continue;
    }
    let s=example(w,base),a=w;

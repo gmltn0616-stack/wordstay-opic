@@ -1,8 +1,6 @@
 (() => {
   'use strict';
 
-  const MAX_SECONDS = 25;
-  const SAMPLE_RATE = 16000;
   const references = [
     ['Cambridge · 품사와 구', 'https://dictionary.cambridge.org/grammar/british-grammar/word-classes-and-phrase-classes'],
     ['Cambridge · 절의 구성', 'https://dictionary.cambridge.org/us/grammar/british-grammar/clauses'],
@@ -123,54 +121,30 @@
     return output;
   }
 
-  function speechResult(data) {
-    const section = element('div', null, 'studio-output');
-    section.append(element('p', data.summary, 'studio-summary'));
-    if (!data.usable) return section;
-    const cards = element('div', null, 'studio-feedback');
-    for (const [name, feedback] of [['발음', data.pronunciation], ['억양·강세', data.intonation], ['리듬·끊어 읽기', data.rhythm]]) {
-      const card = element('section', null, 'studio-clause');
-      card.append(element('h3', name), element('p', feedback));
-      cards.append(card);
-    }
-    section.append(cards);
-    if (data.practice.length) section.append(element('h3', '다시 읽어 볼 표현'));
-    for (const step of data.practice) {
-      const card = element('section', null, 'studio-practice-tip');
-      card.append(element('strong', step.target), element('p', step.observation), element('p', step.tip, 'muted'));
-      section.append(card);
-    }
-    return section;
-  }
 
-  async function convertRecording(blob) {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    if (!Audio || !Offline) throw new Error('audio');
-    const context = new Audio();
-    let decoded;
-    try { decoded = await context.decodeAudioData(await blob.arrayBuffer()); }
-    finally { await context.close().catch(() => {}); }
-    if (!decoded || decoded.duration < 0.25 || decoded.duration > 28) throw new Error('recording');
-    const frameCount = Math.ceil(decoded.duration * SAMPLE_RATE);
-    const offline = new Offline(1, frameCount, SAMPLE_RATE);
-    const source = offline.createBufferSource();
-    source.buffer = decoded;
-    source.connect(offline.destination);
-    source.start();
-    const samples = (await offline.startRendering()).getChannelData(0);
-    let rms = 0;
-    let rmsPeak = 0;
-    for (let i = 0; i < samples.length; i++) {
-      rms += samples[i] * samples[i];
-      if (i % 800 === 799) {
-        rmsPeak = Math.max(rmsPeak, Math.sqrt(rms / 800));
-        rms = 0;
-      }
+  const full=q=>q.s.replace('___',()=>q.a);
+  const cachedKo=q=>q.ko||window.WordstayTranslations?.[full(q)];
+  function translation(q){
+    const text=full(q);
+    const node=element('p',cachedKo(q)||'', 'studio-translation');
+    node.lang='ko';
+    if(node.textContent)return node;
+    if(text.startsWith('The phrase on my study card'))node.textContent='내 학습 카드에는 “'+q.w+'”이라는 표현이 적혀 있어요.';
+    else if(text.startsWith('The word on the sign'))node.textContent='표지판의 단어는 '+q.a[0].toUpperCase()+'로 시작하고 '+q.a.at(-1)+'로 끝나요. “'+q.a+'”라고 쓰여 있어요.';
+    else if(text.startsWith('We talked about '))node.textContent='우리는 어제 ‘'+q.m+'’에 관해 이야기를 나눴어요.';
+    else if(text.startsWith('We met '))node.textContent='우리는 만났어요. 만난 때나 장소를 나타내는 표현은 ‘'+q.m+'’입니다.';
+    else node.textContent='핵심 표현 · '+q.w+' — '+q.m;
+    if(window.Translator){
+      const translate=button('문장 번역',async()=>{
+        translate.disabled=true;
+        try{
+          const tr=await Translator.create({sourceLanguage:'en',targetLanguage:'ko'});
+          try{node.textContent=await tr.translate(text);q.ko=node.textContent}finally{tr.destroy()}
+        }catch{translate.textContent='이 기기에서 번역을 사용할 수 없어요.'}
+      });
+      node.append(' ',translate);
     }
-    if (rmsPeak < 0.002) throw new Error('quiet');
-
-    return samples;
+    return node;
   }
 
   function setup({ bank, client, play, stop, isSignedIn }) {
@@ -187,272 +161,53 @@
 
     function closeCurrent() {
       if (!current) return;
-      const state = current;
       current = null;
-      state.request.abort();
-      clearTimeout(state.deadline);
-      clearInterval(state.clock);
-      if (state.recorder?.state === 'recording') state.recorder.stop();
-      state.stream?.getTracks().forEach(track => track.stop());
-      state.audio.pause();
-      state.audio.removeAttribute('src');
-      if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
       stop();
       dialog.replaceChildren();
     }
     dialog.addEventListener('close', () => { if (!dialog.open) closeCurrent(); });
 
-    function errorMessage(error) {
-      return ({
-        engine:'음성 모델을 열지 못했어요. 최신 Chrome 또는 Edge에서 연결을 확인한 뒤 다시 시도해 주세요.',timeout:'분석 시간이 길어졌어요. 짧게 녹음해 다시 시도해 주세요.',
-        login: '다시 로그인한 뒤 분석을 요청해 주세요.',
-        limit: '요청이 많습니다. 잠시 뒤 다시 시도해 주세요.',
-        quota: '이번 달 AI 사용 한도에 도달했습니다. 한도가 갱신되면 다시 이용할 수 있어요.',
-        unavailable: 'AI 분석에 일시적으로 연결할 수 없습니다. 잠시 뒤 다시 시도해 주세요.',
-        quiet: '음성이 너무 작게 녹음됐습니다. 마이크 가까이에서 다시 읽어 주세요.',
-        audio: '이 브라우저에서 녹음을 분석할 수 없습니다.',
-        recording: '녹음이 너무 짧거나 길어요. 문장을 한 번 또렷하게 읽어 주세요.'
-      })[error.message] || '분석 파일을 불러오지 못했습니다. 새로고침한 뒤 다시 시도해 주세요.';
-    }
-
-    function open(id, initial = 'grammar') {
-      const q = bank[id];
-      if (!q || !isSignedIn()) return;
+    function open(id) {
+      const q=bank[id];
+      if(!q||!isSignedIn())return;
       closeCurrent();
       stop();
-      const state = { request: new AbortController(), audio: element('audio'), recording: false };
-      current = state;
-      const heading = element('h2', '문장 연습');
-      heading.id = 'studioHeading';
-      const close = button('닫기', () => dialog.close());
-      const top = element('header', null, 'studio-top');
-      top.append(heading, close);
-      const reference = element('div', null, 'studio-reference');
-      const listenStatus = element('p', '', 'status');
-      listenStatus.setAttribute('role', 'status');
-      const listen = button('예문 듣기', () => {
-        if (state.recording) return;
-        state.audio.pause();
-        play(q, listenStatus);
-      });
-      const translation = element('p', '', 'studio-translation');
-      translation.setAttribute('lang', 'ko');
-      translation.setAttribute('aria-live', 'polite');
-      translation.hidden = true;
-      reference.append(element('p', sentenceOf(q)), translation, listen, listenStatus);
-
-      const tabs = element('div', null, 'studio-tabs');
-      tabs.setAttribute('aria-label', '연습 모드');
-      const grammar = element('section');
-      const speech = element('section');
-      const grammarTab = button('문장 분석', () => select('grammar'));
-      const speechTab = button('발음·억양', () => select('speech'));
-      tabs.append(grammarTab, speechTab);
-      grammar.id = 'studioGrammar';
-      speech.id = 'studioSpeech';
-      grammarTab.setAttribute('aria-controls', grammar.id);
-      speechTab.setAttribute('aria-controls', speech.id);
-
-      const grammarStatus = element('p', '', 'status');
-      grammarStatus.setAttribute('role', 'status');
-      const grammarData = element('div');
-      let requestedGrammar = false;
-      const analyse = button('문장 분석 다시 시도', async () => {
-        if (requestedGrammar && analyse.disabled) return;
-        requestedGrammar = true;
-        analyse.disabled = true;
-        analyse.hidden = true;
-        translation.hidden = false;
-        translation.textContent = '문장 구조를 분석하는 중…';
-        try {
-          const data = window.LocalCoach.grammar(q);
-          if (current !== state) return;
-          const output = grammarResult(data);
-          grammarCache.set(id, data);
-          translation.textContent = data.translation || '';
-          translation.hidden = !data.translation;
-          grammarData.replaceChildren(output);
-          analyse.hidden = true;
-          grammarStatus.textContent = '';
-        } catch (error) {
-          if (current === state) {
-            translation.textContent = '';
-            translation.hidden = true;
-            analyse.hidden = false;
-            grammarStatus.textContent = errorMessage(error);
-          }
-        } finally {
-          analyse.disabled = false;
-        }
-      }, 'btn primary');
-      analyse.hidden = true;
-      const cached = grammarCache.get(id);
-      if (cached) {
-        translation.textContent = cached.translation || '';
-        grammarData.append(grammarResult(cached));
-      }
+      current={id};
+      const top=element('header',null,'studio-top');
+      const heading=element('h2','문장 분석');
+      heading.id='studioHeading';
+      const close=button('닫기',()=>dialog.close());
+      top.append(heading,close);
+      const reference=element('div',null,'studio-reference');
+      const status=element('p','','status');
+      status.setAttribute('role','status');
+      const english=element('p',sentenceOf(q));
+      const ko=translation(q);
+      reference.append(english,ko,button('예문 듣기',()=>play(q,status)),status);
+      const grammar=element('section');
+      grammar.id='studioGrammar';
       if(q.custom){
-        const [left,right]=q.s.split('___');
-        const chunks=element('p');
-        chunks.append(left,element('mark',q.a),right);
-        const hint=element('p',q.w+' · '+q.m,'studio-translation');
-        const practice=element('input');
-        practice.placeholder='빈칸에 들어갈 영어 표현';
-        practice.setAttribute('aria-label',practice.placeholder);
-        practice.style.cssText='max-width:100%;padding:10px;border:1px solid #ccc;border-radius:10px';
+        const details=element('details');
+        const input=element('input');
+        input.placeholder='빈칸에 들어갈 영어 표현';
+        input.style.cssText='max-width:100%;padding:10px;border:1px solid #ccc;border-radius:10px';
         const feedback=element('p','','status');
-        feedback.setAttribute('role','status');
         const verify=button('정답 확인',()=>{
-          const norm=v=>v.trim().toLowerCase().replaceAll('’',"'").replace(/\s+/g,' ');
-          grammarData.hidden=false; translation.hidden=!translation.textContent; reference.querySelector('p').textContent=sentenceOf(q);
-          feedback.textContent=norm(practice.value)===norm(q.a)?'정답입니다!':'정답 · '+q.a;
-        },'btn');
-        practice.onkeydown=e=>{if(e.key==='Enter') verify.click()};
-        const hide=button('정답 가리고 쓰기',()=>{
-          chunks.hidden=true; grammarData.hidden=true; translation.hidden=true;
-          reference.querySelector('p').textContent=q.s;
-          practice.hidden=verify.hidden=false; practice.focus();
-        },'btn');
-        verify.hidden=practice.hidden=true;
-        grammar.append(hint,chunks,hide,practice,verify,feedback);
-        grammar.append(analyse,grammarStatus,grammarData,grammarGuide());
-      }else grammar.append(analyse, grammarStatus, grammarData, grammarGuide());
-
-      const recStatus = element('p', '예문을 듣고 한 문장을 소리 내어 읽어 보세요.', 'status');
-      recStatus.setAttribute('role', 'status');
-      const privacy = element('p', '최대 25초 · 녹음은 기기에서만 분석합니다. 처음 분석할 때 약 64MB의 모델을 다운로드하며 기기에 따라 몇 분 걸릴 수 있어요.', 'muted studio-privacy');
-      const recData = element('div');
-      const recordActions = element('div', null, 'studio-record-actions');
-      const record = button('녹음 시작', startRecording, 'btn primary');
-      const finish = button('녹음 종료', stopRecording);
-      const check = button('발음 분석하기', analyseRecording, 'btn primary');
-      finish.disabled = true;
-      check.disabled = true;
-      state.audio.controls = true;
-      state.audio.hidden = true;
-      state.audio.preload = 'metadata';
-      state.audio.setAttribute('aria-label', '내 녹음 듣기');
-      state.audio.onplay = stop;
-      recordActions.append(record, finish, check);
-
-      speech.append(privacy, recordActions, recStatus, state.audio, recData);
-      dialog.append(top, reference, tabs, grammar, speech);
-
-      function select(mode) {
-        if (mode === 'grammar') {
-          if (state.recording) stopRecording();
-          state.audio.pause();
-        }
-        grammar.hidden = mode !== 'grammar';
-        speech.hidden = mode !== 'speech';
-        if (mode === 'grammar' && !cached && !requestedGrammar) analyse.click();
-        if (mode === 'grammar' && translation.textContent) translation.hidden = false;
-        grammarTab.setAttribute('aria-pressed', String(mode === 'grammar'));
-        speechTab.setAttribute('aria-pressed', String(mode === 'speech'));
-      }
-
-      async function startRecording() {
-        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-          recStatus.textContent = '이 브라우저에서 마이크를 사용할 수 없습니다. HTTPS 사이트를 브라우저에서 열어 주세요.';
-          return;
-        }
-        record.disabled = true;
-        check.disabled = true;
-        recStatus.textContent = '마이크 권한을 확인하는 중…';
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true }, video: false });
-          if (current !== state || speech.hidden) {
-            stream.getTracks().forEach(track => track.stop());
-            if (current === state) recStatus.textContent = '녹음 시작 버튼을 눌러 주세요.';
-            return;
-          }
-          state.stream = stream;
-          state.recorder = new MediaRecorder(stream);
-          const chunks = [];
-          state.recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
-          state.recorder.onstop = () => {
-            state.stream?.getTracks().forEach(track => track.stop());
-            state.stream = null;
-            if (current !== state) return;
-            state.recording = false;
-            listen.disabled = false;
-            record.disabled = false;
-            const blob = new Blob(chunks, { type: state.recorder.mimeType || 'audio/webm' });
-            if (!blob.size) {
-              recStatus.textContent = '녹음이 생성되지 않았습니다. 다시 시도해 주세요.';
-              return;
-            }
-            state.blob = blob;
-            state.audioUrl = URL.createObjectURL(blob);
-            state.audio.src = state.audioUrl;
-            state.audio.hidden = false;
-            record.textContent = '다시 녹음';
-            check.disabled = false;
-            recStatus.textContent = '녹음 완료 · 먼저 들어 보고 발음 분석을 요청할 수 있어요.';
-          };
-          state.audio.pause();
-          stop();
-          state.recorder.start();
-          state.blob = null;
-          if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
-          state.audioUrl = null;
-          state.audio.removeAttribute('src');
-          state.audio.hidden = true;
-          recData.replaceChildren();
-          state.recording = true;
-          finish.disabled = false;
-          listen.disabled = true;
-          const started = performance.now();
-          const tick = () => { recStatus.textContent = '녹음 중 · ' + Math.floor((performance.now() - started) / 1000) + '초 / 25초'; };
-          tick();
-          state.clock = setInterval(tick, 1000);
-          state.deadline = setTimeout(stopRecording, MAX_SECONDS * 1000);
-        } catch (error) {
-          state.stream?.getTracks().forEach(track => track.stop());
-          state.stream = null;
-          if (current === state) recStatus.textContent = error.name === 'NotAllowedError'
-            ? '마이크 권한이 필요합니다. 브라우저 주소창 설정에서 허용해 주세요.'
-            : '마이크를 열 수 없습니다. 연결과 사용 중인 앱을 확인해 주세요.';
-        } finally {
-          if (current === state && !state.recording) {
-            record.disabled = false;
-            check.disabled = !state.blob;
-          }
-        }
-      }
-
-      function stopRecording() {
-        if (state.recorder?.state !== 'recording') return;
-        clearTimeout(state.deadline);
-        clearInterval(state.clock);
-        state.recorder.stop();
-        state.stream?.getTracks().forEach(track => track.stop());
-        finish.disabled = true;
-        recStatus.textContent = '녹음을 마무리하는 중…';
-      }
-
-      async function analyseRecording() {
-        if (!state.blob) return;
-        record.disabled = check.disabled = true;
-        recStatus.textContent='음성 분석 준비 중…';
-        recStatus.textContent = '녹음을 듣고 발음과 억양을 분석하고 있어요…';
-        recData.replaceChildren();
-        try {
-          const audio = await convertRecording(state.blob);
-          if (current !== state) return;
-          const data = await window.LocalCoach.speech(audio,sentenceOf(q),state.request.signal,message=>{if(current===state)recStatus.textContent=message});
-          if (current !== state) return;
-          recData.append(speechResult(data));
-          recStatus.textContent = data.usable ? '발음 분석 완료 · 기기 내 음성 인식' : '음성을 다시 확인해 주세요.';
-        } catch (error) {
-          if (current === state) recStatus.textContent = errorMessage(error);
-        } finally {
-          record.disabled = check.disabled = false;
-        }
-      }
-
-      select(initial);
-      if (!dialog.open) dialog.showModal();
+          const norm=v=>v.trim().toLowerCase().replaceAll('’',"'");
+          feedback.textContent=norm(input.value)===norm(q.a)?'정답입니다!':'정답 · '+q.a;
+        });
+        input.onkeydown=e=>{if(e.key==='Enter')verify.click()};
+        details.append(element('summary','정답 가리고 쓰기'),input,verify,feedback);
+        details.ontoggle=()=>{english.textContent=details.open?q.s:sentenceOf(q);grammar.hidden=details.open};
+        dialog.append(top,reference,details,grammar);
+      }else dialog.append(top,reference,grammar);
+      grammar.append(element('p',q.w+' · '+q.m,'studio-topic'));
+      try{
+        if(!grammarCache.has(id))grammarCache.set(id,window.LocalCoach.grammar(q));
+        grammar.append(grammarResult(grammarCache.get(id)));
+      }catch{grammar.append(element('p','문장 구조를 불러오지 못했어요. 새로고침해 주세요.','status'))}
+      grammar.append(grammarGuide());
+      if(!dialog.open)dialog.showModal();
       close.focus();
     }
 
@@ -461,7 +216,7 @@
         const item = element('li', null, 'sentence-library-row');
         const content = element('div');
         content.append(element('span', q.topic + ' · ' + q.w + ' · ' + q.m, 'studio-topic'));
-        content.append(element('p', sentenceOf(q)));
+        content.append(element('p', sentenceOf(q)),translation(q));
         item.append(content, button('연습 열기', () => open(q.id), 'btn'));
         list.append(item);
       }
@@ -472,7 +227,7 @@
     function search() {
       const terms = chooser.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
       matches = bank.filter(q => {
-        const haystack = [q.w, q.m, q.topic, sentenceOf(q)].join(' ').toLocaleLowerCase();
+        const haystack = [q.w, q.m, q.topic, cachedKo(q), sentenceOf(q)].join(' ').toLocaleLowerCase();
         return terms.every(term => haystack.includes(term));
       });
       shown = 0;
@@ -494,5 +249,5 @@
     };
   }
 
-  window.WordstaySentenceStudio = { setup };
+  window.WordstaySentenceStudio = { setup, translation };
 })();

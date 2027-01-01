@@ -56,77 +56,8 @@ function grammar(q){
   }
  }
  if(!groups.length)groups.push({text:q.a,category:'학습 표현',role:q.m});
- return {tokens:rows,groups,verbs,clauses,translation:q.w+' · '+q.m};
+ return {tokens:rows,groups,verbs,clauses};
 }
 
-let worker,release;
-function recognize(samples,signal,report){
- return new Promise((resolve,reject)=>{
-  if(signal.aborted)return reject(Error('cancel'));
-  clearTimeout(release);
-  worker??=new Worker(new URL('./coach-assets/recognize.js',document.baseURI),{type:'module'});
-  const stop=()=>{worker?.terminate();worker=null};
-  const cancel=()=>done('cancel');
-  const wait=setTimeout(()=>done('timeout'),180000);
-  function done(err,text){
-    signal.removeEventListener('abort',cancel);clearTimeout(wait);
-    if(err){stop();reject(Error(err))}
-    else{worker.onmessage=worker.onerror=null;release=setTimeout(stop,60000);resolve(text)}
-  }
-  signal.addEventListener('abort',cancel,{once:true});
-  worker.onerror=()=>done('engine');
-  worker.onmessage=({data})=>{
-    if(data.progress!=null)report(data.file==='ready'?'녹음에서 영어 단어를 인식하고 있어요…':'음성 모델 준비 중 · '+(data.file.includes('encoder')?'인코더':'디코더')+' '+data.progress+'%');
-    else done(data.error?'engine':null,data.text)
-  };
-  worker.postMessage(samples)
- })
-}
-function metrics(x){
- const points=[];
- for(let i=0;i+640<x.length;i+=320){
-  let power=0;for(let j=i;j<i+640;j++)power+=x[j]*x[j];
-  points.push({i,rms:Math.sqrt(power/640)});
- }
- const peak=Math.max(...points.map(p=>p.rms)), voiced=points.filter(p=>p.rms>Math.max(.002,.085*peak));
- if(voiced.length<8)throw Error('quiet');
- let pauses=0,previous=voiced[0].i;
- const hz=[];
- for(const {i} of voiced){
-  if(i-previous>4800)pauses++;
-  previous=i;
-  let best=.55,f=0;
-  for(let lag=45;lag<=210;lag++){
-   let dot=0,s=0;
-   for(let j=i;j<i+400;j+=2){dot+=x[j]*x[j+lag];s+=x[j]**2+x[j+lag]**2}
-   const corr=2*dot/s;
-   if(corr>best){best=corr;f=16000/lag}
-  }
-  if(f)hz.push(f)
- }
- const duration=(previous-voiced[0].i+640)/16000;
- const median=a=>a.sort((x,y)=>x-y)[Math.floor(a.length/2)];
- let intonation='음높이를 안정적으로 잡지 못했어요. 주변 소음을 줄이고 다시 읽어 보세요.';
- if(hz.length>12){
-  const n=Math.min(12,Math.floor(hz.length/3)),delta=12*Math.log2(median(hz.slice(-n))/median(hz.slice(-2*n,-n)));
-  intonation='마지막 부분의 음높이가 '+(delta>1.5?'올라갔어요.':delta< -1.5?'내려갔어요.':'비슷하게 유지됐어요.')+' 예문을 다시 듣고 강조하는 단어와 문장 끝을 비교해 보세요.';
- }
- return {intonation,rhythm:'읽은 구간 약 '+duration.toFixed(1)+'초 · 0.3초 이상 소리가 작아진 구간 '+pauses+'회. 의미가 이어지는 단어들은 한 호흡으로 읽어 보세요.'};
-}
-async function speech(samples,ref,signal,report){
- const acoustic=metrics(samples);
- const text=(await recognize(samples,signal,report)).trim();
- const words=s=>s.toLowerCase().replace(/[’']/g,'').match(/[a-z0-9]+/g)||[];
- const a=words(ref),b=words(text),d=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
- for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)d[i][j]=a[i]===b[j]?1+d[i+1][j+1]:Math.max(d[i+1][j],d[i][j+1]);
- const practice=[];
- for(let i=0,j=0;i<a.length;){
-   if(a[i]===b[j]){i++;j++;continue}
-   if(j<b.length&&d[i][j+1]>d[i+1][j]){j++;continue}
-   if(practice.length<3)practice.push({target:a[i],observation:'인식 결과에서 이 단어가 다르게 들렸거나 빠졌어요.',tip:'앞뒤 단어와 묶어 읽어 보세요. “'+a.slice(Math.max(0,i-1),i+2).join(' ')+'”'});
-   i++;
- }
- return {usable:!!text,summary:text?'인식된 영어 · '+text:'영어가 잘 들리지 않았어요. 마이크 가까이에서 다시 읽어 보세요.',pronunciation:'원문 '+a.length+'단어 중 '+d[0][0]+'단어가 순서대로 일치했어요. 단어 인식 결과는 발음 점수가 아니며, 숫자와 축약형이 다르게 표시될 수 있어요.',practice,...acoustic};
-}
-window.LocalCoach={grammar,speech};
+window.LocalCoach={grammar};
 })();

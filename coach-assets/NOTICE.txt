@@ -1,6 +1,2 @@
-Wordstay local analysis assets
-compromise 14.22.1 (MIT) https://github.com/spencermountain/compromise
-Transformers.js 3.7.2 (Apache-2.0) https://github.com/huggingface/transformers.js
-ONNX Runtime Web (MIT), distributed with Transformers.js 3.7.2 https://github.com/microsoft/onnxruntime
-Whisper tiny.en (OpenAI, MIT), quantized ONNX distribution (Apache-2.0) https://huggingface.co/onnx-community/whisper-tiny.en
-See adjacent license files. No recording is uploaded by this module.
+Wordstay grammar analysis: compromise 14.22.1 (MIT) https://github.com/spencermountain/compromise
+Korean translations adapted from local machine translation using Helsinki-NLP/opus-mt-tc-big-en-ko (CC BY 4.0) https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-ko https://creativecommons.org/licenses/by/4.0/

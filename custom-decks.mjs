@@ -1,4 +1,4 @@
-import { makeBank } from './english-bank.mjs?v=1';
+import { makeBank } from './english-bank.mjs?v=ko2';
 const normal = value => value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
 const time = value => new Date(value).toLocaleString('ko-KR');
 const MAX_WORDS = 2000;
@@ -216,7 +216,7 @@ export function createCustomDecks(root, { client, userId, useDeck, baseBank }) {
     }
     const entries = [...new Map(rows.map(entry => [
       normal(entry.word) + '\n' + normal(entry.meaning),
-      { id: entry.id || (entry.id = crypto.randomUUID()), word: entry.word.trim(), meaning: entry.meaning.trim(),example:entry.example?.trim()||undefined }
+      { id: entry.id || (entry.id = crypto.randomUUID()), word: entry.word.trim(), meaning: entry.meaning.trim(),example:entry.example?.trim()||undefined,ko:entry.example?.trim()?entry.ko?.trim():undefined }
     ])).values()];
     if (!entries.length || entries.length > MAX_WORDS) {
       status('저장할 단어를 1개에서 ' + MAX_WORDS + '개까지 입력해 주세요.', true);
@@ -418,6 +418,11 @@ export function createCustomDecks(root, { client, userId, useDeck, baseBank }) {
       sentence.maxLength=300;
       sentence.oninput=()=>{entry.example=sentence.value};
       details.append(el('summary','영어 예문 직접 입력 (선택)','muted'),sentence);
+      const ko=el('input');
+      ko.placeholder='이 예문의 한국어 해석 (선택)';
+      ko.maxLength=600;ko.disabled=busy;ko.value=entry.ko||'';
+      ko.oninput=()=>{entry.ko=ko.value};
+      details.append(ko);
       form.append(details);
     });
     const actions = el('div', null, 'deck-actions');

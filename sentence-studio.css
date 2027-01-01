@@ -58,14 +58,14 @@
 .studio-patterns summary { cursor: pointer; font-size: .88rem; }
 .studio-patterns .studio-table-scroll { margin-top: 8px; }
 .studio-reference .status:empty, .sentence-studio .status:empty { display: none; }
-.studio-tabs { display: flex; gap: 8px; margin: 16px 0; border-bottom: 1px solid var(--line); }
-.studio-tabs .btn { border: 0; border-bottom: 3px solid transparent; border-radius: 0; }
-.studio-tabs [aria-pressed="true"] { color: var(--active); border-bottom-color: var(--active); font-weight: 700; }
+
+
+
 .studio-output { display: grid; gap: 14px; margin: 14px 0; }
-.studio-summary { font-weight: 650; padding: 12px 14px; background: #fff2f6; border-radius: 10px; }
-.studio-clause, .studio-practice-tip { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+
+
 .studio-clause h3, .studio-output > h3 { margin: 0 0 6px; font-size: 1rem; }
-.studio-clause p + p, .studio-practice-tip p { margin-top: 6px; }
+
 .studio-quote { font-weight: 650; }
 .studio-components { display: grid; grid-template-columns: max-content 1fr; gap: 6px 10px; margin: 10px 0 0; }
 .studio-components dt { font-weight: 650; }
@@ -79,16 +79,18 @@
 .studio-guide p, .studio-guide .studio-table-scroll, .studio-sources { margin: 10px 0; }
 .studio-sources { display: flex; flex-wrap: wrap; gap: 8px 15px; font-size: .85rem; }
 .studio-sources a { color: #981436; text-underline-offset: 3px; }
-.studio-record-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-.studio-privacy { font-size: .9rem; }
-.sentence-studio audio { width: 100%; margin-top: 8px; }
-.studio-feedback { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.studio-feedback .studio-clause { min-width: 0; }
+
+
+
+
+
 @media (max-width: 620px) {
   .sentence-studio { width: calc(100% - 18px); padding: 0 14px 16px; }
-  .studio-feedback { grid-template-columns: 1fr; }
+
   .studio-table { font-size: .83rem; }
   .studio-table th, .studio-table td { padding: 7px 5px; }
   .sentence-library-row { grid-template-columns: 1fr; }
   .sentence-library-row button { justify-self: start; }
 }
+
+.sentence-library-row .studio-translation,.shadowRow .studio-translation{margin:4px 0 12px;color:var(--muted);font-size:.96rem;line-height:1.6}
