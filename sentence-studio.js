@@ -343,17 +343,18 @@
         feedback.setAttribute('role','status');
         const verify=button('정답 확인',()=>{
           const norm=v=>v.trim().toLowerCase().replaceAll('’',"'").replace(/\s+/g,' ');
+          grammarData.hidden=false; translation.hidden=!translation.textContent; reference.querySelector('p').textContent=sentenceOf(q);
           feedback.textContent=norm(practice.value)===norm(q.a)?'정답입니다!':'정답 · '+q.a;
         },'btn');
         practice.onkeydown=e=>{if(e.key==='Enter') verify.click()};
         const hide=button('정답 가리고 쓰기',()=>{
-          chunks.hidden=true;
+          chunks.hidden=true; grammarData.hidden=true; translation.hidden=true;
           reference.querySelector('p').textContent=q.s;
           practice.hidden=verify.hidden=false; practice.focus();
         },'btn');
         verify.hidden=practice.hidden=true;
         grammar.append(hint,chunks,hide,practice,verify,feedback);
-        grammarTab.textContent='표현 연습';
+        grammar.append(analyse,grammarStatus,grammarData,grammarGuide());
       }else grammar.append(analyse, grammarStatus, grammarData, grammarGuide());
 
       const recStatus = element('p', '예문을 듣고 한 문장을 소리 내어 읽어 보세요.', 'status');
@@ -372,7 +373,7 @@
       state.audio.setAttribute('aria-label', '내 녹음 듣기');
       state.audio.onplay = stop;
       recordActions.append(record, finish, check);
-      if(q.custom){check.hidden=true;privacy.textContent='최대 25초까지 녹음한 뒤 예문과 내 목소리를 비교해 보세요.';}
+
       speech.append(privacy, recordActions, recStatus, state.audio, recData);
       dialog.append(top, reference, tabs, grammar, speech);
 
@@ -383,7 +384,7 @@
         }
         grammar.hidden = mode !== 'grammar';
         speech.hidden = mode !== 'speech';
-        if (!q.custom && mode === 'grammar' && !cached && !requestedGrammar) analyse.click();
+        if (mode === 'grammar' && !cached && !requestedGrammar) analyse.click();
         if (mode === 'grammar' && translation.textContent) translation.hidden = false;
         grammarTab.setAttribute('aria-pressed', String(mode === 'grammar'));
         speechTab.setAttribute('aria-pressed', String(mode === 'speech'));
